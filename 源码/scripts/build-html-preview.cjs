@@ -1,0 +1,13 @@
+const fs = require('node:fs')
+const path = require('node:path')
+const { buildNativePages } = require('./build-native-pages.cjs')
+
+const root = path.resolve(__dirname, '..')
+const native = buildNativePages()
+const html = fs.readFileSync(path.join(__dirname, 'preview-template.html'), 'utf8')
+  .replace('/* EMBEDDED_STYLES */', () => native.styles)
+  .replace('<!-- NATIVE_TEMPLATES -->', () => native.templates)
+  .replace('/* NATIVE_RUNTIME */', () => native.script)
+const target = path.resolve(root, process.argv[2] || 'Make-Again-预览.html')
+fs.writeFileSync(target, html)
+console.log('Created:', target, '(' + Buffer.byteLength(html) + ' bytes)')

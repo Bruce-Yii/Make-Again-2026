@@ -1,0 +1,7 @@
+<view class="pkg">
+  <view class="pkg-top">
+    <view class="pkg-back" bindtap="back">‹ 收藏</view>
+    <text class="pkg-kicker">信 箱</text>
+  </view>
+  <view class="pkg-host" data-pkg="mailbox"></view>
+</view>

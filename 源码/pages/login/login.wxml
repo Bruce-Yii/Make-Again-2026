@@ -1,0 +1,14 @@
+<view class="lg {{animate ? 'is-play' : ''}}">
+  <view class="lg-hero">
+    <view class="lg-light"><ma-light size="{{420}}" state="{{isLoggingIn ? 'thinking' : 'idle'}}"/></view>
+    <text class="lg-name ma-serif">Make Again</text>
+    <text class="lg-motto">每一次结束，都是新的开始</text>
+  </view>
+  <view class="lg-foot">
+    <text wx:if="{{loginError}}" class="lg-error" role="alert">{{loginError}}</text>
+    <button class="ma-pill lg-btn" hover-class="ma-pill-pressed" bindtap="loginWithWechat" disabled="{{isLoggingIn}}">
+      <view wx:if="{{isLoggingIn}}" class="lg-spin"></view><text>{{isLoggingIn ? '正在进入' : loginLabel}}</text>
+    </button>
+    <view class="lg-fine"><text>登录即表示你已阅读并同意</text><text class="lg-link" bindtap="readPrivacy">《隐私说明》</text></view>
+  </view>
+</view>

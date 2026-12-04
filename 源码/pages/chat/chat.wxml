@@ -1,0 +1,65 @@
+<view class="chat-screen" style="height: max(180px, calc(100vh - {{keyboardHeight}}px));">
+  <ma-topbar mode="main" active="{{pane}}" avatar="{{me.avatar}}" bind:switch="switchPane" bind:me="openMe" bind:collect="openCollection"/>
+  <view wx:if="{{error}}" class="error chat-error"><text>{{error}}</text><button class="chat-text-button" bindtap="retry">重试</button></view>
+  <block wx:if="{{ready}}">
+    
+    <scroll-view wx:if="{{pane === 'memories'}}" class="message-scroll" scroll-y enhanced show-scrollbar="{{false}}"><memories-panel id="memories" stamp="{{memoriesStamp}}" bind:writeletter="writeLetter" bind:addphoto="addPhoto" bind:additem="addItem"/></scroll-view>
+    <scroll-view wx:else class="message-scroll" scroll-y scroll-into-view="{{scrollTarget}}" scroll-with-animation bindtap="blurInput"><view class="message-content">
+      <view wx:if="{{!messages.length}}" class="chat-hero">
+        <ma-light size="{{260}}" state="{{typing ? 'thinking' : 'idle'}}"/>
+        <text class="chat-hero-title ma-serif">{{greeting}}{{me.nickname ? '，' + me.nickname : ''}}</text>
+        <text class="chat-hero-sub">{{care || '想聊点什么，都可以。我在。'}}</text>
+        <view class="chat-hero-chips"><text wx:for="{{starters}}" wx:key="*this" class="choice-chip-text" style="animation-delay: {{index * 80 + 300}}ms" data-index="{{index}}" bindtap="useStarter">{{item}}</text></view>
+      </view>
+      <view wx:else class="chat-date"><view class="chat-date-rule"></view><text>{{dateLabel}}</text><view class="chat-date-rule"></view></view>
+      <view wx:if="{{goals.length}}" class="today-goals">
+        <text class="today-goals-label">今天的小事</text>
+        <view wx:for="{{goals}}" wx:key="id" class="today-goal {{item.done ? 'is-done' : ''}}" data-id="{{item.id}}" bindtap="toggleGoal"><view class="today-box"><t-icon wx:if="{{item.done}}" name="check" size="22rpx"/></view><text>{{item.text}}</text></view>
+      </view>
+      <view wx:for="{{messages}}" wx:key="id" class="message-group {{item.role === 'user' ? 'from-user' : 'from-companion'}} {{item.pending ? 'is-pending' : ''}} {{item.failed ? 'is-failed' : ''}} {{item.sameAsPrev ? 'same-prev' : ''}} {{item.reaction ? 'has-reaction' : ''}}" id="msg-{{item.id}}">
+        <view wx:if="{{item.role !== 'user'}}" class="companion-orb"><view class="orb-spark"></view></view>
+        <view class="message-main">
+          <view wx:if="{{item.type === 'report'}}" class="report-card">
+            <text class="report-label">第一份了解</text>
+            <text class="report-title">{{item.report.title}}</text>
+            <view wx:if="{{item.report.keywords.length}}" class="report-keywords"><text wx:for="{{item.report.keywords}}" wx:for-item="word" wx:key="*this" class="report-keyword">{{word}}</text></view>
+            <text wx:if="{{item.report.quote}}" class="report-quote">“{{item.report.quote}}”</text>
+            <text class="report-summary" user-select>{{item.report.summary}}</text>
+          </view>
+          <view wx:if="{{reactFor === item.id}}" class="reaction-picker"><text wx:for="{{reactionChoices}}" wx:for-item="emoji" wx:key="*this" class="reaction-choice" catchtap="react" data-id="{{item.id}}" data-emoji="{{emoji}}">{{emoji}}</text></view>
+          <view wx:if="{{item.type !== 'report'}}" class="message-bubble {{item.role === 'user' ? 'user-message' : 'companion-message'}} {{item.type === 'voice' ? 'voice-bubble' : ''}} {{item.type === 'crisis' ? 'crisis-message' : ''}} {{item.isSticker ? 'sticker-message' : ''}}" bindtap="bubbleTap" bindlongpress="bubbleHold" data-id="{{item.id}}"><button wx:if="{{item.type === 'voice'}}" class="voice-message {{playingId === item.id ? 'is-playing' : ''}}" data-id="{{item.id}}" catchtap="playVoice" aria-label="{{playingId === item.id ? '停止播放语音' : '播放语音'}}"><t-icon name="{{playingId === item.id ? 'pause' : 'play'}}" size="30rpx"/><view class="voice-wave"><view></view><view></view><view></view><view></view><view></view><view></view><view></view><view></view><view></view></view><text>{{item.audio.duration}}″</text></button><text wx:else class="message-text" user-select>{{item.content}}</text></view>
+          <view wx:if="{{item.reaction}}" class="reaction-badge" catchtap="clearReaction" data-id="{{item.id}}">{{item.reaction}}</view>
+          <text wx:if="{{item.type === 'voice' && item.content}}" class="voice-transcript" user-select>{{item.content}}</text>
+          <view wx:if="{{item.type === 'crisis'}}" class="crisis-actions">
+            <button class="crisis-call" hover-class="chat-control-pressed" data-phone="4001619995" bindtap="callHotline">拨打心理援助热线</button>
+            <button class="crisis-call is-quiet" hover-class="chat-control-pressed" data-phone="120" bindtap="callHotline">紧急情况 120</button>
+          </view>
+          <view wx:if="{{item.tool}}" class="tool-card tool-{{item.tool.type}}">
+            <view class="tool-head"><image class="tool-icon" src="/assets/icons/act-{{item.tool.type === 'todo' ? 'goal' : item.tool.type === 'note' ? 'letter' : item.tool.type}}.png"/><text class="tool-title">{{item.tool.title}}</text></view>
+            <view wx:if="{{item.tool.tasks.length}}" class="tool-tasks"><view wx:for="{{item.tool.tasks}}" wx:for-item="task" wx:key="*this" class="tool-task"><view class="tool-task-dot"></view><text>{{task}}</text></view></view>
+            <text wx:if="{{item.tool.note}}" class="tool-note">{{item.tool.note}}</text>
+            <button class="tool-action" hover-class="chat-control-pressed" data-id="{{item.id}}" bindtap="toolAction">{{item.tool.type === 'todo' ? (item.tool.added ? '已放进今天' : '放进今天') : item.tool.type === 'note' ? '写下来' : item.tool.type === 'item' ? '拍下它' : '选一张照片'}}</button>
+          </view>
+          <text wx:if="{{item.type === 'voice' && item.answerKey}}" class="voice-answer-note">语音回答已收进个人档案</text>
+          <text wx:if="{{item.role === 'user' && item.failed}}" class="message-failed" data-id="{{item.id}}" bindtap="retryFailed">未发送 · 点按重试</text>
+          <text wx:elif="{{item.role === 'user'}}" class="message-saved">{{item.pending ? '发送中…' : item.timeLabel}}</text>
+        </view>
+        <view wx:if="{{item.role === 'user'}}" class="chat-user-avatar"><t-icon name="user" size="31rpx"/></view>
+      </view>
+      <view wx:if="{{typing}}" id="chat-typing" class="message-group from-companion"><view class="message-main"><view class="typing-line" aria-label="正在回复"><view class="typing-dot"></view><text class="typing-shimmer">在想你说的话…</text></view></view></view>
+      <view wx:if="{{choices && !typing}}" class="choice-row"><button wx:for="{{choices}}" wx:key="value" class="choice-chip" hover-class="chat-control-pressed" data-index="{{index}}" bindtap="choose" disabled="{{saving}}">{{item.label}}</button></view>
+      <view wx:elif="{{guide && guide.skippable !== false && !typing}}" class="guide-skip-row"><button class="chat-text-button guide-skip-button" hover-class="chat-control-pressed" bindtap="skipQuestion" disabled="{{saving || recording || authorizing || audioSaving}}">跳过</button></view>
+      <view class="scroll-tail"></view>
+    </view></scroll-view>
+    <view wx:if="{{emojiOpen && !locked && pane === 'chat' && mode === 'text' && !pendingAudio}}" class="emoji-panel"><text wx:for="{{emojiChoices}}" wx:key="*this" class="emoji-item" bindtap="pickEmoji" data-emoji="{{item}}">{{item}}</text></view>
+    <view wx:if="{{!locked && pane === 'chat'}}" class="input-dock" style="padding-bottom: {{keyboardHeight ? '12rpx' : 'max(16rpx, env(safe-area-inset-bottom))'}};">
+      <view wx:if="{{pendingAudio}}" class="audio-review"><view class="audio-review-title"><text>听一听，再发送</text><button class="chat-text-button" bindtap="discardAudio" disabled="{{audioSaving}}">重新录制</button></view><view class="audio-review-row"><button class="voice-message review-play {{playingId === 'pending' ? 'is-playing' : ''}}" data-id="pending" bindtap="playVoice"><t-icon name="{{playingId === 'pending' ? 'pause' : 'play'}}" size="30rpx"/><view class="voice-wave"><view></view><view></view><view></view><view></view><view></view><view></view><view></view></view><text>{{pendingAudio.duration}}″</text></button><button class="chat-primary audio-send" hover-class="chat-control-pressed" bindtap="sendAudio" disabled="{{audioSaving}}">{{audioSaving ? '保存中…' : '发送语音'}}</button></view><text class="audio-review-note">发送后会转成文字交给我，原音只留在你的手机上</text></view>
+      <view wx:else class="input-row {{typing ? 'is-thinking' : ''}}"><button class="mode-button" hover-class="chat-control-pressed" bindtap="toggleMode" aria-label="{{mode === 'text' ? '切换到语音输入' : '切换到文字输入'}}"><t-icon name="{{mode === 'text' ? 'microphone' : 'keyboard'}}" size="38rpx"/></button><textarea wx:if="{{mode === 'text'}}" class="chat-input" aria-label="聊天文字输入" value="{{draft}}" maxlength="{{draftLimit}}" placeholder="{{guide && guide.placeholder ? guide.placeholder : '慢慢说，我在听…'}}" placeholder-class="chat-placeholder" auto-height show-confirm-bar="{{false}}" adjust-position="{{false}}" cursor-spacing="20" focus="{{inputFocus}}" bindblur="inputBlur" bindinput="onInput" bindkeyboardheightchange="keyboardChange" disabled="{{saving}}"/><button wx:else class="hold-to-talk {{recording ? 'is-recording' : ''}} {{cancelRecording ? 'is-canceling' : ''}}" bindtouchstart="startRecording" catchtouchmove="moveRecording" bindtouchend="finishRecording" bindtouchcancel="cancelRecordGesture" disabled="{{saving}}">{{recording ? (cancelRecording ? '松开取消' : '松开完成录音') : (authorizing ? '正在准备麦克风…' : '按住说话')}}</button><button wx:if="{{mode === 'text'}}" class="mode-button emoji-button {{emojiOpen ? 'is-open' : ''}}" hover-class="chat-control-pressed" bindtap="toggleEmoji" disabled="{{saving}}" aria-label="{{emojiOpen ? '回到键盘' : '表情'}}"><t-icon name="{{emojiOpen ? 'keyboard' : 'smile'}}" size="38rpx"/></button><button wx:if="{{mode === 'text'}}" class="send-button" hover-class="chat-control-pressed" bindtap="send" disabled="{{!canSend || saving}}" aria-label="发送文字"><t-icon name="arrow-up" size="34rpx"/></button></view>
+    </view>
+    <view wx:if="{{recording}}" class="recording-indicator"><view class="recording-wave"><view></view><view></view><view></view><view></view><view></view></view><text class="recording-duration">{{recordSeconds}}″ / 60″</text><text>正在听你说，松开后可以试听</text></view>
+  </block>
+  <ma-sheet show="{{showMe}}" tall bind:close="closeMe"><me-panel stamp="{{meStamp}}" bind:changed="meChanged" bind:close="closeMe"/></ma-sheet>
+</view>
+
+
+

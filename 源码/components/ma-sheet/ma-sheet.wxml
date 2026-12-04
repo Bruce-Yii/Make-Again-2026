@@ -1,0 +1,7 @@
+<view wx:if="{{rendered}}" class="sheet-root {{visible ? 'is-open' : ''}}" catchtouchmove="noop">
+  <view class="sheet-scrim" bindtap="onScrim"></view>
+  <view class="sheet-panel {{tall ? 'is-tall' : ''}}">
+    <view class="sheet-grab"></view>
+    <scroll-view class="sheet-body" scroll-y enhanced show-scrollbar="{{false}}"><slot></slot></scroll-view>
+  </view>
+</view>

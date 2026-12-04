@@ -1,0 +1,34 @@
+<!-- 主创的信：牛皮纸信封 + 火漆。点开 → 火漆松开 → 封口翻起 → 信纸抽出 → 展开阅读。 -->
+<view class="letter-overlay al {{opening ? 'is-opening' : ''}} {{reading ? 'is-reading' : ''}} {{closing ? 'is-closing' : ''}}" catchtouchmove="{{reading ? '' : 'preventTouchMove'}}">
+  <view wx:if="{{!reading}}" class="al-stage">
+    <text class="al-kicker">来自主创团队</text>
+    <text class="al-title">给你的一封信</text>
+    <view class="ml-envelope al-env-wrap" bindtap="openLetter" aria-label="打开信封">
+      <view class="al-shadow"></view>
+      <view class="al-env">
+        <view class="al-env-back"></view>
+        <view class="al-sheet"><view class="al-sheet-line"></view><view class="al-sheet-line"></view><view class="al-sheet-line is-short"></view></view>
+        <view class="al-pocket al-pocket-l"></view>
+        <view class="al-pocket al-pocket-r"></view>
+        <view class="al-pocket al-pocket-b"></view>
+        <view class="al-flap"></view>
+        <view class="al-seal"><view class="al-seal-ring"></view><text class="al-seal-mark">M</text></view>
+      </view>
+    </view>
+    <text class="al-hint">轻点信封，打开它</text>
+  </view>
+
+  <view wx:if="{{reading}}" class="letter-paper al-paper">
+    <scroll-view class="al-scroll" scroll-y enhanced show-scrollbar="{{false}}">
+      <view class="al-body">
+        <text class="al-to">亲爱的你：</text>
+        <text wx:for="{{letter.paragraphs}}" wx:key="index" class="al-p" style="animation-delay: {{index * 0.08 + 0.35}}s" user-select>{{item}}</text>
+        <text class="al-sign">Make Again 主创团队</text>
+      </view>
+    </scroll-view>
+    <view class="al-foot">
+      <button wx:if="{{first}}" class="continue-letter al-btn" hover-class="al-btn-pressed" bindtap="begin" disabled="{{saving || closing}}">我准备好了</button>
+      <button wx:else class="back-letter al-btn" hover-class="al-btn-pressed" bindtap="goBack">收好这封信</button>
+    </view>
+  </view>
+</view>

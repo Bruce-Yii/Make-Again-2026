@@ -1,0 +1,25 @@
+{
+  "name": "make-again-native-local",
+  "version": "0.2.0",
+  "private": true,
+  "description": "Make Again 微信原生小程序，TDesign 前端与本地记录",
+  "scripts": {
+    "test": "node --test tests/*.test.cjs",
+    "check": "node scripts/check-project.cjs",
+    "test:devtools": "node scripts/verify-onboarding.cjs",
+    "dev": "node scripts/dev-preview.cjs",
+    "build": "node scripts/build-html-preview.cjs Make-Again-预览.html",
+    "build:h5": "node scripts/build-h5.cjs Make-Again-H5.html",
+    "serve:h5": "node scripts/serve-h5.cjs"
+  },
+  "devDependencies": {
+    "miniprogram-automator": "0.12.1",
+    "miniprogram-ci": "^2.1.31",
+    "morphdom": "^2.7.8",
+    "postcss": "^8.5.33",
+    "postcss-prefix-selector": "^2.2.1"
+  },
+  "dependencies": {
+    "tdesign-miniprogram": "1.17.0"
+  }
+}

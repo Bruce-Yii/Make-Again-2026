@@ -1,0 +1,10 @@
+node_modules/
+dist/
+.vite/
+.turbo/
+.muse-tmp/
+.env
+.env.*
+!.env.example
+*.log
+.DS_Store

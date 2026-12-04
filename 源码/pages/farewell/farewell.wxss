@@ -1,0 +1,146 @@
+/* 告别仪式 · 纸本手记：背景沿用登录页云雾（app.wxss 的 page），卡片与信件用纸张质感 */
+.fw-screen { position: relative; height: 100vh; overflow: hidden; display: flex; flex-direction: column; color: #5B4F4A; }
+.fw-bar { position: relative; z-index: 20; display: flex; align-items: center; justify-content: space-between; height: 88rpx; padding-left: 20rpx; padding-right: 210rpx; box-sizing: content-box; }
+.fw-pause { display: flex; align-items: center; gap: 4rpx; margin: 0; padding: 0 16rpx; height: 60rpx; line-height: 60rpx; background: rgba(255,255,255,.5); border-radius: 30rpx; color: #8A7B86; font-size: 24rpx; }
+.fw-pause::after, .fw-primary::after, .fw-secondary::after, .choice::after, .call-btn::after { border: 0; }
+.fw-progress { display: flex; gap: 10rpx; margin-left: auto; }
+.fw-dot { width: 14rpx; height: 14rpx; border-radius: 7rpx; background: rgba(129,114,143,.2); transition: all .4s; }
+.fw-dot.is-on { width: 30rpx; background: #A893BC; }
+.fw-center { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 0 48rpx 120rpx; }
+
+.paper { position: relative; width: 100%; box-sizing: border-box; padding: 60rpx 50rpx 50rpx; border-radius: 12rpx 40rpx 12rpx 40rpx; background: #FFFBF4; background-image: repeating-linear-gradient(transparent 0, transparent 63rpx, rgba(190,165,140,.16) 63rpx, rgba(190,165,140,.16) 64rpx); box-shadow: 0 2rpx 0 #EFE6D8, 0 24rpx 60rpx rgba(150,120,100,.14); }
+.paper::before { content: ''; position: absolute; top: -18rpx; left: 50%; width: 150rpx; height: 40rpx; margin-left: -75rpx; background: rgba(226,212,236,.75); transform: rotate(-2deg); }
+.paper-kicker { display: block; font-size: 22rpx; color: #B5A196; letter-spacing: 6rpx; }
+.paper-title { display: block; margin: 10rpx 0 24rpx; font-family: 'Kaiti SC', 'STKaiti', 'KaiTi', serif; font-size: 44rpx; line-height: 1.45; color: #4F433E; }
+.paper-text { display: block; font-size: 28rpx; line-height: 64rpx; color: #6D605A; }
+.paper-text.soft { font-size: 24rpx; color: #A3958D; }
+.fw-primary { display: flex; align-items: center; justify-content: center; width: 100%; height: 92rpx; margin: 40rpx 0 0; border-radius: 46rpx; background: #81728F; color: #FFF; font-size: 29rpx; font-weight: 500; }
+.fw-primary[disabled] { background: #C9BFD3; color: #FFF; }
+.fw-secondary { display: flex; align-items: center; justify-content: center; width: 100%; height: 84rpx; margin: 18rpx 0 0; border-radius: 42rpx; background: transparent; color: #8A7B86; font-size: 27rpx; }
+.choice { display: block; width: 100%; margin: 20rpx 0 0; padding: 26rpx 30rpx; border-radius: 28rpx; background: rgba(255,255,255,.85); border: 1rpx solid #EDE3D6; color: #5B4F4A; font-size: 28rpx; text-align: left; line-height: 1.5; }
+.fw-line { display: block; margin-top: 40rpx; text-align: center; font-family: 'Kaiti SC', 'STKaiti', 'KaiTi', serif; font-size: 32rpx; color: #6D605A; transition: opacity .8s; }
+.fw-line.light { color: #FFFFFF; text-shadow: 0 2rpx 12rpx rgba(80,60,90,.3); }
+.fw-caption { font-size: 22rpx; color: #A79A92; letter-spacing: 4rpx; margin-bottom: 30rpx; }
+.is-hidden { opacity: 0; pointer-events: none; }
+.fw-fade-in { animation: fw-fade-in .8s ease both; }
+.fw-enter { animation: fw-enter .7s cubic-bezier(.2,.8,.3,1) both; }
+
+/* 回顾：拍立得式回忆卡 */
+.review-stack { position: relative; width: 520rpx; height: 560rpx; margin-bottom: 20rpx; }
+.review-back { position: absolute; inset: 0; border-radius: 10rpx; background: #FBF6EE; box-shadow: 0 10rpx 30rpx rgba(150,120,100,.12); transform: rotate(-5deg); }
+.review-back.b2 { transform: rotate(4deg); background: #FFFDF8; }
+.memory-card { position: absolute; inset: 0; box-sizing: border-box; padding: 36rpx 36rpx 40rpx; border-radius: 10rpx; background: #FFFEFB; box-shadow: 0 16rpx 40rpx rgba(150,120,100,.18); display: flex; flex-direction: column; }
+.memory-card::before { content: ''; display: block; height: 300rpx; margin-bottom: 26rpx; border-radius: 6rpx; background: radial-gradient(ellipse at 30% 30%, #F6E7EE, transparent 60%), radial-gradient(ellipse at 70% 70%, #DCE7F7, transparent 60%), #EFE8F3; }
+.memory-date { font-size: 22rpx; color: #B2A399; letter-spacing: 2rpx; }
+.memory-text { margin-top: 10rpx; font-family: 'Kaiti SC', 'STKaiti', 'KaiTi', serif; font-size: 30rpx; line-height: 1.6; color: #5B4F4A; }
+.fw-flip { animation: fw-card-in .6s cubic-bezier(.2,.8,.3,1) both; }
+
+/* 分手：回忆化成粒子散去 */
+.dissolve-stage { position: relative; width: 520rpx; height: 560rpx; }
+.dissolve-card { animation: fw-dissolve 2.6s ease-in .4s both; }
+.particle { position: absolute; border-radius: 50%; opacity: 0; animation: fw-particle 2.4s cubic-bezier(.2,.6,.4,1) both; }
+
+/* 宠物 / 亲人：收进档案袋 */
+.pack-stage { position: relative; width: 480rpx; height: 620rpx; }
+.pack-card { position: absolute; left: 110rpx; top: 0; width: 260rpx; height: 300rpx; border-radius: 8rpx; background: #FFFEFB; box-shadow: 0 10rpx 24rpx rgba(150,120,100,.18); z-index: 2; animation: fw-into-bag 1.1s cubic-bezier(.5,0,.6,1) both; }
+.pack-card::before { content: ''; position: absolute; left: 18rpx; right: 18rpx; top: 18rpx; height: 170rpx; background: linear-gradient(140deg, #F6E7EE, #DCE7F7); border-radius: 4rpx; }
+.bag { position: absolute; left: 40rpx; right: 40rpx; bottom: 0; height: 360rpx; }
+.bag-back { position: absolute; inset: 0; border-radius: 10rpx; background: #C9A47E; }
+.bag-front { position: absolute; left: 0; right: 0; bottom: 0; height: 330rpx; border-radius: 6rpx 6rpx 12rpx 12rpx; background: linear-gradient(170deg, #DDBB94, #CFA77D); box-shadow: inset 0 2rpx 0 rgba(255,255,255,.35); z-index: 3; }
+.bag-label { position: absolute; left: 40rpx; bottom: 50rpx; padding: 12rpx 24rpx; border: 2rpx solid rgba(110,80,55,.35); font-family: 'Kaiti SC', 'STKaiti', 'KaiTi', serif; font-size: 28rpx; color: #6E5037; background: rgba(255,248,236,.5); }
+.bag-button { position: absolute; left: 50%; top: 30rpx; width: 34rpx; height: 34rpx; margin-left: -17rpx; border-radius: 50%; background: #B58C66; box-shadow: inset 0 0 0 6rpx #C9A47E; }
+.bag-string { position: absolute; left: 50%; top: 46rpx; width: 4rpx; height: 70rpx; background: #8B6A4E; transform-origin: top; animation: fw-string .8s ease 2.6s both; }
+.bag-flap { position: absolute; left: 0; right: 0; top: -2rpx; height: 90rpx; border-radius: 10rpx 10rpx 30rpx 30rpx; background: #D3AE85; transform-origin: top; z-index: 4; transform: rotateX(180deg) translateY(80rpx); opacity: 0; animation: fw-flap .7s ease 2.1s both; }
+
+/* 仿 iPhone 来电 */
+.call-screen { position: absolute; inset: 0; z-index: 10; display: flex; flex-direction: column; align-items: center; padding: 260rpx 60rpx 120rpx; box-sizing: border-box; background: radial-gradient(ellipse at 50% 20%, #6D6585, #3A3548 60%, #29252F); color: #FFF; animation: fw-fade-in .6s ease both; }
+.call-head { text-align: center; }
+.call-name { display: block; font-size: 64rpx; font-weight: 400; letter-spacing: 2rpx; }
+.call-sub { display: block; margin-top: 12rpx; font-size: 28rpx; color: rgba(255,255,255,.7); }
+.call-hint { margin-top: auto; margin-bottom: 70rpx; font-family: 'Kaiti SC', 'STKaiti', 'KaiTi', serif; font-size: 30rpx; color: rgba(255,255,255,.75); transition: color .3s; }
+.call-hint.is-nudge { color: #FFFFFF; }
+.call-actions { width: 100%; display: flex; justify-content: space-between; padding: 0 30rpx; box-sizing: border-box; }
+.call-action { display: flex; flex-direction: column; align-items: center; gap: 16rpx; font-size: 26rpx; color: rgba(255,255,255,.85); }
+.call-btn { width: 148rpx; height: 148rpx; margin: 0; padding: 0; border-radius: 50%; display: flex; align-items: center; justify-content: center; color: #FFF; }
+.call-btn.decline { background: #EB4D3D; }
+.call-btn.decline t-icon, .call-btn.decline svg { transform: rotate(135deg); }
+.call-btn.accept { background: #3FC25C; }
+.call-btn.is-shake { animation: fw-shake .5s ease 2; }
+.step-call .fw-bar { opacity: 0; }
+
+/* 宠物 / 亲人：树下 */
+.bury-scene { position: absolute; inset: 0; overflow: hidden; }
+.bury-sky { position: absolute; inset: 0; background: linear-gradient(180deg, rgba(214,226,248,.6), rgba(247,233,240,.5) 60%, transparent); }
+.bury-tree { position: absolute; left: 50%; bottom: 330rpx; width: 460rpx; margin-left: -260rpx; }
+.bury-ground { position: absolute; left: -10%; right: -10%; bottom: 0; height: 360rpx; border-radius: 50% 50% 0 0 / 60rpx 60rpx 0 0; background: linear-gradient(180deg, #CFE0C3, #B9D0AD); }
+.bury-hole { position: absolute; left: 50%; bottom: 300rpx; width: 170rpx; height: 44rpx; margin-left: 30rpx; border-radius: 50%; background: #8E7462; animation: fw-hole-close .6s ease 3.6s both; }
+.bury-bag { position: absolute; left: 50%; bottom: 320rpx; width: 110rpx; height: 130rpx; margin-left: 60rpx; border-radius: 6rpx; background: linear-gradient(170deg, #DDBB94, #CFA77D); animation: fw-bag-drop 1.6s cubic-bezier(.5,0,.7,1) .6s both; }
+.bury-mound { position: absolute; left: 50%; bottom: 296rpx; width: 190rpx; height: 50rpx; margin-left: 20rpx; border-radius: 50% 50% 20rpx 20rpx; background: #A88C75; transform-origin: bottom; animation: fw-mound .8s ease 3.8s both; }
+.bury-sprout { position: absolute; left: 50%; bottom: 338rpx; margin-left: 112rpx; width: 4rpx; height: 34rpx; background: #7FA46F; transform-origin: bottom; animation: fw-sprout .8s ease 4.6s both; }
+.leaf { position: absolute; top: 0; width: 22rpx; height: 12rpx; border-radius: 0 100% 0 100%; background: #8DB57A; }
+.leaf.l1 { right: 2rpx; transform: rotate(-20deg); }
+.leaf.l2 { left: 2rpx; transform: scaleX(-1) rotate(-20deg); }
+.bury-pet { position: absolute; left: 50%; bottom: 290rpx; width: 170rpx; margin-left: -230rpx; animation: fw-pet-walk 2.6s ease-in 4.4s both; }
+.bury-copy { position: absolute; left: 48rpx; right: 48rpx; bottom: 70rpx; }
+.bury-copy .fw-line { margin-top: 0; }
+
+/* 仿 iPhone 锁屏短信 */
+.lock-screen { position: absolute; inset: 0; z-index: 10; display: flex; flex-direction: column; align-items: center; padding: 170rpx 30rpx 0; box-sizing: border-box; background: radial-gradient(ellipse at 30% 10%, #B7C6EA, transparent 60%), radial-gradient(ellipse at 80% 80%, #E9C6DA, transparent 60%), #8F86AE; color: #FFF; }
+.lock-date { font-size: 32rpx; font-weight: 500; opacity: .9; }
+.lock-time { font-size: 170rpx; font-weight: 600; line-height: 1.1; letter-spacing: -4rpx; }
+.sms-banner { width: 100%; margin-top: 70rpx; padding: 24rpx 28rpx 28rpx; box-sizing: border-box; border-radius: 40rpx; background: rgba(250,248,252,.78); color: #1F1D22; backdrop-filter: blur(30rpx); -webkit-backdrop-filter: blur(30rpx); animation: fw-banner .7s cubic-bezier(.2,1.2,.4,1) .8s both; }
+.sms-top { display: flex; align-items: center; gap: 12rpx; }
+.sms-app { width: 40rpx; height: 40rpx; border-radius: 10rpx; background: #3FC25C; color: #FFF; display: flex; align-items: center; justify-content: center; }
+.sms-app-name { flex: 1; font-size: 24rpx; color: #6E6A74; }
+.sms-when { font-size: 22rpx; color: #8E8A94; }
+.sms-from { display: block; margin-top: 12rpx; font-size: 29rpx; font-weight: 600; }
+.sms-preview { display: block; margin-top: 4rpx; font-size: 28rpx; color: #2E2B33; }
+.lock-hint { margin-top: auto; margin-bottom: 90rpx; font-size: 24rpx; opacity: .7; }
+.step-sms .fw-bar { opacity: 0; }
+
+/* 来信 */
+.fw-letter-wrap { flex: 1; display: flex; flex-direction: column; padding: 10rpx 40rpx 60rpx; min-height: 0; }
+.letter-sheet { flex: 1; min-height: 0; box-sizing: border-box; padding: 60rpx 48rpx 40rpx; background: #FFFBF4; background-image: repeating-linear-gradient(transparent 0, transparent 67rpx, rgba(190,165,140,.18) 67rpx, rgba(190,165,140,.18) 68rpx); background-attachment: local; border-radius: 10rpx; box-shadow: 0 24rpx 60rpx rgba(150,120,100,.16); }
+.letter-line { display: block; font-family: 'Kaiti SC', 'STKaiti', 'KaiTi', serif; font-size: 31rpx; line-height: 68rpx; color: #4F433E; text-indent: 2em; }
+.letter-line.is-salute { text-indent: 0; }
+.letter-sign { display: block; margin-top: 20rpx; text-align: right; font-family: 'Kaiti SC', 'STKaiti', 'KaiTi', serif; font-size: 30rpx; line-height: 68rpx; color: #6D605A; }
+.letter-disclosure { margin-top: 40rpx; padding: 20rpx 24rpx; border-radius: 16rpx; background: rgba(129,114,143,.07); font-size: 22rpx; line-height: 1.7; color: #9A8E96; }
+
+.relay-paper { padding-top: 54rpx; }
+.relay-input { width: 100%; height: 240rpx; margin-top: 24rpx; padding: 20rpx 24rpx; box-sizing: border-box; border-radius: 20rpx; background: rgba(255,255,255,.85); border: 1rpx solid #EDE3D6; font-family: 'Kaiti SC', 'STKaiti', 'KaiTi', serif; font-size: 28rpx; line-height: 1.7; color: #4F433E; }
+
+/* 存档：卡带转动 */
+.seal-tape { position: relative; width: 300rpx; height: 190rpx; border-radius: 18rpx; background: linear-gradient(160deg, #EFE6F6, #DCD3EA); box-shadow: 0 18rpx 40rpx rgba(129,114,143,.25); }
+.seal-reel { position: absolute; top: 60rpx; left: 56rpx; width: 70rpx; height: 70rpx; border-radius: 50%; border: 10rpx dashed #A893BC; box-sizing: border-box; animation: fw-spin 1.6s linear infinite; }
+.seal-reel.r2 { left: auto; right: 56rpx; }
+
+@keyframes fw-fade-in { from { opacity: 0; } to { opacity: 1; } }
+@keyframes fw-enter { from { opacity: 0; transform: translateY(40rpx); } to { opacity: 1; transform: none; } }
+@keyframes fw-card-in { from { opacity: 0; transform: translateX(120rpx) rotate(8deg); } to { opacity: 1; transform: none; } }
+@keyframes fw-dissolve { 0% { opacity: 1; filter: blur(0); transform: scale(1); } 100% { opacity: 0; filter: blur(16rpx); transform: scale(1.06) translateY(-40rpx); } }
+@keyframes fw-particle { 0% { opacity: 0; transform: translate(0, 0) scale(1); } 15% { opacity: .95; } 100% { opacity: 0; transform: translate(var(--dx), var(--dy)) scale(.3); } }
+@keyframes fw-into-bag { 0% { opacity: 0; transform: translateY(-60rpx) rotate(var(--tilt)); } 20% { opacity: 1; } 100% { opacity: 1; transform: translateY(330rpx) rotate(0deg) scale(.86); } }
+@keyframes fw-flap { from { opacity: 0; transform: rotateX(180deg) translateY(80rpx); } to { opacity: 1; transform: none; } }
+@keyframes fw-string { from { transform: rotate(0deg); } to { transform: rotate(-200deg); } }
+@keyframes fw-shake { 0%, 100% { transform: translateX(0); } 25% { transform: translateX(-10rpx); } 75% { transform: translateX(10rpx); } }
+@keyframes fw-bag-drop { 0% { opacity: 0; transform: translateY(-500rpx) rotate(-12deg); } 30% { opacity: 1; } 80% { transform: translateY(0) rotate(4deg); } 100% { opacity: 1; transform: translateY(40rpx) scaleY(.6); opacity: 0; } }
+@keyframes fw-hole-close { to { transform: scaleX(.3); opacity: 0; } }
+@keyframes fw-mound { from { transform: scaleY(0); opacity: 0; } to { transform: scaleY(1); opacity: 1; } }
+@keyframes fw-sprout { from { transform: scaleY(0); } to { transform: scaleY(1); } }
+@keyframes fw-pet-walk { 0% { transform: translateX(0); opacity: 1; } 10% { transform: translateX(20rpx) translateY(-6rpx); } 20% { transform: translateX(60rpx); } 30% { transform: translateX(100rpx) translateY(-6rpx); } 100% { transform: translateX(640rpx); opacity: 0; } }
+@keyframes fw-banner { from { opacity: 0; transform: translateY(-60rpx) scale(.96); } to { opacity: 1; transform: none; } }
+@keyframes fw-spin { to { transform: rotate(360deg); } }
+@media (prefers-reduced-motion: reduce) { .particle, .pack-card, .bury-bag, .bury-pet, .fw-flip, .fw-enter { animation-duration: .01ms; } }
+.fw-loading { display: flex; gap: 16rpx; }
+.fw-loading-dot { width: 16rpx; height: 16rpx; border-radius: 50%; background: #BFAFD0; animation: fw-breathe 1.4s ease-in-out infinite; }
+.fw-loading-dot:nth-child(2) { animation-delay: .2s; }
+.fw-loading-dot:nth-child(3) { animation-delay: .4s; }
+.fw-loading-text { margin-top: 32rpx; font-size: 26rpx; color: #8A7B86; letter-spacing: 2rpx; }
+@keyframes fw-breathe { 0%, 100% { opacity: .35; transform: scale(.85); } 50% { opacity: 1; transform: scale(1); } }
+@media (prefers-reduced-motion: reduce) { .fw-loading-dot { animation: none; opacity: .7; } }
+
+/* 琉璃：主按钮统一成墨色，进度点用琉璃色 */
+.fw-primary { height: 100rpx; border-radius: 50rpx; background: var(--ma-pill); box-shadow: var(--ma-pill-shadow); font-weight: 600; }
+.fw-primary[disabled] { background: rgba(31,28,39,.24); box-shadow: none; }
+.fw-secondary { color: var(--ma-ink-2); }
+.fw-dot.is-on { background: var(--ma-ink); }

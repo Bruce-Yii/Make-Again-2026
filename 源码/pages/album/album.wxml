@@ -1,0 +1,7 @@
+<view class="pkg">
+  <view class="pkg-top">
+    <view class="pkg-back" bindtap="back">‹ 收藏</view>
+    <text class="pkg-kicker">时 光 相 册</text>
+  </view>
+  <view class="pkg-host" data-pkg="album"></view>
+</view>

@@ -1,0 +1,32 @@
+<view class="me">
+  <view class="me-id">
+    <button class="me-avatar" open-type="chooseAvatar" bindchooseavatar="chooseAvatar" hover-class="me-pressed" aria-label="换头像">
+      <image wx:if="{{me.avatar}}" class="me-avatar-img" src="{{me.avatar}}" mode="aspectFill"/>
+      <view wx:else class="me-avatar-empty"><t-icon name="camera" size="40rpx"/></view>
+    </button>
+    <view class="me-id-main">
+      <input class="me-name" type="nickname" value="{{nicknameDraft}}" placeholder="你的名字" maxlength="24" bindinput="onNickname" bindblur="saveNickname" bindconfirm="saveNickname"/>
+      <text class="me-sub">陪伴第 {{profile.days || 1}} 天{{profile.relationship ? ' · 和' + profile.relationship : ''}}</text>
+    </view>
+  </view>
+
+  <text class="me-group">陪伴</text>
+  <view class="me-rows">
+    <view class="me-row" bindtap="toggleCare"><view class="me-row-main"><text class="me-row-title">每天的关怀提醒</text><text class="me-row-desc">我会根据你最近的状态，偶尔问候一句</text></view><view class="me-toggle {{profile.carePaused ? '' : 'is-on'}}"><view class="me-knob"></view></view></view>
+    <view wx:if="{{remote && profile.freeModelAvailable}}" class="me-row" bindtap="toggleFreeModel"><view class="me-row-main"><text class="me-row-title">免费模型</text></view><view class="me-toggle {{profile.freeModel ? 'is-on' : ''}}"><view class="me-knob"></view></view></view>
+    <view wx:if="{{!profile.onboarding}}" class="me-row" bindtap="farewell"><view class="me-row-main"><text class="me-row-title">告别仪式</text><text class="me-row-desc">准备好了，我们一起好好说再见</text></view><t-icon name="chevron-right" size="30rpx"/></view>
+  </view>
+
+  <text class="me-group">需要的时候</text>
+  <view class="me-rows">
+    <view class="me-row" bindtap="help"><view class="me-row-main"><text class="me-row-title">需要帮助时</text><text class="me-row-desc">心理援助热线，24 小时有人接听</text></view><t-icon name="chevron-right" size="30rpx"/></view>
+    <view class="me-row" bindtap="feedback"><view class="me-row-main"><text class="me-row-title">帮助与反馈</text><text class="me-row-desc">哪里不好用、哪里让你不舒服，都可以告诉我们</text></view><t-icon name="chevron-right" size="30rpx"/></view>
+  </view>
+
+  <text class="me-group">其他</text>
+  <view class="me-rows">
+    <view class="me-row" data-url="/pages/privacy/privacy" bindtap="go"><view class="me-row-main"><text class="me-row-title">隐私与数据</text><text class="me-row-desc">记下什么、存在哪里、怎么删除</text></view><t-icon name="chevron-right" size="30rpx"/></view>
+    <view class="me-row" bindtap="about"><view class="me-row-main"><text class="me-row-title">关于 Make Again</text></view><text class="me-note">{{version}}</text><t-icon name="chevron-right" size="30rpx"/></view>
+  </view>
+  <text wx:if="{{remote}}" class="me-danger" bindtap="deleteAccount">删除账号和全部数据</text>
+</view>

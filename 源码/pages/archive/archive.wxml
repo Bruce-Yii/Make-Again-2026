@@ -1,0 +1,68 @@
+<view class="screen archive-screen">
+  <ma-topbar mode="back" title=""/>
+  <view class="archive-head">
+    <text class="archive-title">档案库</text>
+    <text class="archive-sub">{{loading ? '正在取出你的档案…' : archives.length ? '每一段旅程，都好好收在这里。' : '还没有存档。结束一段陪伴后，它会出现在这里。'}}</text>
+  </view>
+  <view wx:if="{{error}}" class="error">{{error}}</view>
+
+  <!-- 告别之后：和你经历相近的陌生人寄来的信 -->
+  <view wx:if="{{strangers.length}}" class="stranger fw-rise">
+    <text class="detail-label">有人和你走过相似的路，寄来了一封信</text>
+    <view wx:for="{{strangers}}" wx:key="id" class="mp-env" style="--tilt: {{index % 2 ? 0.8 : -1.2}}deg" data-id="{{item.id}}" bindtap="openStranger">
+      <image class="mp-env-bg" src="/assets/paper/envelope.jpg" mode="aspectFill"/>
+      <image class="mp-env-stamp" src="/assets/paper/stamp-{{index % 4}}.png" mode="widthFix"/>
+      <image class="mp-env-seal" src="/assets/paper/seal-weekly.png" mode="widthFix"/>
+      <text class="mp-env-title">一封陌生人的来信</text>
+      <text class="mp-env-sub">点开读一读</text>
+    </view>
+  </view>
+
+  <scroll-view class="shelf" scroll-x enhanced show-scrollbar="{{false}}">
+    <view class="shelf-row">
+      <view wx:for="{{archives}}" wx:key="id" class="tape kind-{{item.kind}} {{selectedId === item.id ? 'is-selected' : ''}}" data-id="{{item.id}}" bindtap="select">
+        <view class="tape-label"><text class="tape-name">{{item.title}}</text><text class="tape-date">{{item.range}}</text></view>
+        <view class="tape-window"><view class="tape-reel"></view><view class="tape-ribbon"></view><view class="tape-reel"></view></view>
+        
+      </view>
+      <view class="tape tape-new" bindtap="newJourney"><t-icon name="add" size="48rpx"/><text>开始新的旅程</text></view>
+    </view>
+  </scroll-view>
+  <view class="shelf-board"></view>
+
+  <view wx:if="{{selected}}" class="detail fw-rise">
+    <view class="detail-top"><text class="detail-title">{{selected.title}}</text><text class="detail-kind">{{selected.kindLabel}}</text></view>
+    <text class="detail-summary">{{selected.summary}}</text>
+    <view class="detail-stats">
+      <view class="ds-item"><text class="num">{{selected.days}}</text><text class="lbl">天</text></view>
+      <view class="ds-item"><text class="num">{{selected.messageCount}}</text><text class="lbl">段心里话</text></view>
+      <view class="ds-item"><text class="num">{{selected.goalDone}}</text><text class="lbl">个小目标</text></view>
+    </view>
+    <text class="detail-label">{{selected.keptMemories ? '收在档案袋里的话' : '回忆已随风散去，这里只留下你说过的话'}}</text>
+    <view wx:for="{{selected.excerpts}}" wx:key="id" class="excerpt"><text class="excerpt-date">{{item.date}}</text><text class="excerpt-text">{{item.text}}</text></view>
+    <view wx:if="{{!selected.excerpts.length}}" class="excerpt"><text class="excerpt-text">这段旅程里没有留下文字记录。</text></view>
+    <block wx:if="{{mail.length}}">
+      <text class="detail-label">寄出和收到的信</text>
+      <view wx:for="{{mail}}" wx:key="id" class="excerpt mail-row" data-id="{{item.id}}" bindtap="openMail"><text class="excerpt-date">{{item.subtitle}}</text><text class="excerpt-text">{{item.title}}</text></view>
+    </block>
+    <view class="keep-note"><t-icon name="time" size="28rpx"/><text>免费保存至 {{selected.keepUntil}}，还剩 {{selected.daysLeft}} 天</text></view>
+    <view class="detail-actions">
+      <button class="ghost-btn" bindtap="orderBook">定制实物手账本</button>
+      <button class="danger-btn" bindtap="confirmDelete">永久删除</button>
+    </view>
+  </view>
+
+  <ma-sheet show="{{!!reading}}" tall bind:close="closeReading">
+    <view wx:if="{{reading}}" class="mp-paper">
+      <image class="mp-paper-seal" src="/assets/paper/seal-{{reading.seal || reading.kind}}.png" mode="widthFix"/>
+      <text class="mp-paper-title">{{reading.title}}</text>
+      <text wx:if="{{reading.quote}}" class="mp-paper-quote">“{{reading.quote}}”</text>
+      <text class="mp-paper-body" user-select>{{reading.summary}}</text>
+      <block wx:if="{{reading.stranger}}">
+        <textarea class="reply-input" value="{{replyText}}" maxlength="1000" placeholder="想对 TA 说点什么？回信会先经过审核，不会带上你的名字。" bindinput="onReplyInput"/>
+        <button class="reply-send" disabled="{{!replyText || sendingReply}}" bindtap="sendReply">{{sendingReply ? '正在寄出…' : '寄出回信'}}</button>
+      </block>
+      <view wx:if="{{reading.stranger || reading.replyId}}" class="mp-paper-actions"><text bindtap="blockReading">不再看到 TA 的信</text><text bindtap="reportReading">举报</text></view>
+    </view>
+  </ma-sheet>
+</view>

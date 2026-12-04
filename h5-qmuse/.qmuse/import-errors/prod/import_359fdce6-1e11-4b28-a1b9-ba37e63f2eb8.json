@@ -1,0 +1,87 @@
+{
+  "schemaVersion": 1,
+  "jobId": "import_359fdce6-1e11-4b28-a1b9-ba37e63f2eb8",
+  "status": "FAILED",
+  "stage": "FAILED",
+  "message": "源代码未通过导入校验，请修复后重新导入",
+  "diagnostic": "发布压缩包为 10931174 字节，超过导入发布预算 9934464 字节。请结合最大文件清单定位体积来源：支持的图片、音视频可使用 qmuse assets upload 外置，替换引用并验证后再删除本地副本；JSON 等数据应精简或设计外置加载；JS/CSS 应优化依赖及构建产物；SVG、字体、模型及关联文件暂不支持该上传命令，需单独优化。清单路径为构建产物，上传前须确认对应的本地源文件；修复后重新导入。",
+  "failureDiagnostic": {
+    "version": 1,
+    "category": "SOURCE_CODE",
+    "stage": "BUILDING_PUBLISH_ARTIFACT",
+    "code": "APP_PUBLISH_PACKAGE_TOO_LARGE",
+    "summary": "发布压缩包为 10931174 字节，超过导入发布预算 9934464 字节。请结合最大文件清单定位体积来源：支持的图片、音视频可使用 qmuse assets upload 外置，替换引用并验证后再删除本地副本；JSON 等数据应精简或设计外置加载；JS/CSS 应优化依赖及构建产物；SVG、字体、模型及关联文件暂不支持该上传命令，需单独优化。清单路径为构建产物，上传前须确认对应的本地源文件；修复后重新导入。",
+    "fixableByModel": true,
+    "suggestedAction": "FIX_SOURCE_AND_RETRY",
+    "items": [
+      {
+        "message": "发布压缩包为 10931174 字节，超过导入发布预算 9934464 字节。请结合最大文件清单定位体积来源：支持的图片、音视频可使用 qmuse assets upload 外置，替换引用并验证后再删除本地副本；JSON 等数据应精简或设计外置加载；JS/CSS 应优化依赖及构建产物；SVG、字体、模型及关联文件暂不支持该上传命令，需单独优化。清单路径为构建产物，上传前须确认对应的本地源文件；修复后重新导入。"
+      }
+    ],
+    "publishBudget": {
+      "metric": "APC_COMPRESSED_ARTIFACTS",
+      "packageBytes": 10931174,
+      "limitBytes": 9934464,
+      "reserveBytes": 65536,
+      "largestFiles": [
+        {
+          "path": "assets/chunk.TwNrn3Oo.js",
+          "sizeBytes": 15948499
+        },
+        {
+          "path": "assets/chunk.Bl-IvXyq.js",
+          "sizeBytes": 442626
+        },
+        {
+          "path": "assets/chunk.C9Q5_Zat.css",
+          "sizeBytes": 73858
+        },
+        {
+          "path": "index.html",
+          "sizeBytes": 6037
+        }
+      ]
+    }
+  },
+  "assetRepair": {
+    "preflightReport": ".qmuse/asset-preflight.json",
+    "artifactListAvailable": true,
+    "groups": [
+      {
+        "kind": "BUNDLE",
+        "artifactFiles": [
+          {
+            "path": "assets/chunk.TwNrn3Oo.js",
+            "sizeBytes": 15948499
+          },
+          {
+            "path": "assets/chunk.Bl-IvXyq.js",
+            "sizeBytes": 442626
+          },
+          {
+            "path": "assets/chunk.C9Q5_Zat.css",
+            "sizeBytes": 73858
+          },
+          {
+            "path": "index.html",
+            "sizeBytes": 6037
+          }
+        ],
+        "advice": "分析大依赖和重复代码，裁剪无用内容，移除非必要 source map 等产物；仅拆分 chunk 或懒加载不一定减少发布总包大小。JS/CSS 等代码不能使用 assets upload。"
+      }
+    ],
+    "localInspection": "NOT_NEEDED",
+    "localMediaCandidates": [],
+    "pathAdvice": "artifactFiles 是构建产物路径；localMediaCandidates 是当前源码中按大小排列的最多 20 个可上传候选，两者没有自动对应关系。上传前追踪引用并确认源文件，不能把构建产物路径直接传给上传命令。",
+    "uploadCommand": null,
+    "steps": [
+      "按服务端最大文件清单逐项定位体积来源；其中单文件大小未压缩，最终以 APC 压缩包检查为准。",
+      "分析大依赖和重复代码，裁剪无用内容，移除非必要 source map 等产物；仅拆分 chunk 或懒加载不一定减少发布总包大小。JS/CSS 等代码不能使用 assets upload。",
+      "修复后运行构建及相关页面验证；确认当前环境的应用绑定，再按 retryCommand / retryAdvice 重新导入。"
+    ]
+  },
+  "retryCommand": "qmuse import . --env prod",
+  "retryAdvice": "在当前项目目录修复源码后执行，将更新已绑定的应用。",
+  "environment": "prod",
+  "generatedAt": "2026-12-04T08:56:01.676Z"
+}

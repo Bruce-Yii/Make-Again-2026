@@ -1,0 +1,164 @@
+/* 引导页 · 琉璃：天空背景，一屏一件事；每一步挂载时浮现 */
+page { height: 100%; overflow: hidden; }
+.ob { height: 100vh; display: flex; flex-direction: column; overflow: hidden; }
+.ob button { margin: 0; line-height: 1; }
+.ob button::after { border: 0; }
+.ob-progress { display: flex; gap: 10rpx; padding: 8rpx 52rpx 0; flex-shrink: 0; }
+.ob-seg { flex: 1; height: 8rpx; border-radius: 4rpx; background: rgba(31,28,39,.1); transition: background .4s; }
+.ob-seg.is-done, .ob-seg.is-now { background: var(--ma-ink); }
+.ob-step { flex: 1; min-height: 0; display: flex; flex-direction: column; padding: 56rpx 48rpx calc(48rpx + env(safe-area-inset-bottom)); animation: ob-in .6s cubic-bezier(.2,.8,.2,1) both; }
+.ob-center { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 24rpx; padding: 0 60rpx; text-align: center; }
+.ob-center-text { text-align: center; display: block; }
+.ob-flex { flex: 1; min-height: 32rpx; }
+.ob-gap { margin-top: 20rpx !important; }
+.ob-h1 { display: block; font-size: 58rpx; font-weight: 600; line-height: 1.45; color: var(--ma-ink); margin-bottom: 48rpx; }
+.ob-h2 { display: block; font-size: 46rpx; font-weight: 600; line-height: 1.45; color: var(--ma-ink); }
+.ob-lead { display: block; margin: -24rpx 0 40rpx; font-size: 29rpx; line-height: 1.75; color: var(--ma-ink-2); white-space: pre-line; }
+.ob-muted { display: block; font-size: 26rpx; line-height: 1.7; color: var(--ma-ink-2); }
+.ob-strong { display: block; font-size: 32rpx; font-weight: 600; color: var(--ma-ink); margin-bottom: 4rpx; }
+.ob-wide { width: 100%; height: 104rpx !important; border-radius: 52rpx !important; font-size: 31rpx !important; }
+.ob-wide[disabled] { opacity: .35; }
+.ob-quiet { display: block; margin-top: 28rpx; text-align: center; font-size: 27rpx; color: var(--ma-ink-2); }
+.ob-voice { display: flex; align-items: center; gap: 12rpx; margin: 0 0 24rpx -12rpx; font-size: 26rpx; color: var(--ma-ink-2); }
+.ob-ph { color: var(--ma-ink-3); }
+
+/* 认识你：天空上一盏光，底下浮起一张弹层 */
+.ob-profile { padding: 0; }
+.ob-hero { flex: 1; display: flex; align-items: center; justify-content: center; }
+.ob-sheet { padding: 24rpx 48rpx calc(40rpx + env(safe-area-inset-bottom)); border-radius: 60rpx 60rpx 0 0; background: rgba(252,251,254,.97); box-shadow: 0 -30rpx 80rpx rgba(60,40,100,.16); animation: ob-sheet .6s cubic-bezier(.22,1.1,.36,1) .2s both; }
+.ob-grab { width: 80rpx; height: 10rpx; border-radius: 5rpx; background: rgba(31,28,39,.14); margin: 0 auto 36rpx; }
+.ob-sheet .ob-muted { margin: 10rpx 0 36rpx; }
+.ob-avatar-row { display: flex; align-items: center; gap: 28rpx; margin-bottom: 28rpx; }
+.ob .ob-avatar { width: 136rpx; height: 136rpx; padding: 0; border-radius: 50%; overflow: hidden; display: flex; align-items: center; justify-content: center; flex-shrink: 0; color: var(--ma-ink); background: rgba(31,28,39,.04); box-shadow: inset 0 0 0 3rpx rgba(31,28,39,.1); }
+.ob-avatar-img { width: 136rpx; height: 136rpx; }
+.ob-avatar-row .ob-muted { margin: 0; }
+.ob-field { display: flex; align-items: center; gap: 20rpx; height: 108rpx; padding: 0 32rpx; margin-bottom: 44rpx; border-radius: 32rpx; background: rgba(31,28,39,.04); box-shadow: inset 0 2rpx 6rpx rgba(80,60,120,.08); }
+.ob-field-label { font-size: 27rpx; color: var(--ma-ink-2); width: 80rpx; }
+.ob-input { flex: 1; height: 108rpx; font-size: 32rpx; color: var(--ma-ink); }
+.ob-field-big { height: 120rpx; background: rgba(255,255,255,.7); box-shadow: inset 0 2rpx 0 #FFF, 0 12rpx 30rpx rgba(110,90,150,.1); }
+.ob-field-big .ob-input { height: 120rpx; font-size: 36rpx; }
+.ob-fine { display: flex; justify-content: center; flex-wrap: wrap; margin-top: 26rpx; font-size: 23rpx; color: var(--ma-ink-3); }
+.ob-link { color: var(--ma-ink-2); }
+
+/* 你在想念谁：三张玻璃卡 */
+.ob-choice { display: flex; align-items: center; gap: 28rpx; padding: 36rpx 36rpx; margin-bottom: 24rpx; border-radius: 48rpx; transition: box-shadow .3s, transform .2s; animation: ob-in .6s cubic-bezier(.2,.8,.2,1) both; }
+.ob-choice:active { transform: scale(.98); }
+.ob-choice.is-on { box-shadow: inset 0 0 0 4rpx var(--ma-ink), 0 30rpx 70rpx rgba(110,90,150,.16); }
+.ob-choice-icon { width: 96rpx; height: 96rpx; border-radius: 32rpx; display: flex; align-items: center; justify-content: center; color: var(--ma-ink); flex-shrink: 0; }
+.tint-rose { background: linear-gradient(150deg, #FCE6EE, #F6D3E0); }
+.tint-violet { background: linear-gradient(150deg, #EEE7FB, #DCD0F6); }
+.tint-sky { background: linear-gradient(150deg, #E5EFFC, #CFE0F7); }
+.ob-choice-text { flex: 1; min-width: 0; }
+.ob-choice-text .ob-muted { font-size: 25rpx; }
+.ob-tick { width: 48rpx; height: 48rpx; border-radius: 50%; flex-shrink: 0; display: flex; align-items: center; justify-content: center; color: #FFF; box-shadow: inset 0 0 0 3rpx rgba(31,28,39,.18); transition: all .25s; }
+.is-on .ob-tick { background: var(--ma-pill); box-shadow: var(--ma-pill-shadow); }
+
+/* 开始访谈 */
+.ob-intro { align-items: center; }
+.ob-intro .ob-h2 { margin-top: 24rpx; }
+.ob-intro .ob-lead { margin: 24rpx 0 0; }
+
+/* 一问一答 */
+.ob-question { padding-top: 36rpx; }
+.ob-know { display: flex; align-items: center; gap: 20rpx; margin-bottom: 40rpx; font-size: 24rpx; color: var(--ma-ink-2); }
+.ob-know-bar { width: 140rpx; height: 10rpx; border-radius: 5rpx; background: rgba(255,255,255,.6); overflow: hidden; box-shadow: inset 0 1rpx 3rpx rgba(110,90,150,.2); }
+.ob-know-fill { height: 100%; border-radius: inherit; background: linear-gradient(90deg, #F7C6D2, #C9B6F0, #A9C7F0); transition: width .8s cubic-bezier(.2,.8,.2,1); }
+.ob-q { font-size: 50rpx; margin-bottom: 28rpx; }
+.ob-bubbles { display: flex; flex-wrap: wrap; gap: 16rpx; }
+.ob-bubble { padding: 16rpx 28rpx; border-radius: 999rpx; font-size: 26rpx; color: var(--ma-ink); background: rgba(255,255,255,.62); box-shadow: inset 0 2rpx 0 #FFF, 0 8rpx 20rpx rgba(110,90,150,.1); animation: ob-float-in .6s cubic-bezier(.2,.8,.2,1) both; }
+.ob-bubble:active { transform: scale(.96); background: rgba(255,255,255,.9); }
+.ob-stage { flex: 1; min-height: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8rpx; }
+.ob-composer { display: flex; align-items: flex-end; gap: 12rpx; padding: 16rpx 14rpx 16rpx 32rpx; margin-bottom: 24rpx; border-radius: 48rpx; background: rgba(255,255,255,.85); box-shadow: inset 0 2rpx 0 #FFF, 0 20rpx 50rpx rgba(110,90,150,.14); }
+.ob-textarea { flex: 1; min-height: 48rpx; max-height: 240rpx; padding: 14rpx 0; font-size: 30rpx; line-height: 44rpx; color: var(--ma-ink); }
+.ob .ob-send { width: 80rpx; height: 80rpx; padding: 0; border-radius: 50%; display: flex; align-items: center; justify-content: center; color: #FFF; background: var(--ma-pill); box-shadow: var(--ma-pill-shadow); flex-shrink: 0; }
+.ob .ob-send[disabled] { background: rgba(31,28,39,.14); box-shadow: none; color: #FFF; }
+.ob-controls { display: flex; align-items: center; justify-content: space-between; padding: 0 20rpx; }
+.ob-side { width: 160rpx; text-align: center; font-size: 28rpx; color: var(--ma-ink-2); padding: 20rpx 0; }
+.ob .ob-mic { position: relative; width: 168rpx; height: 168rpx; padding: 0; border-radius: 50%; display: flex; align-items: center; justify-content: center; color: #FFF; background: var(--ma-pill); box-shadow: 0 28rpx 60rpx rgba(31,28,39,.3); transition: transform .2s; touch-action: none; -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; -webkit-tap-highlight-color: transparent; }
+.ob .ob-mic::before { content: ''; position: absolute; inset: -20rpx; border-radius: 50%; border: 3rpx solid rgba(201,182,240,.6); }
+.ob .ob-mic.is-on { transform: scale(1.08); }
+.ob .ob-mic.is-on::before { animation: ob-ripple 1.6s ease-out infinite; }
+.ob-mic-space { width: 168rpx; }
+.ob-crisis { padding: 36rpx; border-radius: 44rpx; margin-bottom: 24rpx; }
+.ob-crisis-text { display: block; font-size: 30rpx; line-height: 1.8; color: var(--ma-ink); }
+.ob-row { display: flex; gap: 16rpx; margin-top: 24rpx; }
+.ob .ob-call { height: 76rpx; padding: 0 30rpx; border-radius: 38rpx; display: flex; align-items: center; background: #B4566F; color: #FFF; font-size: 26rpx; font-weight: 600; }
+.ob .ob-call.is-quiet { background: rgba(255,255,255,.85); color: #B4566F; }
+
+/* 报告信 */
+.ob-report { padding-top: 32rpx; }
+.ob-paper-scroll { flex: 1; min-height: 0; margin: 24rpx -8rpx 32rpx; }
+.ob-paper { margin: 8rpx 8rpx 40rpx; padding: 52rpx 48rpx; border-radius: 12rpx 44rpx 12rpx 44rpx; background-color: #FFFDF9; background-image: repeating-linear-gradient(180deg, transparent 0, transparent 67rpx, rgba(155,131,201,.13) 67rpx, rgba(155,131,201,.13) 68rpx); box-shadow: 0 4rpx 0 #EFE8DD, 0 40rpx 90rpx rgba(110,90,150,.18); animation: ob-paper .9s cubic-bezier(.2,.8,.2,1) both; }
+.ob-paper-to { display: block; font-size: 26rpx; color: #8C7DAA; margin-bottom: 18rpx; }
+.ob-paper-title { display: block; font-size: 44rpx; font-weight: 600; line-height: 1.45; color: var(--ma-ink); margin-bottom: 24rpx; }
+.ob-paper-quote { display: block; margin-bottom: 24rpx; padding-left: 24rpx; border-left: 4rpx solid #D8C6F2; font-size: 30rpx; line-height: 1.75; color: #4A4258; }
+.ob-paper-body { display: block; font-size: 30rpx; line-height: 68rpx; color: #4A4258; white-space: pre-wrap; }
+.ob-tags { display: flex; flex-wrap: wrap; gap: 14rpx; margin-top: 28rpx; font-family: -apple-system, 'PingFang SC', sans-serif; }
+.ob-tag { padding: 8rpx 22rpx; border-radius: 999rpx; background: rgba(155,131,201,.14); font-size: 24rpx; color: #5E4D84; }
+.ob-paper-wait { min-height: 600rpx; }
+
+/* 一行一行浮现的话 */
+.ob-lines { margin-top: 40rpx; text-align: center; }
+.ob-line { display: block; font-size: 32rpx; line-height: 1.9; color: var(--ma-ink-2); opacity: 0; animation: ob-line 1.1s cubic-bezier(.2,.8,.2,1) both; }
+.ob-line-big { font-size: 46rpx; font-weight: 600; color: var(--ma-ink); margin-bottom: 12rpx; }
+.ob-comfort .ob-line { font-size: 36rpx; color: var(--ma-ink); }
+.ob-late { width: 100%; opacity: 0; animation: ob-in .8s cubic-bezier(.2,.8,.2,1) both; }
+.ob-rise { animation: ob-rise 1.6s cubic-bezier(.2,.8,.2,1) both; }
+.ob-quiet-sm { margin-top: 16rpx; font-size: 24rpx; color: var(--ma-ink-3); }
+
+/* 三个约定 */
+.ob-promise { display: flex; align-items: center; gap: 28rpx; padding: 32rpx 36rpx; margin-bottom: 22rpx; border-radius: 44rpx; animation: ob-in .7s cubic-bezier(.2,.8,.2,1) both; }
+.ob-promise-no { width: 72rpx; height: 72rpx; border-radius: 50%; flex-shrink: 0; display: flex; align-items: center; justify-content: center; font-family: var(--ma-serif); font-size: 32rpx; font-weight: 600; color: var(--ma-ink); background: linear-gradient(150deg, #FFF3E8, #EEE4FB); box-shadow: inset 0 2rpx 0 #FFF; }
+.ob-promise .ob-muted { font-size: 25rpx; }
+
+/* 一起呼吸：吸 4 秒，呼 6 秒 */
+.ob-breath-top { margin-top: 24rpx; }
+.ob-breath.is-on { animation: ob-breathe 10s ease-in-out .6s infinite; }
+.ob-breath-text { display: block; margin: 36rpx 0 12rpx; font-size: 44rpx; font-weight: 600; color: var(--ma-ink); text-align: center; min-height: 64rpx; }
+
+/* 等回答时：先把你的话放在上面，再说一句暖的 */
+.ob-echo { margin-bottom: 28rpx; padding: 24rpx 32rpx; border-radius: 12rpx 40rpx 40rpx 40rpx; background: rgba(255,255,255,.7); font-size: 28rpx; line-height: 1.7; color: var(--ma-ink-2); max-height: 260rpx; overflow: hidden; animation: ob-in .5s cubic-bezier(.2,.8,.2,1) both; }
+.ob-think-line { animation: ob-in .6s cubic-bezier(.2,.8,.2,1) both; }
+.ob-paper-note { display: block; margin-top: 32rpx; font-size: 24rpx; line-height: 1.7; color: #8C7DAA; }
+
+@keyframes ob-line { from { opacity: 0; transform: translateY(16rpx); } to { opacity: 1; transform: none; } }
+@keyframes ob-rise { from { opacity: 0; transform: translateY(80rpx) scale(.7); } to { opacity: 1; transform: none; } }
+@keyframes ob-breathe { 0% { transform: scale(.72); } 40% { transform: scale(1.12); } 100% { transform: scale(.72); } }
+@keyframes ob-in { from { opacity: 0; transform: translateY(30rpx); } to { opacity: 1; transform: none; } }
+@keyframes ob-sheet { from { transform: translateY(100%); } to { transform: none; } }
+@keyframes ob-float-in { from { opacity: 0; transform: translateY(20rpx) scale(.92); } to { opacity: 1; transform: none; } }
+@keyframes ob-float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-8rpx); } }
+@keyframes ob-ripple { from { transform: scale(1); opacity: .9; } to { transform: scale(1.5); opacity: 0; } }
+@keyframes ob-paper { from { opacity: 0; transform: translateY(60rpx) rotate(-1.5deg); } to { opacity: 1; transform: none; } }
+@media (prefers-reduced-motion: reduce) { .ob-line, .ob-late { animation: none; opacity: 1; } .ob-step, .ob-sheet, .ob-choice, .ob-bubble, .ob-paper, .ob-promise, .ob-rise, .ob-breath.is-on, .ob-echo, .ob-think-line, .ob .ob-mic.is-on::before { animation: none; } }
+/* 等回答：只有你的话和三个轻轻跳动的点 */
+.ob-echo { align-self: flex-end; max-width: 80%; border-radius: 40rpx 40rpx 12rpx 40rpx; }
+.ob-dots { display: flex; gap: 12rpx; padding: 20rpx 8rpx; }
+.ob-dots view { width: 14rpx; height: 14rpx; border-radius: 50%; background: var(--ma-ink-2); opacity: .3; animation: ob-dot 1.2s ease-in-out infinite; }
+.ob-dots view:nth-child(2) { animation-delay: .15s; }
+.ob-dots view:nth-child(3) { animation-delay: .3s; }
+@keyframes ob-dot { 0%, 60%, 100% { opacity: .25; transform: none; } 30% { opacity: .8; transform: translateY(-8rpx); } }
+
+.ob-choice-img { width: 104rpx; height: 104rpx; flex-shrink: 0; margin: -8rpx 0; filter: drop-shadow(0 10rpx 14rpx rgba(110,90,150,.16)); transition: transform .35s cubic-bezier(.3,1.4,.5,1); }
+.is-on .ob-choice-img { transform: scale(1.1) rotate(-4deg); }
+
+
+
+/* 「以后慢慢聊」：常驻在右下角，不抢主按钮，但一直在那儿。
+   不用 absolute 靠底，是因为各屏内容高度不同，会被内容顶开或压住；
+   固定在右下角，每一屏都在同一个位置。 */
+.ob-leave {
+  position: fixed;
+  right: 36rpx;
+  bottom: calc(40rpx + env(safe-area-inset-bottom));
+  z-index: 30;
+  padding: 14rpx 26rpx;
+  border-radius: 999rpx;
+  font-size: 23rpx;
+  letter-spacing: .06em;
+  color: rgba(31, 28, 39, .48);
+  background: rgba(255, 255, 255, .72);
+  box-shadow: inset 0 2rpx 0 #FFF, 0 6rpx 20rpx rgba(110, 90, 150, .12);
+}
+.ob-leave:active { opacity: .55; transform: scale(.96); }
+

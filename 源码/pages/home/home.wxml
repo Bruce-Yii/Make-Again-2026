@@ -1,0 +1,49 @@
+<view class="screen home-screen">
+  <view class="home-head">
+    <text class="home-date">{{dateLabel}}</text>
+    <text class="home-title ma-serif">{{greeting}}{{nickname ? '，' + nickname : ''}}</text>
+    <view wx:if="{{hasGuest}}" class="home-sub"><text>我们一起走到第 {{days}} 天了。</text><text class="home-sub-line">今天不用很好，慢慢来就可以。</text></view>
+    <text wx:else class="home-sub">一切，都可以慢慢来。</text>
+  </view>
+  <view wx:if="{{loadError}}" class="error home-error"><text>{{loadError}}</text><button class="home-link" bindtap="retry">重试</button></view>
+
+  <view wx:if="{{care}}" class="ma-glass home-card care-card">
+    <view class="care-top"><view class="ma-label"><view class="ma-label-dot"></view><text>{{care.from || '想对你说'}}</text></view><button class="care-more" bindtap="careMenu" aria-label="关怀设置"><t-icon name="more" size="34rpx"/></button></view>
+    <text class="care-text ma-serif">{{care.text}}</text>
+    <button class="ma-pill is-soft care-accept" hover-class="ma-pill-pressed" data-id="{{care.id}}" bindtap="acceptCare">收下了</button>
+  </view>
+  <view wx:elif="{{!hasGuest}}" class="ma-glass home-card care-card">
+    <view class="ma-label"><view class="ma-label-dot"></view><text>第一次来</text></view>
+    <text class="care-text ma-serif">不用想好要说什么。先和我说说你今天过得怎么样，我们慢慢来。</text>
+  </view>
+
+  <view class="ma-glass home-card goal-card">
+    <view class="goal-head">
+      <view class="ma-label"><view class="ma-label-dot"></view><text>{{goals.length > 1 ? '今天的几件小事' : '今天的一件小事'}}</text></view>
+      <text wx:if="{{goals.length}}" class="goal-count">{{goalDone}} / {{goals.length}}</text>
+    </view>
+    <view wx:for="{{goals}}" wx:key="id" class="goal-row {{item.done ? 'is-done' : ''}} {{justDone === item.id ? 'just-done' : ''}}" data-id="{{item.id}}" bindtap="toggleGoal">
+      <view class="goal-check"><t-icon wx:if="{{item.done}}" name="check" size="26rpx"/></view>
+      <text class="goal-text ma-serif">{{item.text}}</text>
+    </view>
+    <text wx:if="{{!goals.length}}" class="goal-empty">聊天时我们约好的小事，会出现在这里。做到了就点一下，不做也没关系。</text>
+  </view>
+
+  <view class="ma-glass home-card mood-card">
+    <text class="ma-label">{{moodSummary || '这一周'}}</text>
+    <view class="mood-week">
+      <view wx:for="{{mood}}" wx:key="key" class="mood-day {{index === 6 ? 'is-today' : ''}}">
+        <view class="mood-bead {{item.level ? 'is-on' : ''}}" style="{{item.level ? 'opacity:' + (0.45 + item.level * 0.11) : ''}}"></view>
+        <text class="mood-label">{{item.label}}</text>
+      </view>
+    </view>
+  </view>
+
+  <view class="home-spacer"></view>
+  <view class="home-composer" hover-class="home-composer-pressed" bindtap="startChat" aria-label="和我说说">
+    <text class="home-composer-text">{{hasGuest ? '和我说说今天…' : '点这里，开始聊天'}}</text>
+    <view class="home-composer-mic"><t-icon name="microphone" size="40rpx"/></view>
+    <view class="home-composer-send"><t-icon name="arrow-up" size="34rpx"/></view>
+  </view>
+</view>
+<author-letter wx:if="{{showFirstLetter}}" id="first-letter" first="{{true}}" saving="{{savingLetter}}" bind:begin="beginLetter" bind:archive="archiveLetter" bind:cancel="cancelLetter"/>

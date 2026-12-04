@@ -1,0 +1,25 @@
+const { test, beforeEach } = require('node:test')
+const assert = require('node:assert/strict')
+const { emojiCount, isSticker } = require('../utils/emoji')
+const service = require('../utils/local-service')
+let saved
+beforeEach(() => { saved = undefined; global.wx = { getStorageSync: () => saved === undefined ? '' : JSON.parse(JSON.stringify(saved)), setStorageSync: (_k, v) => { saved = JSON.parse(JSON.stringify(v)) } } })
+test('按看到的完整表情计数，文字和标点不算表情', () => {
+  assert.equal(emojiCount('👨‍👩‍👧‍👦'), 1); assert.equal(emojiCount('🇨🇳'), 1); assert.equal(emojiCount('👍🏻👍🏻'), 2); assert.equal(emojiCount('1️⃣'), 1); assert.equal(emojiCount('#⃣'), 1); assert.equal(emojiCount('1'), 0); assert.equal(emojiCount('12岁'), 0)
+  for (const t of ['……', 'かな', '好😊', '']) assert.equal(emojiCount(t), 0, t)
+  assert.equal(isSticker('😊😊😊'), true); assert.equal(isSticker('😊😊😊😊'), false)
+})
+test('建档问答只发表情会被拦下（引导页和聊天页共用同一个服务）', () => {
+  assert.throws(() => service.answerQuestion({ text: '😊😊😊😊' }), { code: 'EMOJI_ONLY' })
+  service.acceptConsent()
+  assert.throws(() => service.sendChatMessage({ text: '😊' }), { code: 'EMOJI_ONLY' })
+})
+test('表情回应存在消息本身，删消息时一起没了', () => {
+  service.acceptConsent()
+  const { id } = service.sendChatMessage({ text: '你好' })
+  service.setReaction(id, '❤️')
+  assert.equal(service.listMessages().find(m => m.id === id).reaction, '❤️')
+  service.setReaction(id, '❤️')
+  assert.equal(service.listMessages().find(m => m.id === id).reaction, undefined)
+  assert.equal(JSON.stringify(saved).indexOf('ma_reactions'), -1)
+})

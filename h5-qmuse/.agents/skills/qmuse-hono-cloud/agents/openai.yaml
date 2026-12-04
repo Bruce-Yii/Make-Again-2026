@@ -1,0 +1,4 @@
+interface:
+  display_name: "QMuse Hono Cloud"
+  short_description: "按 Backend-first Hono 架构构建 QMuse 云服务"
+  default_prompt: "使用 $qmuse-hono-cloud 为当前 QMuse 应用新增或演进云服务能力。"

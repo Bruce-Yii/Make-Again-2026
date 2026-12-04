@@ -1,0 +1,7 @@
+<view class="light is-{{state}}" style="width: {{size}}rpx; height: {{size}}rpx;" aria-hidden="true">
+  <view class="light-ring"></view>
+  <view class="light-ring ring-2"></view>
+  <view class="light-bloom"></view>
+  <view class="light-halo"></view>
+  <view class="light-core" style="width: {{size * 0.22}}rpx; height: {{size * 0.22}}rpx;"></view>
+</view>

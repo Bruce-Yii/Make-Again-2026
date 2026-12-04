@@ -1,0 +1,26 @@
+.me { padding: 4rpx 0 24rpx; color: #1F1C27; }
+.me-id { display: flex; align-items: center; gap: 28rpx; margin-bottom: 12rpx; }
+button.me-avatar { margin: 0; padding: 0; width: 128rpx; height: 128rpx; border-radius: 50%; overflow: hidden; flex-shrink: 0; box-shadow: 0 0 0 4rpx #FFF, 0 12rpx 30rpx rgba(110,90,150,.2); }
+button.me-avatar::after { border: 0; }
+.me-pressed { transform: scale(.95); }
+.me-avatar-img { width: 128rpx; height: 128rpx; }
+.me-avatar-empty { width: 128rpx; height: 128rpx; display: flex; align-items: center; justify-content: center; color: rgba(31,28,39,.5); background: linear-gradient(160deg, #FBE6EE, #E3DCF6); }
+.me-id-main { flex: 1; min-width: 0; }
+.me-name { height: 64rpx; font-family: 'Songti SC', 'STSong', serif; font-size: 42rpx; font-weight: 600; color: #1F1C27; }
+.me-sub { display: block; font-size: 25rpx; color: rgba(31,28,39,.5); }
+.me-group { display: block; margin: 40rpx 8rpx 12rpx; font-size: 24rpx; color: rgba(31,28,39,.4); }
+.me-rows { border-radius: 36rpx; background: rgba(31,28,39,.03); overflow: hidden; }
+.me-row { display: flex; align-items: center; gap: 12rpx; padding: 32rpx 32rpx; font-size: 30rpx; color: rgba(31,28,39,.35); }
+.me-row > text:first-child { flex: 1; color: #1F1C27; }
+.me-row + .me-row { border-top: 1rpx solid rgba(31,28,39,.06); }
+.me-row:active { background: rgba(31,28,39,.04); }
+.me-note { font-size: 26rpx; color: rgba(31,28,39,.45); }
+.me-toggle { position: relative; width: 92rpx; height: 56rpx; border-radius: 28rpx; background: rgba(31,28,39,.12); transition: background .25s; }
+.me-toggle.is-on { background: linear-gradient(180deg, #3B3646, #1F1C27); }
+.me-knob { position: absolute; top: 6rpx; left: 6rpx; width: 44rpx; height: 44rpx; border-radius: 50%; background: #FFF; box-shadow: 0 4rpx 10rpx rgba(0,0,0,.15); transition: transform .3s cubic-bezier(.3,1.3,.5,1); }
+.is-on .me-knob { transform: translateX(36rpx); }
+.me-danger { display: block; margin-top: 48rpx; text-align: center; font-size: 26rpx; color: rgba(31,28,39,.4); }
+
+.me-row-main { flex: 1; min-width: 0; }
+.me-row-title { display: block; font-size: 30rpx; color: #1F1C27; }
+.me-row-desc { display: block; margin-top: 6rpx; font-size: 23rpx; line-height: 1.5; color: rgba(31,28,39,.45); }

@@ -1,0 +1,717 @@
+{
+  "has_more": false,
+  "messages": [
+    {
+      "chat_id": "oc_24d91b9fb918d24f5151919640e36843",
+      "content": "程佳锐 started the group chat.",
+      "create_time": "2026-12-01 01:13",
+      "deleted": false,
+      "message_app_link": "https://applink.feishu.cn/client/chat/open?openChatId=oc_24d91b9fb918d24f5151919640e36843&position=1",
+      "message_id": "om_x100b7feea2c714a8df25c5ed45fbc95",
+      "message_position": "1",
+      "msg_type": "system",
+      "sender": {
+        "id": "",
+        "id_type": "",
+        "sender_type": "",
+        "tenant_key": ""
+      },
+      "updated": false
+    },
+    {
+      "chat_id": "oc_24d91b9fb918d24f5151919640e36843",
+      "content": "程佳锐 invited 余奕, Venus to the group. New members can view all chat history.",
+      "create_time": "2026-12-01 21:17",
+      "deleted": false,
+      "message_app_link": "https://applink.feishu.cn/client/chat/open?openChatId=oc_24d91b9fb918d24f5151919640e36843&position=2",
+      "message_id": "om_x100b7fd8c397b0a0b0e6bd5393cfe2a",
+      "message_position": "2",
+      "msg_type": "system",
+      "sender": {
+        "id": "",
+        "id_type": "",
+        "sender_type": "",
+        "tenant_key": ""
+      },
+      "updated": false
+    },
+    {
+      "chat_id": "oc_24d91b9fb918d24f5151919640e36843",
+      "content": "[Invalid text JSON]",
+      "create_time": "2026-12-01 21:24",
+      "deleted": true,
+      "message_app_link": "https://applink.feishu.cn/client/chat/open?openChatId=oc_24d91b9fb918d24f5151919640e36843&position=3",
+      "message_id": "om_x100b7fd8e6fdc0a0c30691c259addac",
+      "message_position": "3",
+      "msg_type": "text",
+      "sender": {
+        "id": "ou_376f2483be8c39505949972070b18925",
+        "id_type": "open_id",
+        "is_agent": false,
+        "name": "程佳锐",
+        "sender_i18n_names": {
+          "zh_cn": "程佳锐"
+        },
+        "sender_type": "user",
+        "tenant_key": "18682222e9875a4d"
+      },
+      "update_time": "2026-12-01 21:57",
+      "updated": true
+    },
+    {
+      "chat_id": "oc_24d91b9fb918d24f5151919640e36843",
+      "content": "Note: Avoid frauds by verifying the identity of the person before making any transaction.",
+      "create_time": "2026-12-01 21:24",
+      "deleted": false,
+      "message_app_link": "https://applink.feishu.cn/client/chat/open?openChatId=oc_24d91b9fb918d24f5151919640e36843&position=4",
+      "message_id": "om_x100b7fd8e6f978a4de14306fd71c659",
+      "message_position": "4",
+      "msg_type": "system",
+      "sender": {
+        "id": "",
+        "id_type": "",
+        "sender_type": "",
+        "tenant_key": ""
+      },
+      "updated": false
+    },
+    {
+      "chat_id": "oc_24d91b9fb918d24f5151919640e36843",
+      "content": "程佳锐 invited Zen to the group. New members can view all chat history.",
+      "create_time": "2026-12-01 21:45",
+      "deleted": false,
+      "message_app_link": "https://applink.feishu.cn/client/chat/open?openChatId=oc_24d91b9fb918d24f5151919640e36843&position=5",
+      "message_id": "om_x100b7fd8b847b4a0de383f3a08e6647",
+      "message_position": "5",
+      "msg_type": "system",
+      "sender": {
+        "id": "",
+        "id_type": "",
+        "sender_type": "",
+        "tenant_key": ""
+      },
+      "updated": false
+    },
+    {
+      "chat_id": "oc_24d91b9fb918d24f5151919640e36843",
+      "content": "大家好～这个群专门跟进这个比赛，信息如下：\n负责人：余奕｜成员：陈籽言、郝广昱、程佳锐\n链接：https://emerge.alipay.com/\n截止：2026-12-06 00:00（建议 12-05 白天交）\n概述：报名即提交作品，线上；作品要放进支付宝生态（托管到 QMuse，或上架支付宝小程序/H5）；可以自带想法，也可以从「阿宝许愿池」接需求；首轮前 200 名各得价值 ¥5,000 创作激励；12-07 至 12-15 评审。\n分工：\n• 余奕：用 vibe coding 做 Make Again 的 H5 版，托管到 QMuse，负责报名提交\n• 陈籽言：截图和配图，去许愿池找和「离别、想念」相关的真实愿望当切入点\n• 郝广昱：帮余奕用手机测 H5，找到的 bug 截图发群里\n• 程佳锐：写作品介绍文档（提交时用的那份）\n一步步怎么做：\n1. 打开上面链接，用支付宝扫码登录，看清提交页要填什么（作品名、介绍、链接、截图）\n2. 余奕：按《使用说明》的流程，把「建档 → 陪伴聊天 → 告别仪式」做成一个能在手机浏览器打开的 H5，先跑通再求好看\n3. 托管到 QMuse，拿到可访问链接，发到群里大家用手机试一遍\n4. 陈籽言：截 4–6 张关键页面图，配一句话说明\n5. 程佳锐把介绍文档发群里，余奕 12-05 白天提交，交完把截图发群里\n建议：赛道可选「生活好帮手」。\n有问题直接在群里说，我随时帮忙。",
+      "create_time": "2026-12-01 21:59",
+      "deleted": false,
+      "message_app_link": "https://applink.feishu.cn/client/chat/open?openChatId=oc_24d91b9fb918d24f5151919640e36843&position=6",
+      "message_id": "om_x100b7fd96284f4acdfd1a237dbe40eb",
+      "message_position": "6",
+      "msg_type": "text",
+      "sender": {
+        "id": "ou_376f2483be8c39505949972070b18925",
+        "id_type": "open_id",
+        "is_agent": false,
+        "name": "程佳锐",
+        "sender_i18n_names": {
+          "zh_cn": "程佳锐"
+        },
+        "sender_type": "user",
+        "tenant_key": "18682222e9875a4d"
+      },
+      "update_time": "2026-12-01 21:59",
+      "updated": true
+    },
+    {
+      "chat_id": "oc_24d91b9fb918d24f5151919640e36843",
+      "content": "Note: Avoid frauds by verifying the identity of the person before making any transaction.",
+      "create_time": "2026-12-01 21:59",
+      "deleted": false,
+      "message_app_link": "https://applink.feishu.cn/client/chat/open?openChatId=oc_24d91b9fb918d24f5151919640e36843&position=7",
+      "message_id": "om_x100b7fd962813cacc4a68c125d2ef42",
+      "message_position": "7",
+      "msg_type": "system",
+      "sender": {
+        "id": "",
+        "id_type": "",
+        "sender_type": "",
+        "tenant_key": ""
+      },
+      "updated": false
+    },
+    {
+      "chat_id": "oc_24d91b9fb918d24f5151919640e36843",
+      "content": "收到",
+      "create_time": "2026-12-01 22:21",
+      "deleted": false,
+      "message_app_link": "https://applink.feishu.cn/client/chat/open?openChatId=oc_24d91b9fb918d24f5151919640e36843&position=8",
+      "message_id": "om_x100b7fd9320ec534b490d13ca74d22b",
+      "message_position": "8",
+      "msg_type": "text",
+      "sender": {
+        "id": "ou_c17410a1ee0d8bf313331e61878687a6",
+        "id_type": "open_id",
+        "is_agent": false,
+        "name": "余奕",
+        "sender_type": "user",
+        "tenant_key": "18682222e9875a4d"
+      },
+      "updated": false
+    },
+    {
+      "chat_id": "oc_24d91b9fb918d24f5151919640e36843",
+      "content": "程佳锐 更新了群描述: {new_description}",
+      "create_time": "2026-12-02 12:26",
+      "deleted": false,
+      "message_app_link": "https://applink.feishu.cn/client/chat/open?openChatId=oc_24d91b9fb918d24f5151919640e36843&position=9",
+      "message_id": "om_x100b7fcd930784a0df8818369bd1436",
+      "message_position": "9",
+      "msg_type": "system",
+      "sender": {
+        "id": "",
+        "id_type": "",
+        "sender_type": "",
+        "tenant_key": ""
+      },
+      "updated": false
+    },
+    {
+      "chat_id": "oc_24d91b9fb918d24f5151919640e36843",
+      "content": "https://b1sdclst20lx.app.qmuse.pub",
+      "create_time": "2026-12-02 14:30",
+      "deleted": false,
+      "message_app_link": "https://applink.feishu.cn/client/chat/open?openChatId=oc_24d91b9fb918d24f5151919640e36843&position=10",
+      "message_id": "om_x100b7fcffe2420a4b07e845a3558290",
+      "message_position": "10",
+      "msg_type": "text",
+      "sender": {
+        "id": "ou_c17410a1ee0d8bf313331e61878687a6",
+        "id_type": "open_id",
+        "is_agent": false,
+        "name": "余奕",
+        "sender_type": "user",
+        "tenant_key": "18682222e9875a4d"
+      },
+      "update_time": "2026-12-02 14:30",
+      "updated": true
+    },
+    {
+      "chat_id": "oc_24d91b9fb918d24f5151919640e36843",
+      "content": "已经做成 h5 部署到 qmuse 了",
+      "create_time": "2026-12-02 14:30",
+      "deleted": false,
+      "message_app_link": "https://applink.feishu.cn/client/chat/open?openChatId=oc_24d91b9fb918d24f5151919640e36843&position=11",
+      "message_id": "om_x100b7fcffcdc3108cf58aff9038bdd7",
+      "message_position": "11",
+      "msg_type": "text",
+      "sender": {
+        "id": "ou_c17410a1ee0d8bf313331e61878687a6",
+        "id_type": "open_id",
+        "is_agent": false,
+        "name": "余奕",
+        "sender_type": "user",
+        "tenant_key": "18682222e9875a4d"
+      },
+      "updated": false
+    },
+    {
+      "chat_id": "oc_24d91b9fb918d24f5151919640e36843",
+      "content": "后端接的是和小程序一样的",
+      "create_time": "2026-12-02 14:31",
+      "deleted": false,
+      "message_app_link": "https://applink.feishu.cn/client/chat/open?openChatId=oc_24d91b9fb918d24f5151919640e36843&position=12",
+      "message_id": "om_x100b7fcffd25c0acb4b24d7684cc027",
+      "message_position": "12",
+      "msg_type": "text",
+      "sender": {
+        "id": "ou_c17410a1ee0d8bf313331e61878687a6",
+        "id_type": "open_id",
+        "is_agent": false,
+        "name": "余奕",
+        "sender_type": "user",
+        "tenant_key": "18682222e9875a4d"
+      },
+      "updated": false
+    },
+    {
+      "chat_id": "oc_24d91b9fb918d24f5151919640e36843",
+      "content": "密码是makeagain",
+      "create_time": "2026-12-02 14:31",
+      "deleted": false,
+      "message_app_link": "https://applink.feishu.cn/client/chat/open?openChatId=oc_24d91b9fb918d24f5151919640e36843&position=13",
+      "message_id": "om_x100b7fcffa71a888b07d96ed7259df5",
+      "message_position": "13",
+      "msg_type": "text",
+      "sender": {
+        "id": "ou_c17410a1ee0d8bf313331e61878687a6",
+        "id_type": "open_id",
+        "is_agent": false,
+        "name": "余奕",
+        "sender_type": "user",
+        "tenant_key": "18682222e9875a4d"
+      },
+      "updated": false
+    },
+    {
+      "chat_id": "oc_24d91b9fb918d24f5151919640e36843",
+      "content": "OK",
+      "create_time": "2026-12-02 14:32",
+      "deleted": false,
+      "message_app_link": "https://applink.feishu.cn/client/chat/open?openChatId=oc_24d91b9fb918d24f5151919640e36843&position=14",
+      "message_id": "om_x100b7fcff9b3a8a8b360b11b6ba2ab7",
+      "message_position": "14",
+      "msg_type": "text",
+      "sender": {
+        "id": "ou_6785d09f615e6a54e57658fa45537d59",
+        "id_type": "open_id",
+        "is_agent": false,
+        "name": "Venus",
+        "sender_type": "user",
+        "tenant_key": "18682222e9875a4d"
+      },
+      "updated": false
+    },
+    {
+      "chat_id": "oc_24d91b9fb918d24f5151919640e36843",
+      "content": "<p>https://rcnl9l67b4wm.feishu.cn/wiki/QKBxwOCpFihM6zkMl89c0Frin6e?from=auth_notice&hash=e4849067afda1fb9ff444ed7ef9cb4bd</p>",
+      "create_time": "2026-12-02 16:45",
+      "deleted": false,
+      "message_app_link": "https://applink.feishu.cn/client/chat/open?openChatId=oc_24d91b9fb918d24f5151919640e36843&position=15",
+      "message_id": "om_x100b7fc9e728388ccffd64fcb684f4e",
+      "message_position": "15",
+      "msg_type": "text",
+      "sender": {
+        "id": "ou_be201c59d42dd09644cc0f93720a8b7e",
+        "id_type": "open_id",
+        "is_agent": false,
+        "name": "Zen",
+        "sender_type": "user",
+        "tenant_key": "18682222e9875a4d"
+      },
+      "updated": false
+    },
+    {
+      "chat_id": "oc_24d91b9fb918d24f5151919640e36843",
+      "content": "OK",
+      "create_time": "2026-12-02 16:46",
+      "deleted": false,
+      "message_app_link": "https://applink.feishu.cn/client/chat/open?openChatId=oc_24d91b9fb918d24f5151919640e36843&position=16",
+      "message_id": "om_x100b7fc9e331a84cce76fb7dc0efcf6",
+      "message_position": "16",
+      "msg_type": "text",
+      "sender": {
+        "id": "ou_c17410a1ee0d8bf313331e61878687a6",
+        "id_type": "open_id",
+        "is_agent": false,
+        "name": "余奕",
+        "sender_type": "user",
+        "tenant_key": "18682222e9875a4d"
+      },
+      "updated": false
+    },
+    {
+      "chat_id": "oc_24d91b9fb918d24f5151919640e36843",
+      "content": "测试质量很高",
+      "create_time": "2026-12-02 16:47",
+      "deleted": false,
+      "message_app_link": "https://applink.feishu.cn/client/chat/open?openChatId=oc_24d91b9fb918d24f5151919640e36843&position=17",
+      "message_id": "om_x100b7fc9ff6feca0cfe517617b1be45",
+      "message_position": "17",
+      "msg_type": "text",
+      "sender": {
+        "id": "ou_c17410a1ee0d8bf313331e61878687a6",
+        "id_type": "open_id",
+        "is_agent": false,
+        "name": "余奕",
+        "sender_type": "user",
+        "tenant_key": "18682222e9875a4d"
+      },
+      "updated": false
+    },
+    {
+      "chat_id": "oc_24d91b9fb918d24f5151919640e36843",
+      "content": "[谢谢]",
+      "create_time": "2026-12-02 16:49",
+      "deleted": false,
+      "message_app_link": "https://applink.feishu.cn/client/chat/open?openChatId=oc_24d91b9fb918d24f5151919640e36843&position=18",
+      "message_id": "om_x100b7fc9f64d3c80b095615594becdf",
+      "message_position": "18",
+      "msg_type": "text",
+      "sender": {
+        "id": "ou_be201c59d42dd09644cc0f93720a8b7e",
+        "id_type": "open_id",
+        "is_agent": false,
+        "name": "Zen",
+        "sender_type": "user",
+        "tenant_key": "18682222e9875a4d"
+      },
+      "updated": false
+    },
+    {
+      "chat_id": "oc_24d91b9fb918d24f5151919640e36843",
+      "content": "OK了都搞定了，等你有时间了再试试",
+      "create_time": "2026-12-02 18:06",
+      "deleted": false,
+      "message_app_link": "https://applink.feishu.cn/client/chat/open?openChatId=oc_24d91b9fb918d24f5151919640e36843&position=19",
+      "message_id": "om_x100b7fca92e4a8b0cf2184e68fd54c2",
+      "message_position": "19",
+      "msg_type": "text",
+      "sender": {
+        "id": "ou_c17410a1ee0d8bf313331e61878687a6",
+        "id_type": "open_id",
+        "is_agent": false,
+        "name": "余奕",
+        "sender_type": "user",
+        "tenant_key": "18682222e9875a4d"
+      },
+      "updated": false
+    },
+    {
+      "chat_id": "oc_24d91b9fb918d24f5151919640e36843",
+      "content": "OK",
+      "create_time": "2026-12-02 18:39",
+      "deleted": false,
+      "message_app_link": "https://applink.feishu.cn/client/chat/open?openChatId=oc_24d91b9fb918d24f5151919640e36843&position=20",
+      "message_id": "om_x100b7fcb1974b0a0b3639981334127c",
+      "message_position": "20",
+      "msg_type": "text",
+      "sender": {
+        "id": "ou_be201c59d42dd09644cc0f93720a8b7e",
+        "id_type": "open_id",
+        "is_agent": false,
+        "name": "Zen",
+        "sender_type": "user",
+        "tenant_key": "18682222e9875a4d"
+      },
+      "updated": false
+    },
+    {
+      "chat_id": "oc_24d91b9fb918d24f5151919640e36843",
+      "content": "<file key=\"file_v3_00181_1d105bf1-1b3f-49c9-bcff-702c06a19f9g\" name=\"1e9f6ae49254548fee4b8bcb778056cde97ff6f0aab83aaae3628add4ef19a41.png\"/>",
+      "create_time": "2026-12-03 10:02",
+      "deleted": false,
+      "message_app_link": "https://applink.feishu.cn/client/chat/open?openChatId=oc_24d91b9fb918d24f5151919640e36843&position=21",
+      "message_id": "om_x100b7e3892e60488cd0045b7eb4d96c",
+      "message_position": "21",
+      "msg_type": "file",
+      "sender": {
+        "id": "ou_6785d09f615e6a54e57658fa45537d59",
+        "id_type": "open_id",
+        "is_agent": false,
+        "name": "Venus",
+        "sender_type": "user",
+        "tenant_key": "18682222e9875a4d"
+      },
+      "updated": false
+    },
+    {
+      "chat_id": "oc_24d91b9fb918d24f5151919640e36843",
+      "content": "<file key=\"file_v3_00181_517843d1-137d-45e2-9a0b-433d555773eg\" name=\"aa3d9dcce961d9bcc400d652f9356b9411c5cca87fd34b3d3fe4ae9921748d4a.png\"/>",
+      "create_time": "2026-12-03 10:02",
+      "deleted": false,
+      "message_app_link": "https://applink.feishu.cn/client/chat/open?openChatId=oc_24d91b9fb918d24f5151919640e36843&position=22",
+      "message_id": "om_x100b7e3892fccca0ce17c069da2d1b7",
+      "message_position": "22",
+      "msg_type": "file",
+      "sender": {
+        "id": "ou_6785d09f615e6a54e57658fa45537d59",
+        "id_type": "open_id",
+        "is_agent": false,
+        "name": "Venus",
+        "sender_type": "user",
+        "tenant_key": "18682222e9875a4d"
+      },
+      "updated": false
+    },
+    {
+      "chat_id": "oc_24d91b9fb918d24f5151919640e36843",
+      "content": "<file key=\"file_v3_00181_99d1a335-6f64-437f-9989-060a48dbbb9g\" name=\"a3a9dce2c93b8affac33964a1e06ecd73e58b381ace1f650111c66f1e6091b04.png\"/>",
+      "create_time": "2026-12-03 10:02",
+      "deleted": false,
+      "message_app_link": "https://applink.feishu.cn/client/chat/open?openChatId=oc_24d91b9fb918d24f5151919640e36843&position=23",
+      "message_id": "om_x100b7e3892fcc4b0cf14f10483da260",
+      "message_position": "23",
+      "msg_type": "file",
+      "sender": {
+        "id": "ou_6785d09f615e6a54e57658fa45537d59",
+        "id_type": "open_id",
+        "is_agent": false,
+        "name": "Venus",
+        "sender_type": "user",
+        "tenant_key": "18682222e9875a4d"
+      },
+      "updated": false
+    },
+    {
+      "chat_id": "oc_24d91b9fb918d24f5151919640e36843",
+      "content": "<file key=\"file_v3_00181_e0a9dc54-491d-4805-ba01-6f68ba2c39eg\" name=\"8bb964e8e27ba485c4af429ac42d53c3b3725895d4a5c5937d2ff5b3abf0d8e1.png\"/>",
+      "create_time": "2026-12-03 10:02",
+      "deleted": false,
+      "message_app_link": "https://applink.feishu.cn/client/chat/open?openChatId=oc_24d91b9fb918d24f5151919640e36843&position=24",
+      "message_id": "om_x100b7e3892f790bcce8951c75132e38",
+      "message_position": "24",
+      "msg_type": "file",
+      "sender": {
+        "id": "ou_6785d09f615e6a54e57658fa45537d59",
+        "id_type": "open_id",
+        "is_agent": false,
+        "name": "Venus",
+        "sender_type": "user",
+        "tenant_key": "18682222e9875a4d"
+      },
+      "updated": false
+    },
+    {
+      "chat_id": "oc_24d91b9fb918d24f5151919640e36843",
+      "content": "<file key=\"file_v3_00181_9c2cae94-c568-4dae-a944-bad3339192bg\" name=\"ad3bf90eef508f496880c145aafb63f0ce5ca4ff930bfdc04e0d8264ba4fc84e.png\"/>",
+      "create_time": "2026-12-03 10:02",
+      "deleted": false,
+      "message_app_link": "https://applink.feishu.cn/client/chat/open?openChatId=oc_24d91b9fb918d24f5151919640e36843&position=25",
+      "message_id": "om_x100b7e3892f2f0a0b3a29fb1d5e556b",
+      "message_position": "25",
+      "msg_type": "file",
+      "sender": {
+        "id": "ou_6785d09f615e6a54e57658fa45537d59",
+        "id_type": "open_id",
+        "is_agent": false,
+        "name": "Venus",
+        "sender_type": "user",
+        "tenant_key": "18682222e9875a4d"
+      },
+      "updated": false
+    },
+    {
+      "chat_id": "oc_24d91b9fb918d24f5151919640e36843",
+      "content": "<file key=\"file_v3_00181_e1fac402-7b7c-4e03-8b8f-5dd54961a77g\" name=\"e8b435c214f6f6b62d7e7479dd44c09b876c1b128902851fa334bb57ba767c47.png\"/>",
+      "create_time": "2026-12-03 10:02",
+      "deleted": false,
+      "message_app_link": "https://applink.feishu.cn/client/chat/open?openChatId=oc_24d91b9fb918d24f5151919640e36843&position=26",
+      "message_id": "om_x100b7e38928864b0ce912e136a08e6f",
+      "message_position": "26",
+      "msg_type": "file",
+      "sender": {
+        "id": "ou_6785d09f615e6a54e57658fa45537d59",
+        "id_type": "open_id",
+        "is_agent": false,
+        "name": "Venus",
+        "sender_type": "user",
+        "tenant_key": "18682222e9875a4d"
+      },
+      "updated": false
+    },
+    {
+      "chat_id": "oc_24d91b9fb918d24f5151919640e36843",
+      "content": "- 用户打开 Make Again 落地页，看到标语「每一次结束，都是新的开始」，正准备点击「开始」。\n\n- 用户在建档页看到「最近，你在想念谁？」，可在一段感情、一只宠物、一位亲人之中选择。\n\n- 用户进入陪伴聊天，正在回答「先跟我聊聊外婆吧」，可点快捷回复、打字或按住说话。\n\n- 建档访谈结束后，用户正在阅读系统整理的信「灶上那碗汤，窗台那一眼」，可选择收下这封信。\n\n- 用户进入告别仪式，看到「在告别之前」的说明后，准备点击「好，我们开始」。\n\n- 告别仪式结束后，用户来到档案库，看到「外婆」这段旅程已被收档。",
+      "create_time": "2026-12-03 10:17",
+      "deleted": false,
+      "message_app_link": "https://applink.feishu.cn/client/chat/open?openChatId=oc_24d91b9fb918d24f5151919640e36843&position=27",
+      "message_id": "om_x100b7e395af810b4ce96da5e0999c13",
+      "message_position": "27",
+      "msg_type": "text",
+      "sender": {
+        "id": "ou_6785d09f615e6a54e57658fa45537d59",
+        "id_type": "open_id",
+        "is_agent": false,
+        "name": "Venus",
+        "sender_type": "user",
+        "tenant_key": "18682222e9875a4d"
+      },
+      "update_time": "2026-12-03 10:17",
+      "updated": true
+    },
+    {
+      "chat_id": "oc_24d91b9fb918d24f5151919640e36843",
+      "content": "OK",
+      "create_time": "2026-12-03 11:01",
+      "deleted": false,
+      "message_app_link": "https://applink.feishu.cn/client/chat/open?openChatId=oc_24d91b9fb918d24f5151919640e36843&position=28",
+      "message_id": "om_x100b7e39f92e30acb3ca74248648a87",
+      "message_position": "28",
+      "msg_type": "text",
+      "sender": {
+        "id": "ou_c17410a1ee0d8bf313331e61878687a6",
+        "id_type": "open_id",
+        "is_agent": false,
+        "name": "余奕",
+        "sender_type": "user",
+        "tenant_key": "18682222e9875a4d"
+      },
+      "updated": false
+    },
+    {
+      "chat_id": "oc_24d91b9fb918d24f5151919640e36843",
+      "content": "大家，交稿前最后核对完官方细则，补 3 个硬要求，其它照旧：\n1. 处理 QMuse 访问密码：现在链接带了密码 makeagain，怕初审评委打不开直接被刷。请 @余奕 尽量把访问密码去掉；如果实在去不掉，提交时一定把密码留在作品介绍第一行（新版介绍稿我确认完就发群，顺便填表时看一眼愿望池能绑几个、页面有没有多图栏）。\n2. 补一张 16:9 封面图（≤5MB）：这是官方必填项，目前还缺，麻烦 @Venus 出一张 16:9 的封面（或者从现成截图里裁一张清晰的）。\n3. 人数与规则同步：团队人数上限是 4 人，咱们现在正好 4 人不再加人；另外官方支持先建草稿再补材料，“200 个 5000 元”是评审选出的 200 件入围激励，不是拼手速前 200，@Zen 和 @余奕 放心把手机体验测稳。\n4. 截止时间：北京时间 2026-12-06 00:00（细则有一处写 12-06 23:59:59，咱们按早的算，还是 12-05 白天前提交完）。",
+      "create_time": "2026-12-03 14:23",
+      "deleted": false,
+      "mentions": [
+        {
+          "id": "ou_c17410a1ee0d8bf313331e61878687a6",
+          "key": "@_user_1",
+          "name": "余奕"
+        },
+        {
+          "id": "ou_6785d09f615e6a54e57658fa45537d59",
+          "key": "@_user_2",
+          "name": "Venus"
+        },
+        {
+          "id": "ou_be201c59d42dd09644cc0f93720a8b7e",
+          "key": "@_user_3",
+          "name": "Zen"
+        },
+        {
+          "id": "ou_c17410a1ee0d8bf313331e61878687a6",
+          "key": "@_user_4",
+          "name": "余奕"
+        }
+      ],
+      "message_app_link": "https://applink.feishu.cn/client/chat/open?openChatId=oc_24d91b9fb918d24f5151919640e36843&position=29",
+      "message_id": "om_x100b7e24e0fb7c88ceb658343128370",
+      "message_position": "29",
+      "msg_type": "text",
+      "sender": {
+        "id": "ou_376f2483be8c39505949972070b18925",
+        "id_type": "open_id",
+        "is_agent": false,
+        "name": "程佳锐",
+        "sender_i18n_names": {
+          "zh_cn": "程佳锐"
+        },
+        "sender_type": "user",
+        "tenant_key": "18682222e9875a4d"
+      },
+      "update_time": "2026-12-03 14:23",
+      "updated": true
+    },
+    {
+      "chat_id": "oc_24d91b9fb918d24f5151919640e36843",
+      "content": "<p>https://rcnl9l67b4wm.feishu.cn/wiki/QKBxwOCpFihM6zkMl89c0Frin6e?from=auth_notice&hash=e4849067afda1fb9ff444ed7ef9cb4bd</p>",
+      "create_time": "2026-12-03 15:09",
+      "deleted": false,
+      "message_app_link": "https://applink.feishu.cn/client/chat/open?openChatId=oc_24d91b9fb918d24f5151919640e36843&position=30",
+      "message_id": "om_x100b7e25151108a0b32ac00f760f316",
+      "message_position": "30",
+      "msg_type": "text",
+      "sender": {
+        "id": "ou_be201c59d42dd09644cc0f93720a8b7e",
+        "id_type": "open_id",
+        "is_agent": false,
+        "name": "Zen",
+        "sender_type": "user",
+        "tenant_key": "18682222e9875a4d"
+      },
+      "updated": false
+    },
+    {
+      "chat_id": "oc_24d91b9fb918d24f5151919640e36843",
+      "content": "测试情况已更新",
+      "create_time": "2026-12-03 15:10",
+      "deleted": false,
+      "message_app_link": "https://applink.feishu.cn/client/chat/open?openChatId=oc_24d91b9fb918d24f5151919640e36843&position=31",
+      "message_id": "om_x100b7e25100ad490b3273bf66cc7522",
+      "message_position": "31",
+      "msg_type": "text",
+      "sender": {
+        "id": "ou_be201c59d42dd09644cc0f93720a8b7e",
+        "id_type": "open_id",
+        "is_agent": false,
+        "name": "Zen",
+        "sender_type": "user",
+        "tenant_key": "18682222e9875a4d"
+      },
+      "updated": false
+    },
+    {
+      "chat_id": "oc_24d91b9fb918d24f5151919640e36843",
+      "content": "<file key=\"file_v3_00181_58ce88d8-cc24-45cb-a890-179b0486e17g\" name=\"36d3081164c369b6d1350f62d23e8d49e8ad40a3d438ef0cc3ef612702969ba6.png\"/>",
+      "create_time": "2026-12-03 15:22",
+      "deleted": false,
+      "message_app_link": "https://applink.feishu.cn/client/chat/open?openChatId=oc_24d91b9fb918d24f5151919640e36843&position=32",
+      "message_id": "om_x100b7e25c544a8a0cf2d4e842dfc786",
+      "message_position": "32",
+      "msg_type": "file",
+      "sender": {
+        "id": "ou_6785d09f615e6a54e57658fa45537d59",
+        "id_type": "open_id",
+        "is_agent": false,
+        "name": "Venus",
+        "sender_type": "user",
+        "tenant_key": "18682222e9875a4d"
+      },
+      "updated": false
+    },
+    {
+      "chat_id": "oc_24d91b9fb918d24f5151919640e36843",
+      "content": "封面图",
+      "create_time": "2026-12-03 15:22",
+      "deleted": false,
+      "message_app_link": "https://applink.feishu.cn/client/chat/open?openChatId=oc_24d91b9fb918d24f5151919640e36843&position=33",
+      "message_id": "om_x100b7e25c55854e0b4fdfb6b05f34d3",
+      "message_position": "33",
+      "msg_type": "text",
+      "sender": {
+        "id": "ou_6785d09f615e6a54e57658fa45537d59",
+        "id_type": "open_id",
+        "is_agent": false,
+        "name": "Venus",
+        "sender_type": "user",
+        "tenant_key": "18682222e9875a4d"
+      },
+      "updated": false
+    },
+    {
+      "chat_id": "oc_24d91b9fb918d24f5151919640e36843",
+      "content": "@Venus 封面图收到，尺寸比例和大小都合格！@余奕 刚看 @Zen 今天的复测文档，主界面语音按钮还是调不起麦克风会弹网络报错；12-05 提交前如果网页端录音不好修，咱们直接把语音按钮先隐藏掉（只留打字和快捷回复），保证评委点哪里都不报错最稳。",
+      "create_time": "2026-12-03 15:31",
+      "deleted": false,
+      "mentions": [
+        {
+          "id": "ou_6785d09f615e6a54e57658fa45537d59",
+          "key": "@_user_1",
+          "name": "Venus"
+        },
+        {
+          "id": "ou_c17410a1ee0d8bf313331e61878687a6",
+          "key": "@_user_2",
+          "name": "余奕"
+        },
+        {
+          "id": "ou_be201c59d42dd09644cc0f93720a8b7e",
+          "key": "@_user_3",
+          "name": "Zen"
+        }
+      ],
+      "message_app_link": "https://applink.feishu.cn/client/chat/open?openChatId=oc_24d91b9fb918d24f5151919640e36843&position=34",
+      "message_id": "om_x100b7e25e576e0a8ce58d404971618a",
+      "message_position": "34",
+      "msg_type": "text",
+      "sender": {
+        "id": "ou_376f2483be8c39505949972070b18925",
+        "id_type": "open_id",
+        "is_agent": false,
+        "name": "程佳锐",
+        "sender_i18n_names": {
+          "zh_cn": "程佳锐"
+        },
+        "sender_type": "user",
+        "tenant_key": "18682222e9875a4d"
+      },
+      "update_time": "2026-12-03 15:31",
+      "updated": true
+    },
+    {
+      "chat_id": "oc_24d91b9fb918d24f5151919640e36843",
+      "content": "OK，我明天中午之前搞定",
+      "create_time": "2026-12-03 20:30",
+      "deleted": false,
+      "message_app_link": "https://applink.feishu.cn/client/chat/open?openChatId=oc_24d91b9fb918d24f5151919640e36843&position=35",
+      "message_id": "om_x100b7e22425e48b8ce392da79d10595",
+      "message_position": "35",
+      "msg_type": "text",
+      "sender": {
+        "id": "ou_c17410a1ee0d8bf313331e61878687a6",
+        "id_type": "open_id",
+        "is_agent": false,
+        "name": "余奕",
+        "sender_type": "user",
+        "tenant_key": "18682222e9875a4d"
+      },
+      "updated": false
+    }
+  ],
+  "page_token": "",
+  "total": 35
+}

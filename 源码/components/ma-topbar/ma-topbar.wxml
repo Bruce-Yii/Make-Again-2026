@@ -1,0 +1,27 @@
+<view class="topbar-space" style="height: {{barHeight}}px;"></view>
+<view class="topbar {{solid ? 'is-solid' : ''}}" style="height: {{barHeight}}px;">
+  <view class="topbar-row" style="top: {{rowTop}}px; right: {{rightReserve}}px;">
+    <block wx:if="{{mode === 'main'}}">
+      <button class="tb-avatar" hover-class="tb-pressed" bindtap="onMe" aria-label="我的">
+        <image wx:if="{{avatar}}" class="tb-avatar-img" src="{{avatar}}" mode="aspectFill"/>
+        <view wx:else class="tb-avatar-empty"><t-icon name="user" size="36rpx"/></view>
+      </button>
+      <view class="tb-seg" role="tablist">
+        <view class="tb-seg-thumb" style="transform: translateX({{active === 'memories' ? 100 : 0}}%);"></view>
+        <view class="tb-seg-item {{active === 'chat' ? 'is-on' : ''}}" role="tab" data-key="chat" bindtap="onSwitch">陪伴</view>
+        <view class="tb-seg-item {{active === 'memories' ? 'is-on' : ''}}" role="tab" data-key="memories" bindtap="onSwitch">回忆</view>
+      </view>
+      <button class="tb-collect" hover-class="tb-pressed" bindtap="onCollect" aria-label="收藏">
+        <t-icon name="folder" size="40rpx"/>
+      </button>
+    </block>
+    <block wx:elif="{{mode === 'back'}}">
+      <button class="tb-round" hover-class="tb-pressed" bindtap="onBack" aria-label="返回"><t-icon name="chevron-left" size="44rpx"/></button>
+      <text class="tb-title">{{title}}</text>
+      <view class="tb-round-space"></view>
+    </block>
+    <block wx:else>
+      <text wx:if="{{action}}" class="tb-action" hover-class="tb-pressed" bindtap="onAction">{{action}}</text>
+    </block>
+  </view>
+</view>

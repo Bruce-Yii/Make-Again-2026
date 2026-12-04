@@ -1,0 +1,56 @@
+# ===== 依赖 =====
+node_modules/
+.pnpm-store/
+
+# ===== 构建产物 =====
+dist/
+build/
+.vite/
+.turbo/
+.muse-tmp/
+
+# ===== 中间产物（可从源码重新生成）=====
+# 三个包拆解时的原始单文件，体积大且不参与构建
+源码/pages/*/_src.html
+# 拆解过程的中间文件（已内联进 scriptSource.js / body.js）
+源码/pages/*/part-style.css
+源码/pages/*/part-script.js
+源码/pages/*/part-body.html
+# 同步副本：由 sync.mjs 从 源码/Make-Again-H5.html 生成
+# 注意：这个文件必须提交，qmuse import 靠它的内容算 sourceHash
+# h5-qmuse/src/assets/make-again.html
+
+# ===== 本地验证产物 =====
+_inspect/
+本地原型/
+本地试装/
+截图实测/
+两个原型/
+工具/h5-walk/node_modules/
+工具/h5-walk/*.log
+
+# ===== Python =====
+__pycache__/
+*.pyc
+.pytest_cache/
+.venv/
+venv/
+*.sqlite3
+*.sqlite3-journal
+源码/backend/.local/
+
+# ===== 环境与密钥 =====
+.env
+.env.*
+!.env.example
+.npmrc
+*.pem
+*.key
+
+# ===== 系统 =====
+.DS_Store
+Thumbs.db
+*.log
+
+# 旧源码快照，已被 源码/ 取代
+makeagain-源码-*.zip

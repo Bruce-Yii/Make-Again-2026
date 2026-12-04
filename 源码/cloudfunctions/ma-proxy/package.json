@@ -1,0 +1,7 @@
+{
+  "name": "ma-proxy",
+  "version": "1.0.0",
+  "description": "Make Again 比赛版反向代理（只转发，不落库）",
+  "main": "index.js",
+  "dependencies": {}
+}

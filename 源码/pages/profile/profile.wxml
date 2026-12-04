@@ -1,0 +1,48 @@
+<view class="screen profile-screen">
+  <view class="identity">
+    <view class="avatar"><t-icon name="user" size="44rpx"/></view>
+    <view class="identity-main">
+      <text class="identity-name">{{nickname || '游客'}}</text>
+      <text class="identity-subtitle">{{remote ? (hasGuest ? '已登录' : '欢迎来到这里') : (hasGuest ? '记录只保存在这台手机上' : '欢迎来到这里')}}</text>
+    </view>
+    <button wx:if="{{!remote}}" class="identity-login" bindtap="openLogin">微信登录</button>
+  </view>
+  <view wx:if="{{error}}" class="error spaced">{{error}}</view>
+
+  <view wx:if="{{hasGuest}}" class="journey-card">
+    <view class="journey-top"><text class="journey-chip">{{lossLabel === '暂不选择' ? '当前旅程' : lossLabel}}</text><text class="journey-since">始于 {{createdDate}}</text></view>
+    <text class="journey-title">{{relationship ? '关于「' + relationship + '」的旅程' : '这一段旅程'}}</text>
+    <view class="journey-stats">
+      <view class="stat"><text class="stat-num">{{days}}</text><text class="stat-label">陪伴天数</text></view>
+      <view class="stat"><text class="stat-num">{{messageCount}}</text><text class="stat-label">说过的心里话</text></view>
+      <view class="stat"><text class="stat-num">{{goalDone}}</text><text class="stat-label">完成的小目标</text></view>
+    </view>
+  </view>
+  <view wx:else class="journey-card is-empty" bindtap="startJourney">
+    <text class="journey-title">还没有开始旅程</text>
+    <text class="journey-empty-note">去聊天页，和我说说你的故事 ›</text>
+  </view>
+
+  <text class="group-label">陪伴</text>
+  <view class="settings">
+    <view class="setting-row" bindtap="editProfile"><view class="setting-icon"><t-icon name="user-circle" size="34rpx"/></view><text class="setting-title">陪伴信息</text><text class="setting-note">{{hasGuest ? profileCount + ' / 6 已填写' : ''}}</text><t-icon name="chevron-right" size="28rpx"/></view>
+    <view class="setting-row" bindtap="editProfile"><view class="setting-icon"><t-icon name="chat-bubble" size="32rpx"/></view><text class="setting-title">AI 怎么称呼你</text><text class="setting-note">{{nickname || '未设置'}}</text><t-icon name="chevron-right" size="28rpx"/></view>
+    <view class="setting-row" bindtap="toggleCare"><view class="setting-icon"><t-icon name="notification" size="32rpx"/></view><text class="setting-title">关怀提醒</text><view class="toggle {{carePaused || !hasGuest ? '' : 'is-on'}}"><view class="toggle-knob"></view></view></view>
+  </view>
+
+  <text class="group-label">记录</text>
+  <view class="settings">
+    <view class="setting-row" bindtap="openArchive"><view class="setting-icon"><t-icon name="folder" size="32rpx"/></view><text class="setting-title">档案库</text><text class="setting-note">{{archiveCount ? archiveCount + ' 段旅程' : '还没有存档'}}</text><t-icon name="chevron-right" size="28rpx"/></view>
+    <view class="setting-row" bindtap="readPrivacy"><view class="setting-icon"><t-icon name="lock-on" size="32rpx"/></view><text class="setting-title">隐私与数据</text><t-icon name="chevron-right" size="28rpx"/></view>
+  </view>
+
+  <view wx:if="{{hasGuest}}" class="farewell-zone">
+    <view class="farewell-hold {{holding ? 'is-holding' : ''}}" bindtouchstart="holdStart" bindtouchend="holdEnd" bindtouchcancel="holdEnd">
+      <view class="farewell-fill" style="width: {{holdProgress}}%;"></view>
+      <text class="farewell-title">{{holding ? (holdLeft > 0 ? '再坚持 ' + holdLeft + ' 秒' : '准备好了') : '我走出来了'}}</text>
+      <text class="farewell-note">{{holding ? '随时可以松手' : '长按 5 秒，开始告别仪式'}}</text>
+    </view>
+    <text class="farewell-hint">不用急。等你觉得准备好了，再来按住它。</text>
+  </view>
+  <button wx:if="{{canDeleteAccount}}" class="delete-account" bindtap="confirmDeleteAccount">删除账号和全部记录</button>
+</view>

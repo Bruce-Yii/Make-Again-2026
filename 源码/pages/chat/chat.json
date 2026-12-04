@@ -1,0 +1,1 @@
+{ "disableScroll": true, "usingComponents": { "memories-panel": "/components/memories-panel/memories-panel", "me-panel": "/components/me-panel/me-panel" } }

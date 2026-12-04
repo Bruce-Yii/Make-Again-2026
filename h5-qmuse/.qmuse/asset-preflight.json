@@ -1,0 +1,11 @@
+{
+  "schemaVersion": 1,
+  "metric": "SOURCE_ASSET_BYTES",
+  "totalAssetBytes": 0,
+  "finalPublishSizeCheck": "SERVER_APC_DRY_RUN_BEFORE_READY",
+  "assets": [],
+  "uploadCommand": null,
+  "repairSteps": [
+    "本地预检没有发现受支持的媒体上传候选。结合服务端发布包诊断检查数据、代码及其他构建产物；不要把 JSON、JS/CSS、SVG、字体或模型文件直接传给 assets upload。"
+  ]
+}

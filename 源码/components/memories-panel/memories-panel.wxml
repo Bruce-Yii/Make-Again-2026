@@ -1,0 +1,78 @@
+<view class="mp">
+  <view wx:if="{{error}}" class="mp-error"><text>{{error}}</text><text class="mp-link" bindtap="load">重试</text></view>
+
+  <!-- 一整张信纸：故事 / 这段时间的你 / 信箱 / 照片和物品，分节用细线隔开 -->
+  <view class="mp-sheet">
+    <!-- 我们的故事：聊天和访谈里，你说起的关于 TA 的具体回忆 -->
+    <view class="mp-sec">
+      <view class="mp-head"><text class="mp-h">我们的故事</text><view class="mp-rule"></view><text wx:if="{{storyCount}}" class="mp-count">{{storyCount}} 件</text></view>
+      <block wx:if="{{story.length}}">
+        <view wx:for="{{story}}" wx:key="id" class="mp-line"><text class="mp-day">{{item.day}}</text><text class="mp-text">{{item.text}}</text></view>
+        <text wx:if="{{storyCount > 6}}" class="mp-more" bindtap="toggleStory">{{storyAll ? '收起' : '看全部 ' + storyCount + ' 件'}}</text>
+      </block>
+      <text wx:else class="mp-empty">聊天时你说起的关于{{subject || 'TA'}}的事——一个画面、一句话、一个习惯——都会一件件记在这里。</text>
+    </view>
+
+    <!-- 这段时间的你 -->
+    <view wx:if="{{weeks.length}}" class="mp-sec">
+      <view class="mp-head"><text class="mp-h">这段时间的你</text><view class="mp-rule"></view></view>
+      <view wx:for="{{weeks}}" wx:key="key" class="mp-line"><text class="mp-day">{{item.label}}</text><text class="mp-text is-plain">{{item.line}}</text></view>
+    </view>
+
+    <!-- 信箱：收到的信和自己写下的信分两组，每封是一只贴邮票、封火漆的信封 -->
+    <view class="mp-sec">
+      <view class="mp-head"><text class="mp-h">收到的信</text><view class="mp-rule"></view><text wx:if="{{inboxCount > 1}}" class="mp-count">{{inboxCount}} 封</text></view>
+      <view wx:for="{{inboxShown}}" wx:key="id" class="mp-env" style="--tilt: {{item.tilt}}deg" data-id="{{item.id}}" bindtap="openLetter">
+        <image class="mp-env-bg" src="/assets/paper/envelope.jpg" mode="aspectFill"/>
+        <image class="mp-env-stamp" src="/assets/paper/stamp-{{item.stamp}}.png" mode="widthFix"/>
+        <image class="mp-env-seal" src="/assets/paper/seal-{{item.seal}}.png" mode="widthFix"/>
+        <text class="mp-env-title">{{item.kind === 'author' ? '主创写给你的信' : item.title}}</text>
+        <text class="mp-env-sub">{{item.subtitle}}</text>
+      </view>
+      <text wx:if="{{inboxCount > LETTER_PREVIEW}}" class="mp-more" data-group="inbox" bindtap="toggleLetters">{{inboxAll ? '收起' : '看全部 ' + inboxCount + ' 封'}}</text>
+    </view>
+
+    <view class="mp-sec">
+      <view class="mp-head"><text class="mp-h">我写下的</text><view class="mp-rule"></view><text wx:if="{{outboxCount > 1}}" class="mp-count">{{outboxCount}} 封</text></view>
+      <view wx:for="{{outboxShown}}" wx:key="id" class="mp-env" style="--tilt: {{item.tilt}}deg" data-id="{{item.id}}" bindtap="openLetter">
+        <image class="mp-env-bg" src="/assets/paper/envelope.jpg" mode="aspectFill"/>
+        <image class="mp-env-stamp" src="/assets/paper/stamp-{{item.stamp}}.png" mode="widthFix"/>
+        <image class="mp-env-seal" src="/assets/paper/seal-note.png" mode="widthFix"/>
+        <text class="mp-env-title">{{item.title}}</text>
+        <text class="mp-env-sub">{{item.subtitle}}</text>
+      </view>
+      <text wx:if="{{outboxCount > LETTER_PREVIEW}}" class="mp-more" data-group="outbox" bindtap="toggleLetters">{{outboxAll ? '收起' : '看全部 ' + outboxCount + ' 封'}}</text>
+      <text wx:if="{{!outboxCount}}" class="mp-empty">写给{{subject || 'TA'}}或写给自己的话，都会收在这里，只有你能看到。</text>
+      <view class="mp-write" bindtap="writeLetter"><text>写一封给{{subject || 'TA'}}</text></view>
+    </view>
+
+    <!-- 照片和物品：照片是贴胶带的拍立得，物品直接摆在纸上 -->
+    <view class="mp-sec is-last">
+      <view class="mp-head"><text class="mp-h">照片和物品</text><view class="mp-rule"></view><text wx:if="{{gallery.length}}" class="mp-count">{{gallery.length}} 件</text></view>
+      <view wx:if="{{gallery.length}}" class="mp-gallery">
+        <view wx:for="{{gallery}}" wx:key="id" class="mp-keep {{item.kind === 'item' ? 'is-item' : 'is-photo'}}" style="--tilt: {{item.tilt}}deg" data-src="{{item.image}}" bindtap="preview">
+          <image wx:if="{{item.kind === 'photo'}}" class="mp-tape" src="/assets/paper/tape-{{index % 2}}.png" mode="widthFix"/>
+          <image class="mp-photo" src="{{item.image}}" mode="{{item.kind === 'item' ? 'aspectFit' : 'aspectFill'}}" lazy-load/>
+          <text class="mp-caption">{{item.title || (item.kind === 'item' ? '一件物品' : '一张照片')}}</text>
+        </view>
+      </view>
+      <text wx:else class="mp-empty">和{{subject || 'TA'}}有关的照片、留下的小物件，可以好好收在这里。</text>
+      <view class="mp-actions">
+        <view class="mp-action" bindtap="addPhoto"><text>＋ 存一张照片</text></view>
+        <view class="mp-action" bindtap="addItem"><text>＋ 记下一件物品</text></view>
+      </view>
+    </view>
+  </view>
+  <view class="mp-tail"></view>
+
+  <ma-sheet show="{{!!reading}}" tall bind:close="closeLetter">
+    <view wx:if="{{reading}}" class="mp-paper">
+      <image class="mp-paper-seal" src="/assets/paper/seal-{{reading.seal || reading.kind}}.png" mode="widthFix"/>
+      <text class="mp-paper-title">{{reading.title}}</text>
+      <text wx:if="{{reading.quote}}" class="mp-paper-quote">“{{reading.quote}}”</text>
+      <text class="mp-paper-body" user-select>{{reading.summary}}</text>
+      <view wx:if="{{reading.keywords.length}}" class="mp-tags"><text wx:for="{{reading.keywords}}" wx:key="*this" class="mp-tag">{{item}}</text></view>
+      <view wx:if="{{reading.replyId}}" class="mp-paper-actions"><text bindtap="blockReply">不再收到 TA 的信</text><text bindtap="reportReply">举报</text></view>
+    </view>
+  </ma-sheet>
+</view>

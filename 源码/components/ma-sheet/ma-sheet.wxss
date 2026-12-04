@@ -1,0 +1,9 @@
+.sheet-root { position: fixed; inset: 0; z-index: 200; }
+.sheet-scrim { position: absolute; inset: 0; background: rgba(40,30,60,.24); opacity: 0; transition: opacity .32s ease; }
+.sheet-panel { position: absolute; left: 0; right: 0; bottom: 0; max-height: 82vh; display: flex; flex-direction: column; padding: 20rpx 0 calc(32rpx + env(safe-area-inset-bottom)); border-radius: 60rpx 60rpx 0 0; background: #FBFAFD; box-shadow: 0 -30rpx 80rpx rgba(60,40,100,.18); transform: translateY(105%); transition: transform .42s cubic-bezier(.22,1.1,.36,1); }
+.sheet-panel.is-tall { height: 82vh; }
+.is-open .sheet-scrim { opacity: 1; }
+.is-open .sheet-panel { transform: translateY(0); }
+.sheet-grab { width: 80rpx; height: 10rpx; border-radius: 5rpx; background: rgba(31,28,39,.14); margin: 0 auto 24rpx; flex-shrink: 0; }
+.sheet-body { flex: 1; min-height: 0; max-height: calc(82vh - 80rpx); padding: 0 48rpx; box-sizing: border-box; }
+@media (prefers-reduced-motion: reduce) { .sheet-panel, .sheet-scrim { transition: none; } }

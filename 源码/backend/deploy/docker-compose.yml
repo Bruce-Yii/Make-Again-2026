@@ -1,0 +1,52 @@
+x-makeagain-image: &makeagain-image
+  image: makeagain-backend:local
+  build:
+    context: ..
+    dockerfile: deploy/Dockerfile
+    args:
+      PYTHON_IMAGE: ${PYTHON_IMAGE:-python:3.12-slim}
+      PIP_INDEX_URL: ${PIP_INDEX_URL:-https://pypi.org/simple}
+      APT_MIRROR: ${APT_MIRROR:-}
+  env_file: .env.production
+
+x-makeagain: &makeagain
+  <<: *makeagain-image
+  environment:
+    ENVIRONMENT: production
+    DATABASE_URL: sqlite:////data/app.db
+  # SQLite and local uploads (/data/uploads by default) must persist together.
+  volumes:
+    - makeagain-data:/data
+  restart: unless-stopped
+
+services:
+  env-check:
+    # Check for conflicting overrides, then validate the production settings before startup.
+    <<: *makeagain-image
+    command: ["sh", "-c", "python preflight.py --compose-env && python preflight.py"]
+
+  api:
+    <<: *makeagain
+    ports:
+      - "127.0.0.1:8790:8000"
+    mem_limit: 400m
+    depends_on:
+      env-check:
+        condition: service_completed_successfully
+    healthcheck:
+      test: ["CMD", "python", "-c", "from urllib.request import urlopen; urlopen('http://127.0.0.1:8000/api/health', timeout=3).close()"]
+      interval: 15s
+      timeout: 5s
+      start_period: 30s
+      retries: 3
+
+  worker:
+    <<: *makeagain
+    command: ["python", "admin_cli.py", "worker", "--forever"]
+    mem_limit: 300m
+    depends_on:
+      api:
+        condition: service_healthy
+
+volumes:
+  makeagain-data:

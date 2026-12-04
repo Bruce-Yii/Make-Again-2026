@@ -1,0 +1,7 @@
+<view class="screen privacy-screen">
+  <ma-topbar mode="back" title="隐私与数据"/>
+  <view class="privacy-section"><text class="section-title">我们会记下什么</text><text class="body">你的登录标识、你填写的称呼、TA 的称呼和离别类型；你在这里说的文字和语音、上传的照片与物品、写下的日记，以及由此整理出的情绪记录、小目标和报告。</text></view>
+  <view class="privacy-section"><text class="section-title">它们去了哪里</text><text class="body">内容保存在 Make Again 的服务器上，换手机也能找回。为了回复你，文字会发送给 AI 模型服务生成回应和情绪分析；语音会先上传到语音识别服务转成文字，识别完成后服务端不保留原音，原音只留在你的手机上；照片和物品图片保存在我们的存储服务中。这些内容只用于陪伴你，不出售、不用于广告。</text></view>
+  <view class="privacy-section"><text class="section-title">保存多久，怎么删除</text><text class="body">旅程进行中会一直保存。结束旅程后，档案免费保存 30 天。你随时可以在档案库里永久删除某一段旅程，也可以在「我的」最下方删除账号和全部记录，删除后无法恢复。建档时的问题，可以说多说少，没有标准答案。</text></view>
+  <view class="privacy-section"><text class="section-title">陪伴的边界</text><text class="body">Make Again 是情绪陪伴，不提供心理诊断或治疗。告别时收到的来信由 AI 根据你分享的故事整理，会明确标注，不代表逝者或对方本人。如果你正处在危险中，请立刻联系身边的人，或拨打心理援助热线 400-161-9995、急救 120。</text></view>
+</view>

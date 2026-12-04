@@ -1,0 +1,58 @@
+/* 回忆：一整张信纸。分节标题用细线隔开，日期在左，照片是贴胶带的拍立得。与聊天页信纸同一套纸色和衬线字。 */
+.mp { padding: 12rpx 28rpx 0; }
+.mp-error { display: flex; justify-content: space-between; padding: 22rpx 28rpx; margin-bottom: 20rpx; border-radius: 28rpx; background: rgba(255,240,245,.8); color: #9A5068; font-size: 25rpx; }
+.mp-sheet { padding: 44rpx 40rpx 36rpx; border-radius: 12rpx; background: #FBF8F3; box-shadow: inset 0 2rpx 0 rgba(255,255,255,.9), 0 24rpx 60rpx rgba(90,70,120,.14); font-family: 'Songti SC', 'STSong', serif; color: #2B2733; animation: mp-in .6s cubic-bezier(.2,.8,.2,1) both; }
+.mp-sec { margin-bottom: 52rpx; }
+.mp-sec.is-last { margin-bottom: 0; }
+.mp-head { display: flex; align-items: center; gap: 18rpx; margin-bottom: 18rpx; }
+.mp-h { flex-shrink: 0; font-size: 32rpx; font-weight: 600; letter-spacing: 2rpx; color: #2B2733; }
+.mp-rule { flex: 1; min-width: 24rpx; height: 1rpx; background: rgba(43,39,51,.14); }
+.mp-count, .mp-link { flex-shrink: 0; font-family: -apple-system, 'PingFang SC', sans-serif; font-size: 23rpx; color: rgba(43,39,51,.45); }
+.mp-link { flex-shrink: 1; min-width: 0; text-align: right; line-height: 1.5; color: #6B5A8E; padding: 10rpx 0; }
+.mp-line { display: flex; gap: 24rpx; padding: 16rpx 0; }
+.mp-line + .mp-line { border-top: 1rpx dashed rgba(43,39,51,.12); }
+.mp-day { width: 92rpx; flex-shrink: 0; padding-top: 7rpx; font-family: -apple-system, 'PingFang SC', sans-serif; font-size: 22rpx; color: rgba(43,39,51,.42); }
+.mp-text { flex: 1; min-width: 0; font-size: 29rpx; line-height: 1.75; color: #2B2733; }
+.mp-text.is-plain { color: #4A4558; }
+.mp-more { display: block; padding: 18rpx 0 0; text-align: center; font-family: -apple-system, 'PingFang SC', sans-serif; font-size: 25rpx; color: #6B5A8E; }
+.mp-empty { display: block; font-size: 27rpx; line-height: 1.85; color: rgba(43,39,51,.55); }
+
+/* 信封：若曦画的信封纸底，左上邮票，翻盖尖上一枚火漆，每封轻微倾斜 */
+.mp-env { position: relative; height: 236rpx; margin: 26rpx 6rpx 0; border-radius: 6rpx; overflow: hidden; background: #F1EADF; box-shadow: 0 10rpx 24rpx rgba(90,70,120,.12); transform: rotate(var(--tilt, 0deg)); transition: transform .25s, opacity .2s; }
+.mp-env:active { transform: rotate(0deg) scale(.98); opacity: .85; }
+.mp-env-bg { position: absolute; left: 0; top: 0; width: 100%; height: 100%; }
+.mp-env-stamp { position: absolute; right: 20rpx; top: 16rpx; width: 76rpx; transform: rotate(4deg); }
+.mp-env-seal { position: absolute; left: 50%; top: 58%; width: 88rpx; margin-left: -44rpx; transform: translateY(-50%); filter: drop-shadow(0 4rpx 6rpx rgba(60,30,40,.18)); }
+.mp-env-title { position: absolute; left: 28rpx; right: 200rpx; bottom: 22rpx; font-size: 29rpx; color: #3B3445; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+.mp-env-sub { position: absolute; right: 24rpx; bottom: 25rpx; max-width: 180rpx; font-family: -apple-system, 'PingFang SC', sans-serif; font-size: 21rpx; color: rgba(43,39,51,.5); overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+.mp-sec .mp-empty + .mp-write, .mp-env + .mp-write, .mp-more + .mp-write { margin-top: 26rpx; }
+.mp-write { padding: 24rpx; border: 1rpx dashed rgba(107,90,142,.45); border-radius: 8rpx; text-align: center; font-size: 28rpx; color: #6B5A8E; transition: opacity .2s; }
+.mp-write:active { opacity: .55; }
+
+.mp-gallery { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 40rpx 0; padding: 26rpx 6rpx 4rpx; }
+.mp-keep { position: relative; width: 47%; box-sizing: border-box; transform: rotate(var(--tilt, 0deg)); transition: transform .25s; }
+.mp-keep:active { transform: rotate(0deg) scale(.97); }
+.mp-keep.is-photo { padding: 12rpx 12rpx 52rpx; background: #FFF; box-shadow: 0 10rpx 22rpx rgba(60,40,90,.14); }
+.mp-photo { display: block; width: 100%; height: 240rpx; background: #F1EEF7; }
+.is-item .mp-photo { height: 220rpx; background: transparent; filter: drop-shadow(0 10rpx 12rpx rgba(60,40,90,.16)); }
+.mp-caption { position: absolute; left: 10rpx; right: 10rpx; bottom: 12rpx; text-align: center; font-family: 'Songti SC', 'STSong', serif; font-size: 23rpx; color: #5A5266; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+.is-item .mp-caption { position: static; display: block; margin-top: 10rpx; }
+.mp-tape { position: absolute; top: -22rpx; left: 50%; width: 130rpx; margin-left: -65rpx; transform: rotate(-4deg); opacity: .9; z-index: 1; }
+.mp-keep:nth-child(even) .mp-tape { transform: rotate(5deg); }
+.mp-actions { display: flex; justify-content: center; gap: 48rpx; margin-top: 30rpx; font-family: -apple-system, 'PingFang SC', sans-serif; font-size: 25rpx; color: #6B5A8E; }
+.mp-action { padding: 16rpx 8rpx; transition: opacity .2s; }
+.mp-action:active { opacity: .55; }
+.mp-tail { height: 40rpx; }
+
+.mp-paper { padding: 20rpx 4rpx 40rpx; animation: mp-unfold .5s cubic-bezier(.2,.8,.2,1) both; transform-origin: 50% 0; font-family: 'Songti SC', 'STSong', serif; }
+.mp-paper-seal { display: block; width: 72rpx; margin: 0 auto 18rpx; filter: drop-shadow(0 4rpx 6rpx rgba(60,30,40,.18)); }
+.mp-paper-title { display: block; font-size: 44rpx; font-weight: 600; line-height: 1.45; color: #1F1C27; margin-bottom: 24rpx; }
+.mp-paper-quote { display: block; margin-bottom: 24rpx; padding-left: 24rpx; border-left: 4rpx solid #D8C6F2; font-size: 30rpx; line-height: 1.75; color: #4A4258; }
+.mp-paper-body { display: block; font-size: 30rpx; line-height: 1.95; color: #4A4258; white-space: pre-wrap; }
+.mp-tags { display: flex; flex-wrap: wrap; gap: 14rpx; margin-top: 28rpx; font-family: -apple-system, 'PingFang SC', sans-serif; }
+.mp-paper-actions { display: flex; justify-content: flex-end; gap: 40rpx; margin-top: 40rpx; font-family: -apple-system, 'PingFang SC', sans-serif; font-size: 24rpx; color: rgba(43,39,51,.45); }
+.mp-paper-actions text { padding: 12rpx 0; }
+.mp-tag { padding: 8rpx 22rpx; border-radius: 999rpx; background: rgba(155,131,201,.14); font-size: 24rpx; color: #5E4D84; }
+@keyframes mp-in { from { opacity: 0; transform: translateY(30rpx); } to { opacity: 1; transform: none; } }
+@keyframes mp-unfold { from { opacity: 0; transform: scaleY(.9) translateY(-20rpx); } to { opacity: 1; transform: none; } }
+@media (prefers-reduced-motion: reduce) { .mp-sheet, .mp-paper { animation: none; } }

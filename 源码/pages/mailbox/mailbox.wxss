@@ -1,0 +1,14 @@
+/* 信箱：项目页面外壳。包自己的样式在 iframe 内部，不会外泄。 */
+.pkg { position: absolute; inset: 0; display: flex; flex-direction: column;
+  background: radial-gradient(ellipse 58% 44% at 50% 50%, rgba(188,215,250,.45), transparent 70%),
+              radial-gradient(ellipse 52% 40% at 50% 50%, rgba(250,220,234,.4), transparent 70%),
+              radial-gradient(ellipse 48% 38% at 50% 50%, rgba(222,201,250,.32), transparent 70%),
+              #F8FAFF; }
+.pkg-top { flex: none; display: flex; align-items: center; gap: 20rpx;
+  padding: 100rpx 36rpx 24rpx; }
+.pkg-back { display: inline-flex; align-items: center; padding: 10rpx 30rpx 10rpx 20rpx;
+  border: 1rpx solid rgba(129,114,143,.3); border-radius: 999rpx;
+  background: rgba(255,255,255,.6); color: #81728F; font-size: 23rpx; line-height: 1.5; }
+.pkg-back:active { opacity: .55; }
+.pkg-kicker { font-size: 23rpx; color: #94909B; letter-spacing: .44rpx; }
+.pkg-host { flex: 1; position: relative; overflow: hidden; }

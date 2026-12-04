@@ -1,0 +1,5 @@
+.privacy-screen { padding-top: 18rpx; }
+.privacy-section { padding: 24rpx 0 32rpx; }
+.privacy-section .body { margin-top: 18rpx; font-size: 25rpx; line-height: 1.9; }
+/* 全屏导航：顶栏自带占位，页面顶部不再留白 */
+.privacy-screen, .edit-screen, .archive-screen { padding-top: 0 !important; }

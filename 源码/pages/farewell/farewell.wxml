@@ -1,0 +1,144 @@
+<view class="fw-screen step-{{step}}">
+  <view class="fw-bar" style="padding-top: {{statusBarHeight}}px;">
+    <button wx:if="{{canPause}}" class="fw-pause" bindtap="pause"><t-icon name="chevron-left" size="30rpx"/>先停在这里</button>
+    <view class="fw-progress"><view wx:for="{{dots}}" wx:key="*this" class="fw-dot {{index <= stage ? 'is-on' : ''}}"></view></view>
+  </view>
+
+  <!-- 准备中：AI 正在根据回忆写信 -->
+  <view wx:if="{{loadError}}" class="fw-center">
+    <text class="fw-loading-text">{{loadError}}</text>
+    <button class="fw-secondary" bindtap="reload">再试一次</button>
+  </view>
+  <view wx:elif="{{loading}}" class="fw-center">
+    <view class="fw-loading"><view class="fw-loading-dot"></view><view class="fw-loading-dot"></view><view class="fw-loading-dot"></view></view>
+    <text class="fw-loading-text">正在把这些日子，慢慢整理好…</text>
+  </view>
+  <!-- 选择告别类型（档案里没有填写离别类型时） -->
+  <view wx:elif="{{step === 'choose'}}" class="fw-center">
+    <view class="paper fw-enter"><text class="paper-title">这段旅程，是关于……</text>
+      <button class="choice" data-kind="breakup" bindtap="chooseKind">一段已经结束的感情</button>
+      <button class="choice" data-kind="pet" bindtap="chooseKind">一只离开的小伙伴</button>
+      <button class="choice" data-kind="relative" bindtap="chooseKind">一位想念的亲人</button>
+    </view>
+  </view>
+
+  <view wx:elif="{{step === 'intro'}}" class="fw-center">
+    <view class="paper fw-enter">
+      <text class="paper-kicker">告别仪式</text>
+      <text class="paper-title">在告别之前</text>
+      <text class="paper-text">我们一起，再看一看这些日子留下的东西。看完以后，再决定怎么安放它们。</text>
+      <text class="paper-text soft">中途想停下来，随时都可以。</text>
+      <button class="fw-primary" bindtap="next">好，我们开始</button>
+    </view>
+  </view>
+
+  <!-- 回顾回忆：一张一张翻过 -->
+  <view wx:elif="{{step === 'review'}}" class="fw-center">
+    <text class="fw-caption">{{reviewIndex + 1}} / {{memories.length}}</text>
+    <view class="review-stack">
+      <view class="review-back"></view><view class="review-back b2"></view>
+      <view wx:for="{{reviewCard}}" wx:key="id" class="memory-card fw-flip"><text class="memory-date">{{item.title}}</text><text class="memory-text">{{item.text}}</text></view>
+    </view>
+    <button class="fw-primary" bindtap="nextMemory">{{reviewIndex + 1 < memories.length ? '下一张' : '都看过了'}}</button>
+  </view>
+
+  <!-- 分手：选择让回忆散去，或者收进档案袋 -->
+  <view wx:elif="{{step === 'decide'}}" class="fw-center">
+    <view class="paper fw-enter">
+      <text class="paper-title">要怎么安放它们？</text>
+      <text class="paper-text">可以让它们随风散去，也可以先收进档案袋。两种都没关系，没有对错。</text>
+      <button class="fw-primary" data-keep="{{false}}" bindtap="decide">让它们随风散去</button>
+      <button class="fw-secondary" data-keep="{{true}}" bindtap="decide">我还想留着</button>
+    </view>
+  </view>
+
+  <view wx:elif="{{step === 'dissolve'}}" class="fw-center">
+    <view class="dissolve-stage">
+      <view class="memory-card dissolve-card"><text class="memory-date">{{memories[0].title}}</text><text class="memory-text">{{memories[0].text}}</text></view>
+      <view wx:for="{{particles}}" wx:key="id" class="particle" style="{{item.style}}"></view>
+    </view>
+    <text class="fw-line {{phase === 'done' ? 'fw-fade-in' : 'is-hidden'}}">它们去了该去的地方。</text>
+    <button class="fw-primary {{phase === 'done' ? 'fw-fade-in' : 'is-hidden'}}" bindtap="next">继续</button>
+  </view>
+
+  <view wx:elif="{{step === 'pack'}}" class="fw-center">
+    <view class="pack-stage">
+      <view wx:for="{{packCards}}" wx:key="id" class="pack-card" style="animation-delay: {{index * 0.45}}s; --tilt: {{item.tilt}}deg;"></view>
+      <view class="bag"><view class="bag-back"></view><view class="bag-front"><text class="bag-label">{{name}}</text><view class="bag-button"></view><view class="bag-string"></view></view><view class="bag-flap"></view></view>
+    </view>
+    <text class="fw-line {{phase === 'done' ? 'fw-fade-in' : 'is-hidden'}}">都收好了，一张也没有落下。</text>
+    <button class="fw-primary {{phase === 'done' ? 'fw-fade-in' : 'is-hidden'}}" bindtap="next">继续</button>
+  </view>
+
+  <!-- 分手：仿 iPhone 来电，勇敢挂断 -->
+  <view wx:elif="{{step === 'call'}}" class="call-screen">
+    <view class="call-head"><text class="call-name">{{name}}</text><text class="call-sub">{{callEnded ? '通话已结束' : '手机'}}</text></view>
+    <text class="call-hint {{callNudge ? 'is-nudge' : ''}}">{{callEnded ? '' : (callNudge ? '这一次，不必再接起了' : '这一次，试试挂断它')}}</text>
+    <view wx:if="{{!callEnded}}" class="call-actions">
+      <view class="call-action"><button class="call-btn decline" bindtap="hangUp" aria-label="拒绝"><t-icon name="call" size="56rpx"/></button><text>拒绝</text></view>
+      <view class="call-action"><button class="call-btn accept {{callNudge ? 'is-shake' : ''}}" bindtap="answer" aria-label="接听"><t-icon name="call" size="56rpx"/></button><text>接听</text></view>
+    </view>
+  </view>
+
+  <view wx:elif="{{step === 'brave'}}" class="fw-center">
+    <view class="paper fw-enter">
+      <text class="paper-title">你做到了。</text>
+      <text class="paper-text">挂断不是忘记，只是不再让那段关系替你决定今天。</text>
+      <button class="fw-primary" bindtap="next">继续</button>
+    </view>
+  </view>
+
+  <!-- 宠物 / 亲人：把档案袋埋在树下 -->
+  <view wx:elif="{{step === 'bury'}}" class="bury-scene">
+    <view class="bury-sky"></view>
+    <image class="bury-tree" src="/assets/farewell/tree.svg" mode="widthFix"/>
+    <view class="bury-ground"></view>
+    <view class="bury-hole"></view>
+    <view class="bury-bag"></view>
+    <view class="bury-mound"></view>
+    <view class="bury-sprout"><view class="leaf l1"></view><view class="leaf l2"></view></view>
+    <image wx:if="{{kind === 'pet'}}" class="bury-pet" src="/assets/farewell/dog.svg" mode="widthFix"/>
+    <view class="bury-copy">
+      <text class="fw-line light">{{phase === 'done' ? (kind === 'pet' ? name + ' 慢慢走远了，它会记得回家的路。' : '它们会在这里，陪着这棵树慢慢长大。') : '把它们埋在这棵树下吧。'}}</text>
+      <button class="fw-primary {{phase === 'done' ? 'fw-fade-in' : 'is-hidden'}}" bindtap="next">继续</button>
+    </view>
+  </view>
+
+  <!-- 仿 iPhone 锁屏短信 -->
+  <view wx:elif="{{step === 'sms'}}" class="lock-screen" bindtap="openLetter">
+    <text class="lock-date">{{lockDate}}</text>
+    <text class="lock-time">{{lockTime}}</text>
+    <view class="sms-banner">
+      <view class="sms-top"><view class="sms-app"><t-icon name="chat-bubble" size="26rpx"/></view><text class="sms-app-name">信息</text><text class="sms-when">现在</text></view>
+      <text class="sms-from">{{name}}</text>
+      <text class="sms-preview">我有一封信想给你，打开看看吧。</text>
+    </view>
+    <text class="lock-hint">轻点通知查看</text>
+  </view>
+
+  <view wx:elif="{{step === 'letter'}}" class="fw-letter-wrap">
+    <scroll-view class="letter-sheet fw-enter" scroll-y>
+      <text wx:for="{{letter}}" wx:key="*this" class="letter-line {{index === 0 ? 'is-salute' : ''}}">{{item}}</text>
+      <text class="letter-sign">—— {{name}}</text>
+      <view class="letter-disclosure"><text>{{disclosure}}</text></view>
+    </scroll-view>
+    <button class="fw-primary" bindtap="next">把信收好</button>
+  </view>
+
+  <!-- 给还没走出来的人写一封信 -->
+  <view wx:elif="{{step === 'relay'}}" class="fw-center">
+    <view class="paper fw-enter relay-paper">
+      <text class="paper-title">要给还在路上的人写几句话吗？</text>
+      <text class="paper-text soft">我们会把它匿名交给一位和你经历相似、还没走出来的人。不会留下任何联系方式。</text>
+      <textarea class="relay-input" value="{{relayText}}" maxlength="500" placeholder="比如：我也曾以为过不去……" bindinput="onRelayInput"/>
+      <button class="fw-primary" bindtap="sendRelay" disabled="{{!relayText || sendingRelay}}">{{sendingRelay ? '正在寄出…' : '寄出这封信'}}</button>
+      <button class="fw-secondary" bindtap="skipRelay" disabled="{{sendingRelay}}">这次不写了</button>
+    </view>
+  </view>
+
+  <view wx:elif="{{step === 'sealing'}}" class="fw-center">
+    <view class="seal-tape"><view class="seal-reel"></view><view class="seal-reel r2"></view></view>
+    <text class="fw-line">{{sealFailed ? '没能存好，网络好像不太稳。' : '正在把这段旅程存进档案库……'}}</text>
+    <button wx:if="{{sealFailed}}" class="fw-secondary" bindtap="retrySeal">再试一次</button>
+  </view>
+</view>

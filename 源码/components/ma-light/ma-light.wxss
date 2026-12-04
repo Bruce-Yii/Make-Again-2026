@@ -1,0 +1,15 @@
+.light { position: relative; display: flex; align-items: center; justify-content: center; }
+.light-bloom, .light-halo, .light-core, .light-ring { will-change: transform, opacity; }
+.light-bloom { position: absolute; inset: 0; border-radius: 50%; background: radial-gradient(circle, rgba(255,236,214,.95) 0%, rgba(255,214,190,.62) 18%, rgba(246,190,210,.32) 42%, rgba(220,200,245,0) 70%); animation: light-breathe 5.6s ease-in-out infinite; }
+.light-halo { position: absolute; inset: 22%; border-radius: 50%; background: radial-gradient(circle, rgba(255,248,238,.9) 0%, rgba(255,232,214,.4) 45%, rgba(255,232,214,0) 72%); animation: light-breathe 5.6s ease-in-out infinite reverse; }
+.light-core { position: relative; border-radius: 50%; background: radial-gradient(circle, #FFFFFF 0%, #FFF6EA 52%, #FFE6CF 100%); box-shadow: 0 0 40rpx 16rpx rgba(255,242,228,.95), 0 0 90rpx 30rpx rgba(255,220,200,.45); animation: light-glow 5.6s ease-in-out infinite; }
+.light-ring { position: absolute; inset: 26%; border-radius: 50%; border: 2rpx solid rgba(255,255,255,.75); opacity: 0; }
+.is-thinking .light-bloom, .is-thinking .light-halo { animation-duration: 2.2s; }
+.is-thinking .light-core { animation: light-glow 2.2s ease-in-out infinite; }
+.is-listening .light-ring { animation: light-ripple 2.4s ease-out infinite; }
+.is-listening .ring-2 { animation-delay: 1.2s; }
+.is-listening .light-bloom { animation-duration: 1.6s; }
+@keyframes light-breathe { 0%, 100% { transform: scale(.9); opacity: .82; } 50% { transform: scale(1.06); opacity: 1; } }
+@keyframes light-glow { 0%, 100% { transform: scale(.94); } 50% { transform: scale(1.08); } }
+@keyframes light-ripple { 0% { transform: scale(1); opacity: .8; } 100% { transform: scale(2.6); opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { .light-bloom, .light-halo, .light-core, .light-ring { animation: none; } }

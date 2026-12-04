@@ -1,0 +1,21 @@
+{
+  "schemaVersion": 2,
+  "cloudArchitecture": "HONO_BACKEND_V1",
+  "projectKind": "QMUSE_TEMPLATE",
+  "appType": "GENERAL",
+  "packageVersion": 8,
+  "templateCommit": "f2c6839587a576ffffb4fa95cca3b87c5286aae1",
+  "skillVersions": {
+    "qmuse-hono-cloud": "0.0.10"
+  },
+  "targets": {
+    "prod": {
+      "apiBaseUrl": "https://api.qmuse.cn",
+      "appId": "6448004852720787",
+      "spaceId": "S178161454923",
+      "lastVersionId": "128400020",
+      "lastSourceHash": "038f151ccab0dbbd0ad700708a7de6c2b563e56f689447b0785600dc38cb0d22",
+      "updatedAt": "2026-12-04T20:38:29.136Z"
+    }
+  }
+}

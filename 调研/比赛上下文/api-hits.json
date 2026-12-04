@@ -1,0 +1,298 @@
+[
+  {
+    "url": "https://render.alipay.com/p/alertserver/180020010000012660_config/index.json",
+    "status": 200,
+    "method": "GET",
+    "ct": "application/json; charset=utf-8",
+    "size": 4324,
+    "body": "{\"monitors\":[{\"code\":32767,\"name\":\"性能\",\"isActive\":true,\"isDeleted\":false,\"fields\":[\"d1\",\"d2\",\"d3\",\"m1\",\"m2\",\"m3\",\"m4\",\"m5\",\"m6\",\"m7\",\"m8\",\"m9\",\"m10\",\"m11\",\"m12\",\"m13\",\"m14\",\"m15\",\"m16\",\"m17\",\"m18\",\"c1\"],\"sampleRate\":1},{\"code\":5,\"name\":\"燕鸥平台流量(办公网)\",\"isActive\":true,\"isDeleted\":false,\"fields\":[\"cnt\",\"uid_cnt\"],\"sampleRate\":1},{\"code\":7,\"name\":\"燕鸥平台流量(互联网)\",\"isActive\":true,\"isDeleted\":false,\"fields\":[\"cnt\",\"uid_cnt\"],\"sampleRate\":1},{\"code\":17,\"name\":\"子应用加载性能（互联网）\",\"isActive\":true,\"isDeleted\":false,\"fields\":[\"d1\",\"d10\",\"cnt\",\"uid_cnt\",\"m1\",\"m2\",\"m3\",\"m4\",\"c1\"],\"sampleRate\":1},{\"code\":14,\"name\":\"业务系统跨域 API 调用（办公网）\",\"isActive\":true,\"isDeleted\":false,\"fields\":[\"d1\",\"cnt\",\"uid_cnt\",\"m1\",\"c1\",\"c2\",\"c3\"],\"sampleRate\":0.1},{\"code\":15,\"name\":\"业务系统跨域 API 调用（互联网）\",\"isActive\":true,\"isDeleted\":false,\"fields\":[\"d1\",\"cnt\",\"uid_cnt\",\"m1\",\"c1\",\"c2\",\"c3\"],\"sampleRate\":0.5},{\"code\":16,\"name\":\"子应用加载性能（办公网）\",\"isActive\":true,\"isDeleted\":false,\"fields\":[\"d1\",\"d10\",\"cnt\",\"uid_cnt\",\"m1\",\"m2\",\"m3\",\"m4\",\"c1\"],\"sampleRate\":1},{\"code\":18,\"name\":\"未识别到 yuyanId 的子应用（办公网）\",\"isActive\":true,\"isDeleted\":false,\"fields\":[\"cnt\",\"uid_cnt\",\"c1\",\"c2\"],\"sampleRate\":1},{\"code\":19,\"name\":\"未识别到 yuyanId 的子应用（互联网）\",\"isActive\":true,\"isDeleted\":false,\"fields\":[\"cnt\",\"uid_cnt\",\"c1\",\"c2\"],\"sampleRate\":1},{\"code\":21,\"name\":\"首屏耗时（办公网）\",\"isActive\":true,\"isDeleted\":false,\"fields\":[\"d1\",\"d2\",\"d3\",\"cnt\",\"uid_cnt\",\"m1\",\"c1\",\"c2\",\"c3\",\"c4\"],\"sampleRate\":1},{\"code\":22,\"name\":\"首屏耗时（互联网）\",\"isActive\":true,\"isDeleted\":false,\"fields\":[\"d1\",\"d2\",\"d3\",\"cnt\",\"uid_cnt\",\"m1\",\"c1\",\"c2\",\"c3\",\"c4\"],\"sampleRate\":1},{\"code\":23,\"name\":\"白屏异常（办公网）\",\"isActive\":true,\"isDeleted\":false,\"fields\":[\"d1\",\"d10\",\"cnt\",\"uid_cnt\",\"c1\",\"c2\"],\"sampleRate\":1},{\"code\":24,\"name\":\"白屏异常（互联网）\",\"isActive\":true,\"isDeleted\":false,\"fields\":[\"d1\",\"d10\",\"cnt\",\"uid_cnt\",\"c1\",\"c2\"],\"sampleRate\":1},{\"code\":25,\"name\":\"微应用加载异常（办公网）\",\"isActive\":true,\"isDeleted\":false,\"fields\":[\"d10\",\"cnt\",\"uid_cnt\",\"c1\",\"c2\"],\"sampleRate\":1},{\"code\":26,\"name\":\"微应用加载异常（互联网）\",\"isActive\":true,\"isDeleted\":false,\"fields\":[\"d10\",\"cnt\",\"uid_cnt\",\"c1\",\"c2\"],\"sampleRate\":1},{\"code\":27,\"name\":\"微前端首屏子应用冷启动（办公网）\",\"isActive\":true,\"isDeleted\":false,\"fields\":[\"d1\",\"cnt\",\"uid_cnt\",\"m1\",\"m2\"],\"sampleRate\":1},{\"code\":28,\"name\":\"微前端首屏子应用冷启动（互联网）\",\"isActive\":true,\"isDeleted\":false,\"fields\":[\"d1\",\"cnt\",\"uid_cnt\",\"m1\",\"m2\"],\"sampleRate\":1},{\"code\":22001,\"name\":\"页面流量\",\"isActive\":true,\"isDeleted\":false,\"fields\":[\"cnt\",\"uid_cnt\"],\"sampleRate\":1},{\"code\":22002,\"name\":\"接口调用成功率\",\"isActive\":true,\"isDeleted\":false,\"fields\":[\"d1\",\"d10\",\"cnt\",\"uid_cnt\",\"m1\",\"c1\",\"c2\",\"c3\",\"c4\"],\"sampleRate\":1},{\"code\":22003,\"name\":\"首屏耗时\",\"isActive\":true,\"isDeleted\":false,\"fields\":[\"d1\",\"d2\",\"d3\",\"d10\",\"cnt\",\"uid_cnt\",\"m1\",\"c1\",\"c2\",\"c3\",\"c4\"],\"sampleRate\":1},{\"code\":22004,\"name\":\"微应用加载性能\",\"isActive\":true,\"isDeleted\":false,\"fields\":[\"d1\",\"cnt\",\"uid_cnt\",\"m1\",\"m2\",\"m3\",\"m4\",\"c1\"],\"sampleRate\":1},{\"code\":22005,\"name\":\"白屏异常\",\"isActive\":true,\"isDeleted\":false,\"fields\":[\"d1\",\"d10\",\"cnt\",\"uid_cnt\",\"c1\",\"c2\"],\"sampleRate\":1},{\"code\":22006,\"name\":\"微应用加载异常\",\"isActive\":true,\"isDeleted\":false,\"fields\":[\"cnt\",\"uid_cnt\",\"c1\",\"c2\"],\"sampleRate\":1},{\"code\":22007,\"name\":\"接口调用异常\",\"isActive\":true,\"isDeleted\":false,\"fields\":[\"cnt\",\"uid_cnt\",\"c1\",\"c2\",\"c3\"],\"sampleRate\":1},{\"code\":29,\"name\":\"微前端首屏子应用热启动（办公网）\",\"isActive\":true,\"isDeleted\":false,\"fields\":[\"d1\",\"cnt\",\"uid_cnt\",\"m1\",\"m2\"],\"sampleRate\":1},{\"code\":30,\"name\":\"微前端热启动首屏（互联网）\",\"isActive\":true,\"isDeleted\":false,\"fields\":[\"d1\",\"cnt\",\"uid_cnt\",\"m1\",\"m2\"],\"sampleRate\":1},{\"code\":1,\"name\":\"JS 异常\",\"isActive\":true,\"isDeleted\":false,\"fields\":[],\"sampleRate\":1},{\"code\":3,\"name\":\"Promise 异常\",\"isActive\":true,\"isDeleted\":false,\"fields\":[],\"sampleRate\":1},{\"code\":4,\"name\":\"资源异常\",\"isActive\":true,\"isDeleted\":false,\"fields\":[],\"sampleRate\":1},{\"code\":32,\"name\":\"3.0 子应用加载性能（互联网）\",\"isActive\":true,\"isDeleted\":false,\"fields\":[\"d1\",\"d10\",\"cnt\",\"uid_cnt\",\"m1\",\"m2\",\"m3\",\"m4\",\"c1\"],\"sampleRate\":1},{\"code\":33,\"name\":\"3.0 微应用加载异常（办公网）\",\"isActive\":true,\"isDeleted\":false,\"fields\":[\"d10\",\"cnt\","
+  },
+  {
+    "url": "https://render.alipay.com/p/alertserver/180022670000174287_config/index.json",
+    "status": 200,
+    "method": "GET",
+    "ct": "application/json; charset=utf-8",
+    "size": 285,
+    "body": "{\"monitors\":[{\"code\":1,\"name\":\"JS 异常\",\"isActive\":true,\"isDeleted\":false,\"fields\":[],\"sampleRate\":1},{\"code\":3,\"name\":\"Promise 异常\",\"isActive\":true,\"isDeleted\":false,\"fields\":[],\"sampleRate\":1},{\"code\":4,\"name\":\"资源异常\",\"isActive\":true,\"isDeleted\":false,\"fields\":[],\"sampleRate\":1}],\"v\":1}"
+  },
+  {
+    "url": "https://appio.alipay.com/open/auth/alipay/check",
+    "status": 200,
+    "method": "POST",
+    "ct": "application/json; charset=utf-8",
+    "size": 213,
+    "body": "{\"success\":true,\"resultObj\":{\"user\":{\"userId\":null},\"auth\":true,\"showLogo\":false,\"enableLoginCheck\":false,\"favicon\":\"https://mdn.alipayobjects.com/yfdportalweb/afts/img/K_gcS49GOioAAAAAQBAAAAgAeioZAQFr/original\"}}"
+  },
+  {
+    "url": "https://render.alipay.com/p/alertserver/180022670000043300_config/index.json",
+    "status": 200,
+    "method": "GET",
+    "ct": "application/json; charset=utf-8",
+    "size": 285,
+    "body": "{\"monitors\":[{\"code\":1,\"name\":\"JS 异常\",\"isActive\":true,\"isDeleted\":false,\"fields\":[],\"sampleRate\":1},{\"code\":3,\"name\":\"Promise 异常\",\"isActive\":true,\"isDeleted\":false,\"fields\":[],\"sampleRate\":1},{\"code\":4,\"name\":\"资源异常\",\"isActive\":true,\"isDeleted\":false,\"fields\":[],\"sampleRate\":1}],\"v\":1}"
+  },
+  {
+    "url": "https://appio.alipay.com/open/contest/homepageIdeas",
+    "status": 200,
+    "method": "GET",
+    "ct": "application/json; charset=utf-8",
+    "size": 37878,
+    "body": "{\"success\":true,\"data\":[{\"id\":\"d6915bfed06416\",\"content\":\"安排机器人帮我送快递上门\",\"detail\":\"\",\"authorName\":\"h***2\",\"authorAvatar\":\"https://mdn.alipayobjects.com/uri/img/tfs.alipayobjects.com/images/partner/T1qm8cXmBAXXXXXXXX\",\"status\":\"approved\",\"likes\":597,\"implementsCount\":3,\"createdAt\":\"2026-09-09T14:21:57.128Z\",\"isGoldIdea\":false,\"isFeatured\":true,\"quarter\":\"2026 Q2\"},{\"id\":\"28799375b21731\",\"content\":\"帮我做一个理性大脑。\",\"detail\":\"很多人很感性，完全没法理性思考。就会造就出恋爱脑和意气用事之类的事情。希望有一个理性脑应用：当我问它某件事情的决策时，它能帮我理性分析出利弊，然后肯定地帮我做出结论。\",\"authorName\":\"笑***n\",\"authorAvatar\":\"https://mdn.alipayobjects.com/uri/img/tfs.alipayobjects.com/images/partner/TB1uJ9sb3OJDuNjme6jXXbelpXa\",\"status\":\"approved\",\"likes\":26,\"implementsCount\":9,\"createdAt\":\"2026-11-03T08:18:05.178Z\",\"isGoldIdea\":false,\"isFeatured\":true,\"quarter\":\"2026 Q2\"},{\"id\":\"a78959e5845c3f\",\"content\":\"把聊天记录和照片变成纪念礼物\",\"detail\":\"希望开发一款 AI 纪念礼物创作工具，用户上传聊天记录、照片和文字故事，AI 自动整理回忆、关联重要事件，创作专属故事，并生成互动纪念网页、PDF 故事书、回忆时间轴和纪念信件。\",\"authorName\":\"余***圆\",\"authorAvatar\":\"https://mdn.alipayobjects.com/uri/img/tfs.alipayobjects.com/images/partner/ATbfYtRqDccAEAAAAAAAAAAAAADtl2AA\",\"status\":\"approved\",\"likes\":1156,\"implementsCount\":4,\"createdAt\":\"2026-11-26T08:13:25.377Z\",\"isGoldIdea\":false,\"isFeatured\":false,\"quarter\":\"2026 Q2\"},{\"id\":\"a0c34b8b843e8f\",\"content\":\"对比周边商超、线上买菜平台的生鲜价格，帮我挑性价比最高的买菜\",\"detail\":\"\",\"authorName\":\"哈***哈\",\"authorAvatar\":\"https://mdn.alipayobjects.com/uri/img/tfs.alipayobjects.com/images/partner/ATSPpuSaequCcAAAAAAAAAAAAADtl2AA\",\"status\":\"approved\",\"likes\":1015,\"implementsCount\":6,\"createdAt\":\"2026-09-18T16:53:15.693Z\",\"isGoldIdea\":false,\"isFeatured\":false,\"quarter\":\"2026 Q2\"},{\"id\":\"0de8301bd49477\",\"content\":\"旧物故事档案馆\",\"detail\":\"家里老物件，上传照片配上故事存档。把物品承载的家庭记忆长久保存，留给家人查看。\",\"authorName\":\"刘***\",\"authorAvatar\":\"https://mdn.alipayobjects.com/uri/img/tfs.alipayobjects.com/images/partner/ATzblYSJo5BMoAAAAAQdAAAAgAetl2AA\",\"status\":\"approved\",\"likes\":572,\"implementsCount\":32,\"createdAt\":\"2026-09-28T09:14:57.815Z\",\"isGoldIdea\":false,\"isFeatured\":false,\"quarter\":\"2026 Q2\"},{\"id\":\"239f6a5c119cfd\",\"content\":\"帮我写投诉，在12345平台反应\",\"detail\":\"一句简单的问题，通过AI 补充，提供完整的诉求，并提交。让群众的问题得到更简单的解决。\",\"authorName\":\"命***舛\",\"authorAvatar\":\"https://mdn.alipayobjects.com/uri/img/tfs.alipayobjects.com/images/partner/ATV4lMSoUpC1AAAAAAAAAAAAAADtl2AA\",\"status\":\"approved\",\"likes\":535,\"implementsCount\":5,\"createdAt\":\"2026-09-10T13:24:19.140Z\",\"isGoldIdea\":false,\"isFeatured\":false,\"quarter\":\"2026 Q2\"},{\"id\":\"d868af39f65d4b\",\"content\":\"出个兼职小程序\",\"detail\":\"就业是民生最大的问题，出个兼职小程序，帮助大家灵活就业。为大家干日结、干兼职、灵活就业提供一个重要的舞台。让大家利用空余时间增加自己的收入。\",\"authorName\":\"命***舛\",\"authorAvatar\":\"https://mdn.alipayobjects.com/uri/img/tfs.alipayobjects.com/images/partner/ATV4lMSoUpC1AAAAAAAAAAAAAADtl2AA\",\"status\":\"approved\",\"likes\":429,\"implementsCount\":22,\"createdAt\":\"2026-10-19T12:27:17.476Z\",\"isGoldIdea\":false,\"isFeatured\":false,\"quarter\":\"2026 Q2\"},{\"id\":\"daef56f2b1e35a\",\"content\":\"帮我揪出悄悄扣钱的自动续费\",\"detail\":\"手机里十几个会员每月自动续费，等我发现已白交大半年。希望有个智能体翻一遍账单，列出所有自动续费和免密支付，算清一年白花多少，标出我根本没用的，并在下次扣款前提醒我取消。花了没用才最亏。\",\"authorName\":\"志***\",\"authorAvatar\":\"https://mdn.alipayobjects.com/uri/img/tfs.alipayobjects.com/images/partner/T1CV0aXkVaXXXXXXXX\",\"status\":\"approved\",\"likes\":372,\"implementsCount\":7,\"createdAt\":\"2026-09-14T00:44:15.250Z\",\"isGoldIdea\":false,\"isFeatured\":false,\"quarter\":\"2026 Q2\"},{\"id\":\"8d741ba65f2515\",\"content\":\"粮、耗材消耗预估，快用完时提醒，自动下单，弹出支付界面选择是\",\"detail\":\"\",\"authorName\":\"李***昆\",\"authorAvatar\":\"https://mdn.alipayobjects.com/uri/img/tfs.alipayobjects.com/images/partner/T1F54FXbdbXXXXXXXX\",\"status\":\"approved\",\"likes\":273,\"implementsCount\":3,\"createdAt\":\"2026-09-28T09:36:12.995Z\",\"isGoldIdea\":false,\"isFeatured\":false,\"quarter\":\"2026 Q2\"},{\"id\":\"49024fea903a65\",\"content\":\"做个“人生RPG”游戏化存档系统\",\"detail\":\"把人生当成一个RPG游戏。你的支付宝消费、行走步数、学习打卡，自动转化为“经验值”和“技能树”。设定“主线任务”（比如：30岁前存够首付、考过CPA）和“支线任务”。AI不仅提醒\",\"authorName\":\"布***德\",\"authorAvatar\":\"https://mdn.alipayobjects.com/uri/img/tfs.alipayobjects.com/images/partner/T1JD8wXmNXXXXXXXXX\",\"status\":\"approved\",\"likes\":252,\"implementsCount\":9,\"createdAt\":\"2026-09-16T15:00:43.968"
+  },
+  {
+    "url": "https://appio.alipay.com/open/user/currentProfile",
+    "status": 200,
+    "method": "POST",
+    "ct": "application/json; charset=utf-8",
+    "size": 116,
+    "body": "{\"target\":\"https://auth.alipay.com/login/index.htm?goto=https%3A%2F%2Fmy.alipay.com%2Fportal%2Fi.htm\",\"stat\":\"deny\"}"
+  },
+  {
+    "url": "https://appio.alipay.com/token/generate",
+    "status": 200,
+    "method": "POST",
+    "ct": "application/json; charset=utf-8",
+    "size": 552,
+    "body": "{\"success\":true,\"data\":{\"refreshToken\":\"eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJhcHBJZCI6IjEwNDQwMDE3NiIsInVzZXJJZCI6ImFub255bW91cyIsImFwcFZlcnNpb25JZCI6Ijc1ODA0NDIxIiwiZW52IjoicHJvZCIsImlhdCI6MTc5NjMzNDcxNSwiZXhwIjoxNzk2OTM5NTE1fQ.qs6XqFPiT5uUSqGGnAxn8ZKkmuMV8VOeXepq1qyDcH0\",\"accessToken\":\"eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJhcHBJZCI6IjEwNDQwMDE3NiIsInVzZXJJZCI6ImFub255bW91cyIsImFwcFZlcnNpb25JZCI6Ijc1ODA0NDIxIiwiZW52IjoicHJvZCIsImlhdCI6MTc5NjMzNDcxNSwiZXhwIjoxNzk2NDIxMTE1fQ.zD2pQMrWTQmlF9G0LDKlflexXflPl7rFrX2Vu_p1Gz4\",\"message\":\"token生成成功\"}}"
+  },
+  {
+    "url": "https://appio.alipay.com/rest/v1/partner_benefits?select=id%2Cpartner_logo_url%2Ctitle%2Cdescription%2Cclaim_url%2Csort_order&is_deleted=eq.false&order=sort_order.asc%2Cid.asc",
+    "status": 400,
+    "method": "GET",
+    "ct": "application/json; charset=utf-8",
+    "size": 2,
+    "body": "[]"
+  },
+  {
+    "url": "https://appio.alipay.com/rest/v1/partners?select=id%2Cname%2Clogo_url%2Clink_url%2Csort_order&is_deleted=eq.false&order=sort_order.asc",
+    "status": 200,
+    "method": "GET",
+    "ct": "application/json; charset=utf-8",
+    "size": 493,
+    "body": "[{\"id\":\"6ebb473f7ecc68\",\"name\":\"WaytoAGI\",\"logo_url\":\"https://mdn.alipayobjects.com/yfdportalweb/afts/img/awzLRJTjG4cAAAAAQVAAAAgAeioZAQFr/original\",\"sort_order\":0},{\"id\":\"976455c180c1a1\",\"name\":\"观猹\",\"logo_url\":\"https://mdn.alipayobjects.com/yfdportalweb/afts/img/SriqRpfrFS4AAAAAQGAAAAgAeioZAQFr/original\",\"sort_order\":1},{\"id\":\"941befe53c9d74\",\"name\":\"ModelScope魔搭社区\",\"logo_url\":\"https://mdn.alipayobjects.com/yfdportalweb/afts/img/PZVOS5fhcqQAAAAAQKAAAAgAeioZAQFr/original\",\"sort_order\":2}]"
+  },
+  {
+    "url": "https://appio.alipay.com/rest/v1/creation_methods?select=id%2Ctitle%2Cdescription%2Crecommend_tools&is_deleted=eq.false&order=gmt_create.asc",
+    "status": 200,
+    "method": "GET",
+    "ct": "application/json; charset=utf-8",
+    "size": 687,
+    "body": "[{\"id\":\"25123242b4a788\",\"title\":\"使用云端工具制作（推荐新手）\",\"description\":\"在云端工具平台通过对话方式生成应用，无需安装任何工具，从创作到发布和提报，一站式搞定\",\"recommend_tools\":\" [{\\\"text\\\":\\\"AI 开放平台\\\",\\\"logo_url\\\":\\\"https://mdn.alipayobjects.com/huamei_djhfsc/afts/img/A*FCpnSZvEYsEAAAAAQcAAAAgAegWSAQ/original\\\",\\\"url\\\":\\\"https://open.alipay.com/ai/ai-resource-center/welcome\\\"},{\\\"text\\\":\\\"Qmuse\\\",\\\"logo_url\\\":\\\"https://mdn.alipayobjects.com/huamei_djhfsc/afts/img/A*Y_kQTJSKZKUAAAAAQDAAAAgAegWSAQ/original\\\",\\\"url\\\":\\\"https://www.qmuse.cn/product-intro\\\"},{\\\"text\\\":\\\"WeaveFox\\\",\\\"logo_url\\\":\\\"https://mdn.alipayobjects.com/huamei_djhfsc/afts/img/A*fh8JR6zkCTUAAAAAQFAAAAgAegWSAQ/original\\\",\\\"url\\\":\\\"https://www.weavefox.cn/\\\"}] \"}]"
+  },
+  {
+    "url": "https://appio.alipay.com/rest/v1/local_creation_methods?select=id%2Cname%2Cprompt%2Ctutorial_url&is_deleted=eq.false&order=sort_order.asc%2Cgmt_create.asc%2Cid.asc",
+    "status": 200,
+    "method": "GET",
+    "ct": "application/json; charset=utf-8",
+    "size": 607,
+    "body": "[{\"id\":\"6ac782a6c627df\",\"name\":\"QMuse 托管\",\"prompt\":\"请将指定目录中的项目上传到QMuse。开始前，先确认当前机器已安装Node.js和npm；如未安装，请参考 https://nodejs.org/en/download 安装最新 LTS 版本。然后执行 npx skills add https://modelscope.cn/skills/AbaoExplore/abao-zip-import-doctor 安装该skill，进入指定项目目录并运行它，完成上传任务。\",\"tutorial_url\":\"https://docs.qmuse.cn/docs/qmuse-cli\"},{\"id\":\"16fc0f2cee35d3\",\"name\":\"支付宝开放平台\",\"prompt\":\"在终端执行 `curl -fsSL --compressed \\\"https://opengw.alipay.com/alipaycli/skill/alipay-onboarding/setup\\\"` 获取支付宝开放平台 Skill 安装引导，并按引导完成安装。完成后请检查 Skill 是否已安装到当前工具可加载的目录。\",\"tutorial_url\":\"https://opendocs.alipay.com/ai/0kgqnq?pathHash=a15db191\"}]"
+  },
+  {
+    "url": "https://appio.alipay.com/rest/v1/announcements?select=id%2Ccontent%2Clink_url&status=eq.true&is_deleted=eq.false&publish_start_at=lte.2026-12-03T21%3A52%3A28.325Z&publish_end_at=gt.2026-12-03T21%3A52%3A28.325Z&order=gmt_modified.desc&limit=1",
+    "status": 200,
+    "method": "GET",
+    "ct": "application/json; charset=utf-8",
+    "size": 144,
+    "body": "[{\"id\":\"baa7b6d9580d6f\",\"content\":\"智能体涌现奖大赛参赛作品类型和上传方式更新公告\",\"link_url\":\"https://www.yuque.com/taosi-g9mir/nthbry/rn4h1oq0pxkded9g?singleDoc# \"}]"
+  },
+  {
+    "url": "https://appio.alipay.com/rest/v1/partners?select=id%2Cname%2Clogo_url%2Clink_url%2Csort_order&is_deleted=eq.false&order=sort_order.asc",
+    "status": 200,
+    "method": "GET",
+    "ct": "application/json; charset=utf-8",
+    "size": 493,
+    "body": "[{\"id\":\"6ebb473f7ecc68\",\"name\":\"WaytoAGI\",\"logo_url\":\"https://mdn.alipayobjects.com/yfdportalweb/afts/img/awzLRJTjG4cAAAAAQVAAAAgAeioZAQFr/original\",\"sort_order\":0},{\"id\":\"976455c180c1a1\",\"name\":\"观猹\",\"logo_url\":\"https://mdn.alipayobjects.com/yfdportalweb/afts/img/SriqRpfrFS4AAAAAQGAAAAgAeioZAQFr/original\",\"sort_order\":1},{\"id\":\"941befe53c9d74\",\"name\":\"ModelScope魔搭社区\",\"logo_url\":\"https://mdn.alipayobjects.com/yfdportalweb/afts/img/PZVOS5fhcqQAAAAAQKAAAAgAeioZAQFr/original\",\"sort_order\":2}]"
+  },
+  {
+    "url": "https://appio.alipay.com/rest/v1/creation_methods?select=id%2Ctitle%2Cdescription%2Crecommend_tools&is_deleted=eq.false&order=gmt_create.asc",
+    "status": 200,
+    "method": "GET",
+    "ct": "application/json; charset=utf-8",
+    "size": 687,
+    "body": "[{\"id\":\"25123242b4a788\",\"title\":\"使用云端工具制作（推荐新手）\",\"description\":\"在云端工具平台通过对话方式生成应用，无需安装任何工具，从创作到发布和提报，一站式搞定\",\"recommend_tools\":\" [{\\\"text\\\":\\\"AI 开放平台\\\",\\\"logo_url\\\":\\\"https://mdn.alipayobjects.com/huamei_djhfsc/afts/img/A*FCpnSZvEYsEAAAAAQcAAAAgAegWSAQ/original\\\",\\\"url\\\":\\\"https://open.alipay.com/ai/ai-resource-center/welcome\\\"},{\\\"text\\\":\\\"Qmuse\\\",\\\"logo_url\\\":\\\"https://mdn.alipayobjects.com/huamei_djhfsc/afts/img/A*Y_kQTJSKZKUAAAAAQDAAAAgAegWSAQ/original\\\",\\\"url\\\":\\\"https://www.qmuse.cn/product-intro\\\"},{\\\"text\\\":\\\"WeaveFox\\\",\\\"logo_url\\\":\\\"https://mdn.alipayobjects.com/huamei_djhfsc/afts/img/A*fh8JR6zkCTUAAAAAQFAAAAgAegWSAQ/original\\\",\\\"url\\\":\\\"https://www.weavefox.cn/\\\"}] \"}]"
+  },
+  {
+    "url": "https://render.alipay.com/p/yuyan/qmuse-platform_agent-activity/zh_CN.json",
+    "status": 200,
+    "method": "GET",
+    "ct": "application/json; charset=utf-8",
+    "size": 4441,
+    "body": "{\"entry\":{\"navButton\":\"https://mdn.alipayobjects.com/huamei_pz421n/afts/img/dNWPRo7vtlwAAAAAQMAAAAgADtS0AQJr/fmt.webp\",\"publishBanner\":\"https://mdn.alipayobjects.com/huamei_pz421n/afts/img/05G9R4NeAyUAAAAAQoAAAAgADtS0AQJr/fmt.webp\",\"targetUrl\":\"https://www.qmuse.cn/product-intro\"},\"header\":{\"website\":{\"href\":\"https://docs.qmuse.cn\",\"label\":\"帮助文档\"}},\"hero\":{\"actions\":{\"watchCourses\":{\"href\":\"https://www.qmuse.cn?chInfo=agentactivity\",\"label\":\"去创作\"},\"mobile\":{\"href\":\"https://u.alipay.cn/_2zNWfhNflYhN8SWD3DdpGD\",\"label\":\"去创作\"},\"documentation\":{\"href\":\"https://docs.qmuse.cn/\",\"label\":\"查看文档\"}},\"showcaseWorks\":[{\"alt\":\"清北之路：教你考清华北大\",\"href\":\"https://www.qmuse.cn/gallery/7141798936755767\",\"id\":\"7141798936755767\",\"src\":\"https://mdn.alipayobjects.com/yfdportalweb/afts/img/blb7QJiD4AgAAAAAfmAAAAgADTZvAQJr/original\"},{\"alt\":\"自然拼读\",\"href\":\"https://www.qmuse.cn/gallery/8048329826738059\",\"id\":\"8048329826738059\",\"src\":\"https://mdn.alipayobjects.com/yfdportalweb/afts/img/ABVlQ5oOCIsAAAAAgCAAAAgADTZvAQJr/original\"},{\"alt\":\"烘焙管家\",\"href\":\"https://www.qmuse.cn/gallery/4259248368280192\",\"id\":\"4259248368280192\",\"src\":\"https://mdn.alipayobjects.com/yfdportalweb/afts/img/jxBbQLOecF4AAAAAgDAAAAgADTZvAQJr/original\"},{\"alt\":\"广东逛吃地图\",\"href\":\"https://www.qmuse.cn/gallery/1990091442784945\",\"id\":\"1990091442784945\",\"src\":\"https://mdn.alipayobjects.com/yfdportalweb/afts/img/nxI8RaSjL7kAAAAAgDAAAAgADTZvAQJr/original\"},{\"alt\":\"暖家到家\",\"href\":\"https://www.qmuse.cn/gallery/3976946017810046\",\"id\":\"3976946017810046\",\"src\":\"https://mdn.alipayobjects.com/yfdportalweb/afts/img/BR1dRZsRe1YAAAAAgDAAAAgADTZvAQJr/original\"}]},\"competitionPaths\":{\"action\":{\"href\":\"https://abaoemerge.alipay.com/\",\"label\":\"去主会场\"}},\"courses\":{\"items\":[{\"id\":\"course-product\",\"title\":\"如何5分钟快速创建应用\",\"description\":\"用一句自然语言描述需求，QMuse 自动完成设计、数据与部署。\",\"videoSrc\":\"https://gw.alipayobjects.com/v/huamei_05jhzq/afts/video/LXl1QLKNFLIAAAAAgaAAAAgADvu1AQJr\",\"cover\":\"https://mdn.alipayobjects.com/huamei_05jhzq/afts/img/pl29QKHC2usAAAAAUyAAAAgADvu1AQJr/original\",\"featuredCover\":\"https://mdn.alipayobjects.com/huamei_05jhzq/afts/img/pl29QKHC2usAAAAAUyAAAAgADvu1AQJr/original\",\"durationLabel\":\"2:10\"},{\"id\":\"course-create\",\"title\":\"如何创建复杂AI应用\",\"description\":\"用一句自然语言，创建带AI 能力的智能应用\",\"videoSrc\":\"https://gw.alipayobjects.com/v/huamei_05jhzq/afts/video/TQ-fTpj4zisAAAAAgKAAAAgADvu1AQJr\",\"cover\":\"https://mdn.alipayobjects.com/huamei_05jhzq/afts/img/9FKiSbTWW1AAAAAAWPAAAAgADvu1AQJr/original\",\"featuredCover\":\"https://mdn.alipayobjects.com/huamei_05jhzq/afts/img/9FKiSbTWW1AAAAAAWPAAAAgADvu1AQJr/original\",\"durationLabel\":\"1:36\"},{\"id\":\"course-cli\",\"title\":\"本地研发-用QMuse-CLI工具提交\",\"description\":\"命令行构建、预览与发布，让本地开发与云端工作流无缝衔接。\",\"videoSrc\":\"https://gw.alipayobjects.com/v/huamei_05jhzq/afts/video/3fIVQby98HkAAAAAgIAAAAgADvu1AQJr\",\"cover\":\"https://mdn.alipayobjects.com/huamei_05jhzq/afts/img/5U5wQKYTSU8AAAAAVYAAAAgADvu1AQJr/original\",\"featuredCover\":\"https://mdn.alipayobjects.com/huamei_05jhzq/afts/img/5U5wQKYTSU8AAAAAVYAAAAgADvu1AQJr/original\",\"durationLabel\":\"1:36\"}]},\"toolkit\":{\"resources\":[{\"action\":\"打开文档中心\",\"href\":\"https://docs.qmuse.cn/docs/qmuse-cli\",\"description\":\"安装、配置与常用命令速查，快速了解 QMuse-CLI 的完整能力。\",\"icon\":\"https://mdn.alipayobjects.com/huamei_pz421n/afts/img/teFjToOwfnYAAAAAQKAAAAgADtS0AQJr/fmt.webp\",\"id\":\"documentation\",\"title\":\"QMuse-CLI 文档\"},{\"action\":\"下载模板\",\"href\":\"https://mdn.qmuse.zone/qmuse/afts/file/xZ55TpD_4kQAAAAAReAAAAgADTZvAQJr\",\"description\":\"一份开箱即用的标准工程模板，解压即开工，适合快速起步。\",\"icon\":\"https://mdn.alipayobjects.com/huamei_pz421n/afts/img/Bcd_RKqVvB8AAAAAQKAAAAgADtS0AQJr/fmt.webp\",\"id\":\"downloadTemplate\",\"title\":\"ZIP 项目模板\"},{\"action\":\"查看 CLI 教程\",\"href\":\"https://gw.alipayobjects.com/v/huamei_05jhzq/afts/video/NQr9R5W2xJsAAAAAhUAAAAgADvu1AQJr\",\"description\":\"三条命令完成创建、预览与发布，配合视频课程效果最佳。\",\"icon\":\"https://mdn.alipayobjects.com/huamei_pz421n/afts/img/9bMdRK22N9EAAAAAQKAAAAgADtS0AQJr/fmt.webp\",\"id\":\"cliTutorial\",\"title\":\"命令行上手\"}]},\"mobile\":{\"groups\":[{\"id\":\"mini-programs\",\"title\":\"小程序\",\"codes\":[{\"label\":\"支付宝小程序\",\"src\":\"https://mdn."
+  },
+  {
+    "url": "https://appio.alipay.com/open/auth/alipay/check",
+    "status": 200,
+    "method": "POST",
+    "ct": "application/json; charset=utf-8",
+    "size": 213,
+    "body": "{\"success\":true,\"resultObj\":{\"user\":{\"userId\":null},\"auth\":true,\"showLogo\":false,\"enableLoginCheck\":false,\"favicon\":\"https://mdn.alipayobjects.com/yfdportalweb/afts/img/K_gcS49GOioAAAAAQBAAAAgAeioZAQFr/original\"}}"
+  },
+  {
+    "url": "https://appio.alipay.com/open/contest/homepageIdeas",
+    "status": 200,
+    "method": "GET",
+    "ct": "application/json; charset=utf-8",
+    "size": 37878,
+    "body": "{\"success\":true,\"data\":[{\"id\":\"d6915bfed06416\",\"content\":\"安排机器人帮我送快递上门\",\"detail\":\"\",\"authorName\":\"h***2\",\"authorAvatar\":\"https://mdn.alipayobjects.com/uri/img/tfs.alipayobjects.com/images/partner/T1qm8cXmBAXXXXXXXX\",\"status\":\"approved\",\"likes\":597,\"implementsCount\":3,\"createdAt\":\"2026-09-09T14:21:57.128Z\",\"isGoldIdea\":false,\"isFeatured\":true,\"quarter\":\"2026 Q2\"},{\"id\":\"28799375b21731\",\"content\":\"帮我做一个理性大脑。\",\"detail\":\"很多人很感性，完全没法理性思考。就会造就出恋爱脑和意气用事之类的事情。希望有一个理性脑应用：当我问它某件事情的决策时，它能帮我理性分析出利弊，然后肯定地帮我做出结论。\",\"authorName\":\"笑***n\",\"authorAvatar\":\"https://mdn.alipayobjects.com/uri/img/tfs.alipayobjects.com/images/partner/TB1uJ9sb3OJDuNjme6jXXbelpXa\",\"status\":\"approved\",\"likes\":26,\"implementsCount\":9,\"createdAt\":\"2026-11-03T08:18:05.178Z\",\"isGoldIdea\":false,\"isFeatured\":true,\"quarter\":\"2026 Q2\"},{\"id\":\"a78959e5845c3f\",\"content\":\"把聊天记录和照片变成纪念礼物\",\"detail\":\"希望开发一款 AI 纪念礼物创作工具，用户上传聊天记录、照片和文字故事，AI 自动整理回忆、关联重要事件，创作专属故事，并生成互动纪念网页、PDF 故事书、回忆时间轴和纪念信件。\",\"authorName\":\"余***圆\",\"authorAvatar\":\"https://mdn.alipayobjects.com/uri/img/tfs.alipayobjects.com/images/partner/ATbfYtRqDccAEAAAAAAAAAAAAADtl2AA\",\"status\":\"approved\",\"likes\":1156,\"implementsCount\":4,\"createdAt\":\"2026-11-26T08:13:25.377Z\",\"isGoldIdea\":false,\"isFeatured\":false,\"quarter\":\"2026 Q2\"},{\"id\":\"a0c34b8b843e8f\",\"content\":\"对比周边商超、线上买菜平台的生鲜价格，帮我挑性价比最高的买菜\",\"detail\":\"\",\"authorName\":\"哈***哈\",\"authorAvatar\":\"https://mdn.alipayobjects.com/uri/img/tfs.alipayobjects.com/images/partner/ATSPpuSaequCcAAAAAAAAAAAAADtl2AA\",\"status\":\"approved\",\"likes\":1015,\"implementsCount\":6,\"createdAt\":\"2026-09-18T16:53:15.693Z\",\"isGoldIdea\":false,\"isFeatured\":false,\"quarter\":\"2026 Q2\"},{\"id\":\"0de8301bd49477\",\"content\":\"旧物故事档案馆\",\"detail\":\"家里老物件，上传照片配上故事存档。把物品承载的家庭记忆长久保存，留给家人查看。\",\"authorName\":\"刘***\",\"authorAvatar\":\"https://mdn.alipayobjects.com/uri/img/tfs.alipayobjects.com/images/partner/ATzblYSJo5BMoAAAAAQdAAAAgAetl2AA\",\"status\":\"approved\",\"likes\":572,\"implementsCount\":32,\"createdAt\":\"2026-09-28T09:14:57.815Z\",\"isGoldIdea\":false,\"isFeatured\":false,\"quarter\":\"2026 Q2\"},{\"id\":\"239f6a5c119cfd\",\"content\":\"帮我写投诉，在12345平台反应\",\"detail\":\"一句简单的问题，通过AI 补充，提供完整的诉求，并提交。让群众的问题得到更简单的解决。\",\"authorName\":\"命***舛\",\"authorAvatar\":\"https://mdn.alipayobjects.com/uri/img/tfs.alipayobjects.com/images/partner/ATV4lMSoUpC1AAAAAAAAAAAAAADtl2AA\",\"status\":\"approved\",\"likes\":535,\"implementsCount\":5,\"createdAt\":\"2026-09-10T13:24:19.140Z\",\"isGoldIdea\":false,\"isFeatured\":false,\"quarter\":\"2026 Q2\"},{\"id\":\"d868af39f65d4b\",\"content\":\"出个兼职小程序\",\"detail\":\"就业是民生最大的问题，出个兼职小程序，帮助大家灵活就业。为大家干日结、干兼职、灵活就业提供一个重要的舞台。让大家利用空余时间增加自己的收入。\",\"authorName\":\"命***舛\",\"authorAvatar\":\"https://mdn.alipayobjects.com/uri/img/tfs.alipayobjects.com/images/partner/ATV4lMSoUpC1AAAAAAAAAAAAAADtl2AA\",\"status\":\"approved\",\"likes\":429,\"implementsCount\":22,\"createdAt\":\"2026-10-19T12:27:17.476Z\",\"isGoldIdea\":false,\"isFeatured\":false,\"quarter\":\"2026 Q2\"},{\"id\":\"daef56f2b1e35a\",\"content\":\"帮我揪出悄悄扣钱的自动续费\",\"detail\":\"手机里十几个会员每月自动续费，等我发现已白交大半年。希望有个智能体翻一遍账单，列出所有自动续费和免密支付，算清一年白花多少，标出我根本没用的，并在下次扣款前提醒我取消。花了没用才最亏。\",\"authorName\":\"志***\",\"authorAvatar\":\"https://mdn.alipayobjects.com/uri/img/tfs.alipayobjects.com/images/partner/T1CV0aXkVaXXXXXXXX\",\"status\":\"approved\",\"likes\":372,\"implementsCount\":7,\"createdAt\":\"2026-09-14T00:44:15.250Z\",\"isGoldIdea\":false,\"isFeatured\":false,\"quarter\":\"2026 Q2\"},{\"id\":\"8d741ba65f2515\",\"content\":\"粮、耗材消耗预估，快用完时提醒，自动下单，弹出支付界面选择是\",\"detail\":\"\",\"authorName\":\"李***昆\",\"authorAvatar\":\"https://mdn.alipayobjects.com/uri/img/tfs.alipayobjects.com/images/partner/T1F54FXbdbXXXXXXXX\",\"status\":\"approved\",\"likes\":273,\"implementsCount\":3,\"createdAt\":\"2026-09-28T09:36:12.995Z\",\"isGoldIdea\":false,\"isFeatured\":false,\"quarter\":\"2026 Q2\"},{\"id\":\"49024fea903a65\",\"content\":\"做个“人生RPG”游戏化存档系统\",\"detail\":\"把人生当成一个RPG游戏。你的支付宝消费、行走步数、学习打卡，自动转化为“经验值”和“技能树”。设定“主线任务”（比如：30岁前存够首付、考过CPA）和“支线任务”。AI不仅提醒\",\"authorName\":\"布***德\",\"authorAvatar\":\"https://mdn.alipayobjects.com/uri/img/tfs.alipayobjects.com/images/partner/T1JD8wXmNXXXXXXXXX\",\"status\":\"approved\",\"likes\":252,\"implementsCount\":9,\"createdAt\":\"2026-09-16T15:00:43.968"
+  },
+  {
+    "url": "https://appio.alipay.com/open/user/currentProfile",
+    "status": 200,
+    "method": "POST",
+    "ct": "application/json; charset=utf-8",
+    "size": 116,
+    "body": "{\"target\":\"https://auth.alipay.com/login/index.htm?goto=https%3A%2F%2Fmy.alipay.com%2Fportal%2Fi.htm\",\"stat\":\"deny\"}"
+  },
+  {
+    "url": "https://appio.alipay.com/token/generate",
+    "status": 200,
+    "method": "POST",
+    "ct": "application/json; charset=utf-8",
+    "size": 552,
+    "body": "{\"success\":true,\"data\":{\"refreshToken\":\"eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJhcHBJZCI6IjEwNDQwMDE3NiIsInVzZXJJZCI6ImFub255bW91cyIsImFwcFZlcnNpb25JZCI6Ijc1ODA0NDIxIiwiZW52IjoicHJvZCIsImlhdCI6MTc5NjMzNDcyNCwiZXhwIjoxNzk2OTM5NTI0fQ.swy4y9egM3qBvvcGmIRisabFp7AhlQkQ58ip2O4_f8Y\",\"accessToken\":\"eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJhcHBJZCI6IjEwNDQwMDE3NiIsInVzZXJJZCI6ImFub255bW91cyIsImFwcFZlcnNpb25JZCI6Ijc1ODA0NDIxIiwiZW52IjoicHJvZCIsImlhdCI6MTc5NjMzNDcyNCwiZXhwIjoxNzk2NDIxMTI0fQ.20OU8ppitnySnKaBX0xkFRkDRFNREEUrX11Sn9aJwQg\",\"message\":\"token生成成功\"}}"
+  },
+  {
+    "url": "https://appio.alipay.com/rest/v1/partner_benefits?select=id%2Cpartner_logo_url%2Ctitle%2Cdescription%2Cclaim_url%2Csort_order&is_deleted=eq.false&order=sort_order.asc%2Cid.asc",
+    "status": 400,
+    "method": "GET",
+    "ct": "application/json; charset=utf-8",
+    "size": 2,
+    "body": "[]"
+  },
+  {
+    "url": "https://appio.alipay.com/rest/v1/local_creation_methods?select=id%2Cname%2Cprompt%2Ctutorial_url&is_deleted=eq.false&order=sort_order.asc%2Cgmt_create.asc%2Cid.asc",
+    "status": 200,
+    "method": "GET",
+    "ct": "application/json; charset=utf-8",
+    "size": 607,
+    "body": "[{\"id\":\"6ac782a6c627df\",\"name\":\"QMuse 托管\",\"prompt\":\"请将指定目录中的项目上传到QMuse。开始前，先确认当前机器已安装Node.js和npm；如未安装，请参考 https://nodejs.org/en/download 安装最新 LTS 版本。然后执行 npx skills add https://modelscope.cn/skills/AbaoExplore/abao-zip-import-doctor 安装该skill，进入指定项目目录并运行它，完成上传任务。\",\"tutorial_url\":\"https://docs.qmuse.cn/docs/qmuse-cli\"},{\"id\":\"16fc0f2cee35d3\",\"name\":\"支付宝开放平台\",\"prompt\":\"在终端执行 `curl -fsSL --compressed \\\"https://opengw.alipay.com/alipaycli/skill/alipay-onboarding/setup\\\"` 获取支付宝开放平台 Skill 安装引导，并按引导完成安装。完成后请检查 Skill 是否已安装到当前工具可加载的目录。\",\"tutorial_url\":\"https://opendocs.alipay.com/ai/0kgqnq?pathHash=a15db191\"}]"
+  },
+  {
+    "url": "https://appio.alipay.com/rest/v1/partners?select=id%2Cname%2Clogo_url%2Clink_url%2Csort_order&is_deleted=eq.false&order=sort_order.asc",
+    "status": 200,
+    "method": "GET",
+    "ct": "application/json; charset=utf-8",
+    "size": 493,
+    "body": "[{\"id\":\"6ebb473f7ecc68\",\"name\":\"WaytoAGI\",\"logo_url\":\"https://mdn.alipayobjects.com/yfdportalweb/afts/img/awzLRJTjG4cAAAAAQVAAAAgAeioZAQFr/original\",\"sort_order\":0},{\"id\":\"976455c180c1a1\",\"name\":\"观猹\",\"logo_url\":\"https://mdn.alipayobjects.com/yfdportalweb/afts/img/SriqRpfrFS4AAAAAQGAAAAgAeioZAQFr/original\",\"sort_order\":1},{\"id\":\"941befe53c9d74\",\"name\":\"ModelScope魔搭社区\",\"logo_url\":\"https://mdn.alipayobjects.com/yfdportalweb/afts/img/PZVOS5fhcqQAAAAAQKAAAAgAeioZAQFr/original\",\"sort_order\":2}]"
+  },
+  {
+    "url": "https://appio.alipay.com/rest/v1/announcements?select=id%2Ccontent%2Clink_url&status=eq.true&is_deleted=eq.false&publish_start_at=lte.2026-12-03T21%3A52%3A37.469Z&publish_end_at=gt.2026-12-03T21%3A52%3A37.469Z&order=gmt_modified.desc&limit=1",
+    "status": 200,
+    "method": "GET",
+    "ct": "application/json; charset=utf-8",
+    "size": 144,
+    "body": "[{\"id\":\"baa7b6d9580d6f\",\"content\":\"智能体涌现奖大赛参赛作品类型和上传方式更新公告\",\"link_url\":\"https://www.yuque.com/taosi-g9mir/nthbry/rn4h1oq0pxkded9g?singleDoc# \"}]"
+  },
+  {
+    "url": "https://appio.alipay.com/rest/v1/creation_methods?select=id%2Ctitle%2Cdescription%2Crecommend_tools&is_deleted=eq.false&order=gmt_create.asc",
+    "status": 200,
+    "method": "GET",
+    "ct": "application/json; charset=utf-8",
+    "size": 687,
+    "body": "[{\"id\":\"25123242b4a788\",\"title\":\"使用云端工具制作（推荐新手）\",\"description\":\"在云端工具平台通过对话方式生成应用，无需安装任何工具，从创作到发布和提报，一站式搞定\",\"recommend_tools\":\" [{\\\"text\\\":\\\"AI 开放平台\\\",\\\"logo_url\\\":\\\"https://mdn.alipayobjects.com/huamei_djhfsc/afts/img/A*FCpnSZvEYsEAAAAAQcAAAAgAegWSAQ/original\\\",\\\"url\\\":\\\"https://open.alipay.com/ai/ai-resource-center/welcome\\\"},{\\\"text\\\":\\\"Qmuse\\\",\\\"logo_url\\\":\\\"https://mdn.alipayobjects.com/huamei_djhfsc/afts/img/A*Y_kQTJSKZKUAAAAAQDAAAAgAegWSAQ/original\\\",\\\"url\\\":\\\"https://www.qmuse.cn/product-intro\\\"},{\\\"text\\\":\\\"WeaveFox\\\",\\\"logo_url\\\":\\\"https://mdn.alipayobjects.com/huamei_djhfsc/afts/img/A*fh8JR6zkCTUAAAAAQFAAAAgAegWSAQ/original\\\",\\\"url\\\":\\\"https://www.weavefox.cn/\\\"}] \"}]"
+  },
+  {
+    "url": "https://appio.alipay.com/rest/v1/partners?select=id%2Cname%2Clogo_url%2Clink_url%2Csort_order&is_deleted=eq.false&order=sort_order.asc",
+    "status": 200,
+    "method": "GET",
+    "ct": "application/json; charset=utf-8",
+    "size": 493,
+    "body": "[{\"id\":\"6ebb473f7ecc68\",\"name\":\"WaytoAGI\",\"logo_url\":\"https://mdn.alipayobjects.com/yfdportalweb/afts/img/awzLRJTjG4cAAAAAQVAAAAgAeioZAQFr/original\",\"sort_order\":0},{\"id\":\"976455c180c1a1\",\"name\":\"观猹\",\"logo_url\":\"https://mdn.alipayobjects.com/yfdportalweb/afts/img/SriqRpfrFS4AAAAAQGAAAAgAeioZAQFr/original\",\"sort_order\":1},{\"id\":\"941befe53c9d74\",\"name\":\"ModelScope魔搭社区\",\"logo_url\":\"https://mdn.alipayobjects.com/yfdportalweb/afts/img/PZVOS5fhcqQAAAAAQKAAAAgAeioZAQFr/original\",\"sort_order\":2}]"
+  },
+  {
+    "url": "https://appio.alipay.com/rest/v1/creation_methods?select=id%2Ctitle%2Cdescription%2Crecommend_tools&is_deleted=eq.false&order=gmt_create.asc",
+    "status": 200,
+    "method": "GET",
+    "ct": "application/json; charset=utf-8",
+    "size": 687,
+    "body": "[{\"id\":\"25123242b4a788\",\"title\":\"使用云端工具制作（推荐新手）\",\"description\":\"在云端工具平台通过对话方式生成应用，无需安装任何工具，从创作到发布和提报，一站式搞定\",\"recommend_tools\":\" [{\\\"text\\\":\\\"AI 开放平台\\\",\\\"logo_url\\\":\\\"https://mdn.alipayobjects.com/huamei_djhfsc/afts/img/A*FCpnSZvEYsEAAAAAQcAAAAgAegWSAQ/original\\\",\\\"url\\\":\\\"https://open.alipay.com/ai/ai-resource-center/welcome\\\"},{\\\"text\\\":\\\"Qmuse\\\",\\\"logo_url\\\":\\\"https://mdn.alipayobjects.com/huamei_djhfsc/afts/img/A*Y_kQTJSKZKUAAAAAQDAAAAgAegWSAQ/original\\\",\\\"url\\\":\\\"https://www.qmuse.cn/product-intro\\\"},{\\\"text\\\":\\\"WeaveFox\\\",\\\"logo_url\\\":\\\"https://mdn.alipayobjects.com/huamei_djhfsc/afts/img/A*fh8JR6zkCTUAAAAAQFAAAAgAegWSAQ/original\\\",\\\"url\\\":\\\"https://www.weavefox.cn/\\\"}] \"}]"
+  },
+  {
+    "url": "https://appio.alipay.com/open/auth/alipay/check",
+    "status": 200,
+    "method": "POST",
+    "ct": "application/json; charset=utf-8",
+    "size": 213,
+    "body": "{\"success\":true,\"resultObj\":{\"user\":{\"userId\":null},\"auth\":true,\"showLogo\":false,\"enableLoginCheck\":false,\"favicon\":\"https://mdn.alipayobjects.com/yfdportalweb/afts/img/K_gcS49GOioAAAAAQBAAAAgAeioZAQFr/original\"}}"
+  },
+  {
+    "url": "https://appio.alipay.com/open/contest/homepageIdeas",
+    "status": 200,
+    "method": "GET",
+    "ct": "application/json; charset=utf-8",
+    "size": 37878,
+    "body": "{\"success\":true,\"data\":[{\"id\":\"d6915bfed06416\",\"content\":\"安排机器人帮我送快递上门\",\"detail\":\"\",\"authorName\":\"h***2\",\"authorAvatar\":\"https://mdn.alipayobjects.com/uri/img/tfs.alipayobjects.com/images/partner/T1qm8cXmBAXXXXXXXX\",\"status\":\"approved\",\"likes\":597,\"implementsCount\":3,\"createdAt\":\"2026-09-09T14:21:57.128Z\",\"isGoldIdea\":false,\"isFeatured\":true,\"quarter\":\"2026 Q2\"},{\"id\":\"28799375b21731\",\"content\":\"帮我做一个理性大脑。\",\"detail\":\"很多人很感性，完全没法理性思考。就会造就出恋爱脑和意气用事之类的事情。希望有一个理性脑应用：当我问它某件事情的决策时，它能帮我理性分析出利弊，然后肯定地帮我做出结论。\",\"authorName\":\"笑***n\",\"authorAvatar\":\"https://mdn.alipayobjects.com/uri/img/tfs.alipayobjects.com/images/partner/TB1uJ9sb3OJDuNjme6jXXbelpXa\",\"status\":\"approved\",\"likes\":26,\"implementsCount\":9,\"createdAt\":\"2026-11-03T08:18:05.178Z\",\"isGoldIdea\":false,\"isFeatured\":true,\"quarter\":\"2026 Q2\"},{\"id\":\"a78959e5845c3f\",\"content\":\"把聊天记录和照片变成纪念礼物\",\"detail\":\"希望开发一款 AI 纪念礼物创作工具，用户上传聊天记录、照片和文字故事，AI 自动整理回忆、关联重要事件，创作专属故事，并生成互动纪念网页、PDF 故事书、回忆时间轴和纪念信件。\",\"authorName\":\"余***圆\",\"authorAvatar\":\"https://mdn.alipayobjects.com/uri/img/tfs.alipayobjects.com/images/partner/ATbfYtRqDccAEAAAAAAAAAAAAADtl2AA\",\"status\":\"approved\",\"likes\":1156,\"implementsCount\":4,\"createdAt\":\"2026-11-26T08:13:25.377Z\",\"isGoldIdea\":false,\"isFeatured\":false,\"quarter\":\"2026 Q2\"},{\"id\":\"a0c34b8b843e8f\",\"content\":\"对比周边商超、线上买菜平台的生鲜价格，帮我挑性价比最高的买菜\",\"detail\":\"\",\"authorName\":\"哈***哈\",\"authorAvatar\":\"https://mdn.alipayobjects.com/uri/img/tfs.alipayobjects.com/images/partner/ATSPpuSaequCcAAAAAAAAAAAAADtl2AA\",\"status\":\"approved\",\"likes\":1015,\"implementsCount\":6,\"createdAt\":\"2026-09-18T16:53:15.693Z\",\"isGoldIdea\":false,\"isFeatured\":false,\"quarter\":\"2026 Q2\"},{\"id\":\"0de8301bd49477\",\"content\":\"旧物故事档案馆\",\"detail\":\"家里老物件，上传照片配上故事存档。把物品承载的家庭记忆长久保存，留给家人查看。\",\"authorName\":\"刘***\",\"authorAvatar\":\"https://mdn.alipayobjects.com/uri/img/tfs.alipayobjects.com/images/partner/ATzblYSJo5BMoAAAAAQdAAAAgAetl2AA\",\"status\":\"approved\",\"likes\":572,\"implementsCount\":32,\"createdAt\":\"2026-09-28T09:14:57.815Z\",\"isGoldIdea\":false,\"isFeatured\":false,\"quarter\":\"2026 Q2\"},{\"id\":\"239f6a5c119cfd\",\"content\":\"帮我写投诉，在12345平台反应\",\"detail\":\"一句简单的问题，通过AI 补充，提供完整的诉求，并提交。让群众的问题得到更简单的解决。\",\"authorName\":\"命***舛\",\"authorAvatar\":\"https://mdn.alipayobjects.com/uri/img/tfs.alipayobjects.com/images/partner/ATV4lMSoUpC1AAAAAAAAAAAAAADtl2AA\",\"status\":\"approved\",\"likes\":535,\"implementsCount\":5,\"createdAt\":\"2026-09-10T13:24:19.140Z\",\"isGoldIdea\":false,\"isFeatured\":false,\"quarter\":\"2026 Q2\"},{\"id\":\"d868af39f65d4b\",\"content\":\"出个兼职小程序\",\"detail\":\"就业是民生最大的问题，出个兼职小程序，帮助大家灵活就业。为大家干日结、干兼职、灵活就业提供一个重要的舞台。让大家利用空余时间增加自己的收入。\",\"authorName\":\"命***舛\",\"authorAvatar\":\"https://mdn.alipayobjects.com/uri/img/tfs.alipayobjects.com/images/partner/ATV4lMSoUpC1AAAAAAAAAAAAAADtl2AA\",\"status\":\"approved\",\"likes\":429,\"implementsCount\":22,\"createdAt\":\"2026-10-19T12:27:17.476Z\",\"isGoldIdea\":false,\"isFeatured\":false,\"quarter\":\"2026 Q2\"},{\"id\":\"daef56f2b1e35a\",\"content\":\"帮我揪出悄悄扣钱的自动续费\",\"detail\":\"手机里十几个会员每月自动续费，等我发现已白交大半年。希望有个智能体翻一遍账单，列出所有自动续费和免密支付，算清一年白花多少，标出我根本没用的，并在下次扣款前提醒我取消。花了没用才最亏。\",\"authorName\":\"志***\",\"authorAvatar\":\"https://mdn.alipayobjects.com/uri/img/tfs.alipayobjects.com/images/partner/T1CV0aXkVaXXXXXXXX\",\"status\":\"approved\",\"likes\":372,\"implementsCount\":7,\"createdAt\":\"2026-09-14T00:44:15.250Z\",\"isGoldIdea\":false,\"isFeatured\":false,\"quarter\":\"2026 Q2\"},{\"id\":\"8d741ba65f2515\",\"content\":\"粮、耗材消耗预估，快用完时提醒，自动下单，弹出支付界面选择是\",\"detail\":\"\",\"authorName\":\"李***昆\",\"authorAvatar\":\"https://mdn.alipayobjects.com/uri/img/tfs.alipayobjects.com/images/partner/T1F54FXbdbXXXXXXXX\",\"status\":\"approved\",\"likes\":273,\"implementsCount\":3,\"createdAt\":\"2026-09-28T09:36:12.995Z\",\"isGoldIdea\":false,\"isFeatured\":false,\"quarter\":\"2026 Q2\"},{\"id\":\"49024fea903a65\",\"content\":\"做个“人生RPG”游戏化存档系统\",\"detail\":\"把人生当成一个RPG游戏。你的支付宝消费、行走步数、学习打卡，自动转化为“经验值”和“技能树”。设定“主线任务”（比如：30岁前存够首付、考过CPA）和“支线任务”。AI不仅提醒\",\"authorName\":\"布***德\",\"authorAvatar\":\"https://mdn.alipayobjects.com/uri/img/tfs.alipayobjects.com/images/partner/T1JD8wXmNXXXXXXXXX\",\"status\":\"approved\",\"likes\":252,\"implementsCount\":9,\"createdAt\":\"2026-09-16T15:00:43.968"
+  },
+  {
+    "url": "https://appio.alipay.com/open/user/currentProfile",
+    "status": 200,
+    "method": "POST",
+    "ct": "application/json; charset=utf-8",
+    "size": 116,
+    "body": "{\"target\":\"https://auth.alipay.com/login/index.htm?goto=https%3A%2F%2Fmy.alipay.com%2Fportal%2Fi.htm\",\"stat\":\"deny\"}"
+  },
+  {
+    "url": "https://appio.alipay.com/token/generate",
+    "status": 200,
+    "method": "POST",
+    "ct": "application/json; charset=utf-8",
+    "size": 552,
+    "body": "{\"success\":true,\"data\":{\"refreshToken\":\"eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJhcHBJZCI6IjEwNDQwMDE3NiIsInVzZXJJZCI6ImFub255bW91cyIsImFwcFZlcnNpb25JZCI6Ijc1ODA0NDIxIiwiZW52IjoicHJvZCIsImlhdCI6MTc5NjMzNDczMywiZXhwIjoxNzk2OTM5NTMzfQ.2wmmsIM9UygvyFODikXCv7YY_pvfo-x6Wwwl65lmASA\",\"accessToken\":\"eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJhcHBJZCI6IjEwNDQwMDE3NiIsInVzZXJJZCI6ImFub255bW91cyIsImFwcFZlcnNpb25JZCI6Ijc1ODA0NDIxIiwiZW52IjoicHJvZCIsImlhdCI6MTc5NjMzNDczMywiZXhwIjoxNzk2NDIxMTMzfQ.L0VO06mrZSaZ1vIqf1dwMjtvfNdzmz3TOMhZ-qX2qHQ\",\"message\":\"token生成成功\"}}"
+  },
+  {
+    "url": "https://appio.alipay.com/rest/v1/partner_benefits?select=id%2Cpartner_logo_url%2Ctitle%2Cdescription%2Cclaim_url%2Csort_order&is_deleted=eq.false&order=sort_order.asc%2Cid.asc",
+    "status": 400,
+    "method": "GET",
+    "ct": "application/json; charset=utf-8",
+    "size": 2,
+    "body": "[]"
+  },
+  {
+    "url": "https://appio.alipay.com/rest/v1/creation_methods?select=id%2Ctitle%2Cdescription%2Crecommend_tools&is_deleted=eq.false&order=gmt_create.asc",
+    "status": 200,
+    "method": "GET",
+    "ct": "application/json; charset=utf-8",
+    "size": 687,
+    "body": "[{\"id\":\"25123242b4a788\",\"title\":\"使用云端工具制作（推荐新手）\",\"description\":\"在云端工具平台通过对话方式生成应用，无需安装任何工具，从创作到发布和提报，一站式搞定\",\"recommend_tools\":\" [{\\\"text\\\":\\\"AI 开放平台\\\",\\\"logo_url\\\":\\\"https://mdn.alipayobjects.com/huamei_djhfsc/afts/img/A*FCpnSZvEYsEAAAAAQcAAAAgAegWSAQ/original\\\",\\\"url\\\":\\\"https://open.alipay.com/ai/ai-resource-center/welcome\\\"},{\\\"text\\\":\\\"Qmuse\\\",\\\"logo_url\\\":\\\"https://mdn.alipayobjects.com/huamei_djhfsc/afts/img/A*Y_kQTJSKZKUAAAAAQDAAAAgAegWSAQ/original\\\",\\\"url\\\":\\\"https://www.qmuse.cn/product-intro\\\"},{\\\"text\\\":\\\"WeaveFox\\\",\\\"logo_url\\\":\\\"https://mdn.alipayobjects.com/huamei_djhfsc/afts/img/A*fh8JR6zkCTUAAAAAQFAAAAgAegWSAQ/original\\\",\\\"url\\\":\\\"https://www.weavefox.cn/\\\"}] \"}]"
+  },
+  {
+    "url": "https://appio.alipay.com/rest/v1/local_creation_methods?select=id%2Cname%2Cprompt%2Ctutorial_url&is_deleted=eq.false&order=sort_order.asc%2Cgmt_create.asc%2Cid.asc",
+    "status": 200,
+    "method": "GET",
+    "ct": "application/json; charset=utf-8",
+    "size": 607,
+    "body": "[{\"id\":\"6ac782a6c627df\",\"name\":\"QMuse 托管\",\"prompt\":\"请将指定目录中的项目上传到QMuse。开始前，先确认当前机器已安装Node.js和npm；如未安装，请参考 https://nodejs.org/en/download 安装最新 LTS 版本。然后执行 npx skills add https://modelscope.cn/skills/AbaoExplore/abao-zip-import-doctor 安装该skill，进入指定项目目录并运行它，完成上传任务。\",\"tutorial_url\":\"https://docs.qmuse.cn/docs/qmuse-cli\"},{\"id\":\"16fc0f2cee35d3\",\"name\":\"支付宝开放平台\",\"prompt\":\"在终端执行 `curl -fsSL --compressed \\\"https://opengw.alipay.com/alipaycli/skill/alipay-onboarding/setup\\\"` 获取支付宝开放平台 Skill 安装引导，并按引导完成安装。完成后请检查 Skill 是否已安装到当前工具可加载的目录。\",\"tutorial_url\":\"https://opendocs.alipay.com/ai/0kgqnq?pathHash=a15db191\"}]"
+  },
+  {
+    "url": "https://appio.alipay.com/rest/v1/partners?select=id%2Cname%2Clogo_url%2Clink_url%2Csort_order&is_deleted=eq.false&order=sort_order.asc",
+    "status": 200,
+    "method": "GET",
+    "ct": "application/json; charset=utf-8",
+    "size": 493,
+    "body": "[{\"id\":\"6ebb473f7ecc68\",\"name\":\"WaytoAGI\",\"logo_url\":\"https://mdn.alipayobjects.com/yfdportalweb/afts/img/awzLRJTjG4cAAAAAQVAAAAgAeioZAQFr/original\",\"sort_order\":0},{\"id\":\"976455c180c1a1\",\"name\":\"观猹\",\"logo_url\":\"https://mdn.alipayobjects.com/yfdportalweb/afts/img/SriqRpfrFS4AAAAAQGAAAAgAeioZAQFr/original\",\"sort_order\":1},{\"id\":\"941befe53c9d74\",\"name\":\"ModelScope魔搭社区\",\"logo_url\":\"https://mdn.alipayobjects.com/yfdportalweb/afts/img/PZVOS5fhcqQAAAAAQKAAAAgAeioZAQFr/original\",\"sort_order\":2}]"
+  },
+  {
+    "url": "https://appio.alipay.com/rest/v1/creation_methods?select=id%2Ctitle%2Cdescription%2Crecommend_tools&is_deleted=eq.false&order=gmt_create.asc",
+    "status": 200,
+    "method": "GET",
+    "ct": "application/json; charset=utf-8",
+    "size": 687,
+    "body": "[{\"id\":\"25123242b4a788\",\"title\":\"使用云端工具制作（推荐新手）\",\"description\":\"在云端工具平台通过对话方式生成应用，无需安装任何工具，从创作到发布和提报，一站式搞定\",\"recommend_tools\":\" [{\\\"text\\\":\\\"AI 开放平台\\\",\\\"logo_url\\\":\\\"https://mdn.alipayobjects.com/huamei_djhfsc/afts/img/A*FCpnSZvEYsEAAAAAQcAAAAgAegWSAQ/original\\\",\\\"url\\\":\\\"https://open.alipay.com/ai/ai-resource-center/welcome\\\"},{\\\"text\\\":\\\"Qmuse\\\",\\\"logo_url\\\":\\\"https://mdn.alipayobjects.com/huamei_djhfsc/afts/img/A*Y_kQTJSKZKUAAAAAQDAAAAgAegWSAQ/original\\\",\\\"url\\\":\\\"https://www.qmuse.cn/product-intro\\\"},{\\\"text\\\":\\\"WeaveFox\\\",\\\"logo_url\\\":\\\"https://mdn.alipayobjects.com/huamei_djhfsc/afts/img/A*fh8JR6zkCTUAAAAAQFAAAAgAegWSAQ/original\\\",\\\"url\\\":\\\"https://www.weavefox.cn/\\\"}] \"}]"
+  },
+  {
+    "url": "https://appio.alipay.com/rest/v1/partners?select=id%2Cname%2Clogo_url%2Clink_url%2Csort_order&is_deleted=eq.false&order=sort_order.asc",
+    "status": 200,
+    "method": "GET",
+    "ct": "application/json; charset=utf-8",
+    "size": 493,
+    "body": "[{\"id\":\"6ebb473f7ecc68\",\"name\":\"WaytoAGI\",\"logo_url\":\"https://mdn.alipayobjects.com/yfdportalweb/afts/img/awzLRJTjG4cAAAAAQVAAAAgAeioZAQFr/original\",\"sort_order\":0},{\"id\":\"976455c180c1a1\",\"name\":\"观猹\",\"logo_url\":\"https://mdn.alipayobjects.com/yfdportalweb/afts/img/SriqRpfrFS4AAAAAQGAAAAgAeioZAQFr/original\",\"sort_order\":1},{\"id\":\"941befe53c9d74\",\"name\":\"ModelScope魔搭社区\",\"logo_url\":\"https://mdn.alipayobjects.com/yfdportalweb/afts/img/PZVOS5fhcqQAAAAAQKAAAAgAeioZAQFr/original\",\"sort_order\":2}]"
+  },
+  {
+    "url": "https://appio.alipay.com/rest/v1/announcements?select=id%2Ccontent%2Clink_url&status=eq.true&is_deleted=eq.false&publish_start_at=lte.2026-12-03T21%3A52%3A46.440Z&publish_end_at=gt.2026-12-03T21%3A52%3A46.440Z&order=gmt_modified.desc&limit=1",
+    "status": 200,
+    "method": "GET",
+    "ct": "application/json; charset=utf-8",
+    "size": 144,
+    "body": "[{\"id\":\"baa7b6d9580d6f\",\"content\":\"智能体涌现奖大赛参赛作品类型和上传方式更新公告\",\"link_url\":\"https://www.yuque.com/taosi-g9mir/nthbry/rn4h1oq0pxkded9g?singleDoc# \"}]"
+  }
+]

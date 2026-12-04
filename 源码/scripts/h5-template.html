@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#efeaf6">
+<meta name="color-scheme" content="only light">
+<title>Make Again</title>
+<style>
+  * { box-sizing: border-box; }
+  [hidden] { display: none !important; }
+  :root { color-scheme: only light; }
+  html, body { margin: 0; height: 100%; background: #efeaf6; color-scheme: only light; }
+  body { font-family: -apple-system, BlinkMacSystemFont, sans-serif; -webkit-text-size-adjust: 100%; }
+  /* 满屏 H5：rpx / vw / vh 全部按视口换算，不再套 375 手机壳。 */
+  .ma-phone {
+    --ma-rpx: calc(100vw / 750);
+    --ma-vw: calc(100vw / 100);
+    --ma-vh: calc(100dvh / 100);
+    --ma-vh: calc(var(--ma-dvh, 100vh) / 100);
+    container: ma-phone / size;
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    width: 100vw;
+    height: 100dvh;
+    padding-bottom: env(safe-area-inset-bottom);
+  }
+  .ma-native-page { position: absolute; inset: 0; overflow: auto; overscroll-behavior: contain; scrollbar-width: none; }
+  .ma-native-page[data-disable-scroll] { overflow: hidden; }
+  .ma-component { display: contents; }
+  :where(.ma-native-page) button { padding: 0; margin: 0; border: 0; background: transparent; font: inherit; color: inherit; }
+  .ma-native-page button:not(:disabled), .ma-native-page [data-ma-tap]:not([disabled]) { cursor: pointer; }
+  :where(.ma-native-page) :is(input, textarea) { min-width: 0; line-height: inherit; font-family: inherit; border: 0; padding: 0; outline: 0; background: transparent; resize: none; font-size: 16px; }
+  .ma-native-page input::placeholder, .ma-native-page textarea::placeholder { color: var(--ma-ink-3); }
+  .ma-native-page textarea[data-ma-auto-height] { field-sizing: content; }
+  :where([data-ma-text-lines]) { white-space: pre-line; }
+  .ma-scroll-x { overflow-x: auto; overscroll-behavior-x: contain; }
+  .ma-scroll-y { overflow-y: auto; overscroll-behavior-y: contain; }
+  .ma-hide-scrollbar { scrollbar-width: none; }
+  .ma-image-aspectfill { object-fit: cover; }
+  .ma-image-aspectfit { object-fit: contain; }
+  .ma-image-widthfix { height: auto; }
+  .ma-td-icon { display: inline-flex; flex: none; vertical-align: middle; }
+  .ma-td-icon svg { width: 100%; height: 100%; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+  .ma-native-page .ma-td-button { padding: 0 18px; min-height: 44px; border-radius: 999px; }
+  .ma-native-page .ma-td-button[block] { display: block; width: 100%; }
+  .ma-native-page .ma-td-button[theme="primary"] { background: var(--ma-pill); color: white; }
+  .ma-native-page .ma-td-button:disabled { opacity: .45; }
+  .ma-preview-toast { position: absolute; z-index: 401; left: 50%; bottom: calc(68px + env(safe-area-inset-bottom)); transform: translateX(-50%); max-width: 85%; border-radius: 14px; padding: 10px 16px; background: #30283c; color: white; text-align: center; }
+  .ma-native-sheet-layer { position: absolute; z-index: 400; inset: 0; display: grid; align-items: end; background: #32274445; }
+  .ma-native-modal { align-self: center; margin: 30px; border-radius: 24px; padding: 24px; background: #fff; text-align: center; }
+  .ma-native-modal h2 { margin: 0 0 12px; font-size: 18px; }
+  .ma-native-modal p { margin: 0; white-space: pre-wrap; }
+  .ma-native-modal textarea { width: 100%; min-height: 85px; color: inherit; font: inherit; resize: vertical; border: 1px solid #ddd4e6; border-radius: 12px; padding: 9px; }
+  .ma-native-modal-actions { display: flex; margin-top: 18px; justify-content: center; gap: 8px; }
+  .ma-native-modal-actions button, .ma-native-actionsheet button, .ma-preview-image button { font: inherit; color: inherit; border: 0; background: #f1ecf6; border-radius: 16px; padding: 9px 14px; cursor: pointer; }
+  .ma-native-actionsheet { display: grid; gap: 6px; border-radius: 24px 24px 0 0; padding: 16px; background: #fff; }
+  .ma-preview-image { align-self: stretch; display: grid; grid-template-columns: auto 1fr auto; grid-template-rows: auto 1fr; align-items: center; gap: 5px; padding: 12px; color: #201b27; background: #211c29; }
+  .ma-preview-image button:first-child { grid-column: 1 / -1; justify-self: end; }
+  .ma-preview-image img { width: 100%; max-height: 710px; object-fit: contain; }
+  /* EMBEDDED_STYLES */
+  /* ↑ 上面的嵌入式样式里，app.wxss 把 --ma-serif 定义成
+     'Songti SC', 'STSong', 'Noto Serif SC', 'Source Han Serif SC', serif
+     —— 全是 iOS / 桌面字体，安卓一个都没有。回退到通用 serif 后，
+     中文标点「，」「。」会被西文字体渲染成又小又细的「,」「.」，
+     看起来就是「一个小数点和一个逗号」。
+     下面这组覆盖必须放在 EMBEDDED_STYLES 之后才生效。 */
+  .ma-phone {
+    --ma-serif: 'Songti SC', 'STSong',
+                'Noto Serif CJK SC', 'Noto Serif SC', 'Source Han Serif SC',
+                'Source Han Serif CN', 'Source Han Serif',
+                'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC',
+                'Source Han Sans CN', 'Droid Sans Fallback', 'SimSun', serif;
+  }
+</style>
+</head>
+<body>
+  <script>
+    // 必须在 runtime 之前：runtime 据此关闭本地预览数据、改走后端。
+    window.__maH5 = true;
+    window.__MA_API_BASE__ = (() => {
+      try { return new URLSearchParams(location.search).get('api') || '' } catch (_) { return '' }
+    })();
+    // 移动端浏览器地址栏收起/展开时 100dvh 会跳，这里锁一个稳定高度。
+    (() => {
+      const set = () => document.documentElement.style.setProperty('--ma-dvh', window.innerHeight + 'px');
+      set();
+      window.addEventListener('resize', set, { passive: true });
+    })();
+  </script>
+  <div id="phone" class="ma-phone" aria-label="Make Again"></div>
+  <!-- NATIVE_TEMPLATES -->
+  <script>
+    /* NATIVE_RUNTIME */
+  </script>
+  <script>
+    /* H5_BOOTSTRAP */
+  </script>
+</body>
+</html>
+

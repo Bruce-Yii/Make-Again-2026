@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Make Again · 小程序预览</title>
+<style>
+  * { box-sizing: border-box; }
+  [hidden] { display: none !important; }
+  body { margin: 0; min-width: 375px; background: #efedf4; font-family: -apple-system, BlinkMacSystemFont, sans-serif; }
+  .preview { width: 375px; margin: 16px auto; }
+  .preview-toolbar { display: flex; justify-content: flex-end; margin-bottom: 8px; }
+  .preview-toolbar button { border: 1px solid #dad2e3; border-radius: 999px; padding: 6px 12px; background: #fbf9fd; color: #5f506d; cursor: pointer; font-size: 12px; }
+  .ma-phone { --ma-rpx: .5px; --ma-vw: 3.75px; --ma-vh: 8.12px; container: ma-phone / size; position: relative; isolation: isolate; transform: translateZ(0); overflow: hidden; width: 375px; height: 812px; border-radius: 32px; box-shadow: 0 16px 65px #6554782b, 0 0 0 1px #ded7e8; }
+  .ma-native-page { position: absolute; inset: 0; overflow: auto; overscroll-behavior: contain; scrollbar-width: none; }
+  .ma-native-page[data-disable-scroll] { overflow: hidden; }
+  .ma-component { display: contents; }
+  :where(.ma-native-page) button { padding: 0; margin: 0; border: 0; background: transparent; font: inherit; color: inherit; }
+  .ma-native-page button:not(:disabled), .ma-native-page [data-ma-tap]:not([disabled]) { cursor: pointer; }
+  :where(.ma-native-page) :is(input, textarea) { min-width: 0; line-height: inherit; font-family: inherit; border: 0; padding: 0; outline: 0; background: transparent; resize: none; }
+  .ma-native-page input::placeholder, .ma-native-page textarea::placeholder { color: var(--ma-ink-3); }
+  .ma-native-page textarea[data-ma-auto-height] { field-sizing: content; }
+  :where([data-ma-text-lines]) { white-space: pre-line; }
+  .ma-scroll-x { overflow-x: auto; overscroll-behavior-x: contain; }
+  .ma-scroll-y { overflow-y: auto; overscroll-behavior-y: contain; }
+  .ma-hide-scrollbar { scrollbar-width: none; }
+  .ma-image-aspectfill { object-fit: cover; }
+  .ma-image-aspectfit { object-fit: contain; }
+  .ma-image-widthfix { height: auto; }
+  .ma-td-icon { display: inline-flex; flex: none; vertical-align: middle; }
+  .ma-td-icon svg { width: 100%; height: 100%; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+  .ma-native-page .ma-td-button { padding: 0 18px; min-height: 44px; border-radius: 999px; }
+  .ma-native-page .ma-td-button[block] { display: block; width: 100%; }
+  .ma-native-page .ma-td-button[theme="primary"] { background: var(--ma-pill); color: white; }
+  .ma-native-page .ma-td-button:disabled { opacity: .45; }
+  .ma-preview-toast { position: absolute; z-index: 401; left: 50%; bottom: 68px; transform: translateX(-50%); max-width: 85%; border-radius: 14px; padding: 10px 16px; background: #30283c; color: white; text-align: center; }
+  .ma-native-sheet-layer { position: absolute; z-index: 400; inset: 0; display: grid; align-items: end; background: #32274445; }
+  .ma-native-modal { align-self: center; margin: 30px; border-radius: 24px; padding: 24px; background: #fff; text-align: center; }
+  .ma-native-modal h2 { margin: 0 0 12px; font-size: 18px; }
+  .ma-native-modal p { margin: 0; white-space: pre-wrap; }
+  .ma-native-modal textarea { width: 100%; min-height: 85px; color: inherit; font: inherit; resize: vertical; border: 1px solid #ddd4e6; border-radius: 12px; padding: 9px; }
+  .ma-native-modal-actions { display: flex; margin-top: 18px; justify-content: center; gap: 8px; }
+  .ma-native-modal-actions button, .ma-native-actionsheet button, .ma-preview-image button { font: inherit; color: inherit; border: 0; background: #f1ecf6; border-radius: 16px; padding: 9px 14px; cursor: pointer; }
+  .ma-native-actionsheet { display: grid; gap: 6px; border-radius: 24px 24px 0 0; padding: 16px; background: #fff; }
+  .ma-preview-image { align-self: stretch; display: grid; grid-template-columns: auto 1fr auto; grid-template-rows: auto 1fr; align-items: center; gap: 5px; padding: 12px; color: #201b27; background: #211c29; }
+  .ma-preview-image button:first-child { grid-column: 1 / -1; justify-self: end; }
+  .ma-preview-image img { width: 100%; max-height: 710px; object-fit: contain; }
+  /* EMBEDDED_STYLES */
+  @media (max-width: 375px) { .ma-phone { border-radius: 0; } }
+</style>
+</head>
+<body>
+  <main class="preview">
+    <div class="preview-toolbar"><button id="resetPreview" type="button">重置预览数据</button></div>
+    <div id="phone" class="ma-phone" aria-label="Make Again 小程序"></div>
+  </main>
+  <!-- NATIVE_TEMPLATES -->
+  <script>
+    /* NATIVE_RUNTIME */
+  </script>
+</body>
+</html>

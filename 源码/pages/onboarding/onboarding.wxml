@@ -1,0 +1,211 @@
+<view class="ob">
+  <!-- ② 主创的信：全屏信封 -->
+  <author-letter wx:if="{{screen === 'letter'}}" first="{{true}}" bind:begin="letterBegin" bind:archive="letterBegin"/>
+
+  <block wx:else>
+    <ma-topbar wx:if="{{screen !== 'profile'}}" mode="blank"/>
+    <view wx:if="{{phase >= 0 && (screen === 'loss' || screen === 'comfort' || screen === 'subject' || screen === 'promise' || screen === 'question' || screen === 'report')}}" class="ob-progress" aria-label="进度">
+      <view wx:for="{{[0,1,2,3]}}" wx:key="*this" class="ob-seg {{item < phase ? 'is-done' : ''}} {{item === phase ? 'is-now' : ''}}"></view>
+    </view>
+
+    <view wx:if="{{loading}}" class="ob-center"><ma-light size="{{220}}" state="thinking"/></view>
+    <view wx:elif="{{error}}" class="ob-center"><ma-light size="{{200}}"/><text class="ob-muted">{{error}}</text><button class="ma-pill ob-gap" hover-class="ma-pill-pressed" bindtap="retry">再试一次</button></view>
+
+    <!-- ① 你来了 -->
+    <view wx:elif="{{screen === 'welcome'}}" class="ob-step ob-intro">
+      <view class="ob-flex"></view>
+      <view class="ob-rise"><ma-light size="{{400}}"/></view>
+      <view wx:if="{{returning}}" class="ob-lines ma-serif">
+        <text class="ob-line ob-line-big" style="animation-delay: .6s">{{nickname ? nickname + '，' : ''}}又见面了。</text>
+        <text class="ob-line" style="animation-delay: 1.6s">之前的那段路，已经好好收起来了。</text>
+        <text class="ob-line" style="animation-delay: 2.5s">这一次，想和我说说谁？</text>
+      </view>
+      <view wx:else class="ob-lines ma-serif">
+        <text class="ob-line ob-line-big" style="animation-delay: .6s">你来了。</text>
+        <text class="ob-line" style="animation-delay: 1.6s">这里很安静，没有人催你。</text>
+        <text class="ob-line" style="animation-delay: 2.5s">想说的、说不出口的，</text>
+        <text class="ob-line" style="animation-delay: 3.2s">都可以慢慢放在这里。</text>
+      </view>
+      <view class="ob-flex"></view>
+      <view class="ob-late" style="animation-delay: {{returning ? 3.2 : 4}}s">
+        <button class="ma-pill ob-wide" hover-class="ma-pill-pressed" bindtap="welcomeNext">{{returning ? '好' : '嗯，我在'}}</button>
+        <text wx:if="{{returning && archiveCount}}" class="ob-quiet" bindtap="openArchive">先看看之前的档案库</text>
+      </view>
+    </view>
+
+    <!-- 中途回来 -->
+    <view wx:elif="{{screen === 'resume'}}" class="ob-step ob-intro">
+      <view class="ob-flex"></view>
+      <ma-light size="{{320}}"/>
+      <view class="ob-lines ma-serif">
+        <text class="ob-line ob-line-big" style="animation-delay: .3s">{{nickname ? nickname + '，' : ''}}欢迎回来。</text>
+        <text class="ob-line" style="animation-delay: 1s">{{subject ? '上次我们聊到了' + subject + '，还没聊完。' : '上次我们刚刚认识，还没聊完。'}}</text>
+        <text class="ob-line" style="animation-delay: 1.6s">想接着说，还是重新开始？</text>
+      </view>
+      <view class="ob-flex"></view>
+      <view class="ob-late" style="animation-delay: 2s">
+        <button class="ma-pill ob-wide" hover-class="ma-pill-pressed" bindtap="resumeContinue" disabled="{{busy}}">接着聊</button>
+        <button class="ma-pill is-soft ob-wide ob-gap" hover-class="ma-pill-pressed" bindtap="resumeRestart" disabled="{{busy}}">重新开始</button>
+      </view>
+    </view>
+
+    <!-- ③ 认识你 -->
+    <view wx:elif="{{screen === 'profile'}}" class="ob-step ob-profile">
+      <view class="ob-hero"><ma-light size="{{300}}"/></view>
+      <view class="ob-sheet">
+        <view class="ob-grab"></view>
+        <text class="ob-h2 ma-serif">让我认识一下你</text>
+        <text class="ob-muted">以后我会这样称呼你。头像和名字只在这里用。</text>
+        <view class="ob-avatar-row">
+          <button class="ob-avatar" open-type="chooseAvatar" bindchooseavatar="chooseAvatar" hover-class="ma-pill-pressed">
+            <image wx:if="{{avatar}}" class="ob-avatar-img" src="{{avatar}}" mode="aspectFill"/>
+            <t-icon wx:else name="camera" size="48rpx"/>
+          </button>
+          <view><text class="ob-strong">选一张头像</text><text class="ob-muted">{{avatarHint}}</text></view>
+        </view>
+        <view class="ob-field"><text class="ob-field-label">名字</text><input class="ob-input" type="nickname" value="{{nickname}}" placeholder="你希望我怎么称呼你" placeholder-class="ob-ph" maxlength="24" bindinput="onNickname" bindblur="onNickname"/></view>
+        <button class="ma-pill ob-wide" hover-class="ma-pill-pressed" bindtap="saveProfile">好了</button>
+        <view class="ob-fine"><text>继续即表示你已阅读并同意</text><text class="ob-link" bindtap="readPrivacy">《隐私说明》</text></view>
+      </view>
+    </view>
+
+    <!-- ④ 你在想念谁 -->
+    <view wx:elif="{{screen === 'loss'}}" class="ob-step">
+      <view class="ob-voice"><ma-light size="{{84}}"/><text>{{nickname}}，很高兴认识你。</text></view>
+      <text class="ob-h1 ma-serif">最近，\n你在想念谁？</text>
+      <view wx:for="{{losses}}" wx:key="value" class="ob-choice ma-glass {{lossType === item.value ? 'is-on' : ''}}" style="animation-delay: {{index * 70 + 120}}ms" data-value="{{item.value}}" bindtap="pickLoss">
+        <image class="ob-choice-img" src="{{item.icon}}" mode="aspectFit"/>
+        <view class="ob-choice-text"><text class="ob-strong">{{item.title}}</text><text class="ob-muted">{{item.note}}</text></view>
+        <view class="ob-tick"><t-icon wx:if="{{lossType === item.value}}" name="check" size="26rpx"/></view>
+      </view>
+      <view class="ob-flex"></view>
+      <button class="ma-pill ob-wide" hover-class="ma-pill-pressed" bindtap="confirmLoss" disabled="{{!lossType}}">下一步</button>
+    </view>
+
+    <!-- ⑤ 一句安慰 -->
+    <view wx:elif="{{screen === 'comfort'}}" class="ob-step ob-intro">
+      <view class="ob-flex"></view>
+      <ma-light size="{{260}}"/>
+      <view class="ob-lines ma-serif ob-comfort">
+        <text wx:for="{{comfort}}" wx:key="*this" class="ob-line" style="animation-delay: {{index * 0.8 + 0.4}}s">{{item}}</text>
+      </view>
+      <view class="ob-flex"></view>
+      <button class="ma-pill ob-wide ob-late" style="animation-delay: 3.6s" hover-class="ma-pill-pressed" bindtap="comfortNext">嗯，谢谢你</button>
+    </view>
+
+    <!-- ⑥ TA 的名字 -->
+    <view wx:elif="{{screen === 'subject'}}" class="ob-step">
+      <view class="ob-voice"><ma-light size="{{84}}"/><text>我想更具体地记住{{lossType === 'pet' ? '它' : 'TA'}}。</text></view>
+      <text class="ob-h1 ma-serif">你平时怎么叫{{lossType === 'pet' ? '它' : 'TA'}}？</text>
+      <text class="ob-lead">名字、昵称，或你习惯的称呼都可以。\n之后我会用这个名字，和你一起想起{{lossType === 'pet' ? '它' : 'TA'}}。</text>
+      <view class="ob-field ob-field-big"><input class="ob-input" value="{{subjectDraft}}" placeholder="写下{{lossType === 'pet' ? '它' : 'TA'}}的名字" placeholder-class="ob-ph" maxlength="24" focus="{{subjectFocus}}" bindinput="onSubject" confirm-type="next" bindconfirm="confirmSubject"/></view>
+      <view class="ob-flex"></view>
+      <button class="ma-pill ob-wide" hover-class="ma-pill-pressed" bindtap="confirmSubject">下一步</button>
+    </view>
+
+    <!-- ⑦ 三个约定 -->
+    <view wx:elif="{{screen === 'promise'}}" class="ob-step">
+      <view class="ob-voice"><ma-light size="{{84}}"/><text>谢谢你告诉我{{subject}}的名字。</text></view>
+      <text class="ob-h1 ma-serif">在开始之前，\n我想和你约定三件事</text>
+      <view class="ob-promise ma-glass" style="animation-delay: .2s"><view class="ob-promise-no">1</view><view class="ob-choice-text"><text class="ob-strong">你说的话，只留在这里</text><text class="ob-muted">不会被公开，也不会拿去评判你。</text></view></view>
+      <view class="ob-promise ma-glass" style="animation-delay: .45s"><view class="ob-promise-no">2</view><view class="ob-choice-text"><text class="ob-strong">没有标准答案</text><text class="ob-muted">想到什么说什么，说多说少都可以。</text></view></view>
+      <view class="ob-promise ma-glass" style="animation-delay: .7s"><view class="ob-promise-no">3</view><view class="ob-choice-text"><text class="ob-strong">难受了，我们就停下来</text><text class="ob-muted">你的感受，比把问题聊完更重要。</text></view></view>
+      <view class="ob-flex"></view>
+      <button class="ma-pill ob-wide" hover-class="ma-pill-pressed" bindtap="promiseNext">好，我们约定</button>
+    </view>
+
+    <!-- ⑧ 一起呼吸 -->
+    <view wx:elif="{{screen === 'breath'}}" class="ob-step ob-intro">
+      <text class="ob-muted ob-center-text ob-breath-top">{{breathDone ? '' : '聊之前，先陪你深呼吸三次'}}</text>
+      <view class="ob-flex"></view>
+      <view class="ob-breath {{breathDone ? 'is-done' : 'is-on'}}"><ma-light size="{{360}}"/></view>
+      <text class="ob-breath-text ma-serif">{{breathDone ? '好一点了吗？' : breathText}}</text>
+      <text class="ob-muted ob-center-text">{{breathDone ? '不管好没好，都没关系。我们慢慢来。' : (breathCount ? '第 ' + breathCount + ' 次，跟着光一起' : '')}}</text>
+      <view class="ob-flex"></view>
+      <button wx:if="{{breathDone}}" class="ma-pill ob-wide ob-late" hover-class="ma-pill-pressed" bindtap="breathNext">嗯，好多了</button>
+      <text wx:else class="ob-quiet" bindtap="breathNext">不用了，直接开始</text>
+    </view>
+
+    <!-- ⑨ 开始访谈 -->
+    <view wx:elif="{{screen === 'intro'}}" class="ob-step ob-intro">
+      <view class="ob-flex"></view>
+      <ma-light size="{{380}}"/>
+      <text class="ob-h2 ma-serif ob-center-text">接下来，想多了解一点{{subject || (lossType === 'pet' ? '它' : 'TA')}}，\n也多了解一点你</text>
+      <text class="ob-lead ob-center-text">大约 {{total}} 个问题，十来分钟。\n可以说，也可以打字；说多说少都可以。\n聊完，我会给你写一封信。</text>
+      <view class="ob-flex"></view>
+      <button class="ma-pill ob-wide" hover-class="ma-pill-pressed" bindtap="beginInterview" disabled="{{busy}}">{{busy ? '正在准备…' : '我准备好了'}}</button>
+    </view>
+
+    <!-- ⑩ 一问一答 -->
+    <view wx:elif="{{screen === 'question'}}" class="ob-step ob-question">
+      <view class="ob-know"><view class="ob-know-bar"><view class="ob-know-fill" style="width: {{question.percent}}%"></view></view><text>我对{{subject || (lossType === 'pet' ? '它' : 'TA')}}的了解 · {{question.percent}}%</text></view>
+      <block wx:if="{{thinking}}">
+        <view wx:if="{{echo}}" class="ob-echo">{{echo}}</view>
+        <view class="ob-dots" aria-label="正在想"><view></view><view></view><view></view></view>
+      </block>
+      <block wx:else>
+        <view wx:if="{{question.crisis}}" class="ob-crisis ma-glass">
+          <text class="ob-crisis-text">{{question.text}}</text>
+          <view class="ob-row"><button class="ob-call" data-phone="4001619995" bindtap="callHotline">心理援助热线</button><button class="ob-call is-quiet" data-phone="120" bindtap="callHotline">紧急情况 120</button></view>
+        </view>
+        <text wx:else class="ob-h1 ma-serif ob-q">{{question.text}}</text>
+        <view wx:if="{{suggestions.length}}" class="ob-bubbles">
+          <text wx:for="{{suggestions}}" wx:key="*this" class="ob-bubble" style="animation-delay: {{index * 90}}ms" data-text="{{item}}" bindtap="useSuggestion">{{item}}</text>
+        </view>
+      </block>
+      <view class="ob-stage">
+        <ma-light size="{{260}}" state="{{thinking ? 'thinking' : recording ? 'listening' : 'idle'}}"/>
+        <text class="ob-muted">{{thinking ? '' : recording ? seconds + '″ · 松开发送' : preparing ? '正在准备麦克风…' : mode === 'voice' ? '按住说话，松手就发送' : ''}}</text>
+      </view>
+      <view wx:if="{{mode === 'text'}}" class="ob-composer">
+        <textarea class="ob-textarea" value="{{draft}}" placeholder="想到什么写什么" placeholder-class="ob-ph" auto-height maxlength="2000" show-confirm-bar="{{false}}" cursor-spacing="24" bindinput="onDraft" disabled="{{busy}}"/>
+        <button class="ob-send" hover-class="ma-pill-pressed" bindtap="sendText" disabled="{{busy || !draft}}"><t-icon name="arrow-up" size="34rpx"/></button>
+      </view>
+      <view class="ob-controls">
+        <text class="ob-side" bindtap="toggleMode">{{mode === 'voice' ? '打字回答' : '说话回答'}}</text>
+        <button wx:if="{{mode === 'voice'}}" class="ob-mic {{recording ? 'is-on' : ''}}" bindtouchstart="press" catchtouchmove="move" bindtouchend="release" bindtouchcancel="cancelPress" disabled="{{busy}}" aria-label="按住说话"><t-icon name="microphone" size="52rpx"/></button>
+        <view wx:else class="ob-mic-space"></view>
+        <view class="ob-side"></view>
+      </view>
+    </view>
+
+    <!-- ⑪ 报告信 -->
+    <view wx:elif="{{screen === 'report'}}" class="ob-step ob-report">
+      <text class="ob-muted ob-center-text">谢谢你愿意说这么多 · 这是我听到的</text>
+      <scroll-view class="ob-paper-scroll" scroll-y enhanced show-scrollbar="{{false}}">
+        <view wx:if="{{report && !waitingReport}}" class="ob-paper ma-serif">
+          <text class="ob-paper-to">给{{nickname}}</text>
+          <text class="ob-paper-title">{{report.title}}</text>
+          <text wx:if="{{report.quote}}" class="ob-paper-quote">“{{report.quote}}”</text>
+          <text class="ob-paper-body" user-select>{{report.summary}}</text>
+          <view wx:if="{{report.keywords.length}}" class="ob-tags"><text wx:for="{{report.keywords}}" wx:key="*this" class="ob-tag">{{item}}</text></view>
+          <text class="ob-paper-note">这只是我的第一份了解，不一定准。往后，我们慢慢修正它。</text>
+        </view>
+        <view wx:else class="ob-center ob-paper-wait"><ma-light size="{{220}}" state="thinking"/><text class="ob-muted">正在把你说的话，一句一句整理成一封信…</text><button class="ma-pill is-soft ob-gap" hover-class="ma-pill-pressed" bindtap="checkReport" disabled="{{busy}}">看看写好了没有</button></view>
+      </scroll-view>
+      <button class="ma-pill ob-wide" hover-class="ma-pill-pressed" bindtap="enterMain" disabled="{{busy}}">{{report ? '收下这封信' : '先进去，信写好了放在回忆里'}}</button>
+      <text wx:if="{{report}}" class="ob-quiet" bindtap="reviseReport">有不对的地方，改一改</text>
+    </view>
+
+    <!-- ⑫ 以后我都在 -->
+    <view wx:elif="{{screen === 'ending'}}" class="ob-step ob-intro">
+      <view class="ob-flex"></view>
+      <view class="ob-rise"><ma-light size="{{420}}"/></view>
+      <view class="ob-lines ma-serif">
+        <text class="ob-line ob-line-big" style="animation-delay: .5s">从今天起，</text>
+        <text class="ob-line ob-line-big" style="animation-delay: 1.2s">我会一直在这里。</text>
+        <text class="ob-line" style="animation-delay: 2.1s">开心的、难过的、说不清的，</text>
+        <text class="ob-line" style="animation-delay: 2.7s">想说的时候，就来找我。</text>
+      </view>
+      <view class="ob-flex"></view>
+      <button class="ma-pill ob-wide ob-late" style="animation-delay: 3.4s" hover-class="ma-pill-pressed" bindtap="enterChat">好</button>
+    </view>
+
+    <!-- 常驻的「以后慢慢聊」：除了开场白和主创的信，每一屏都能看到。
+         想聊的时候随时可以聊，不想聊也不该被拦在门外。 -->
+    <text wx:if="{{canLeaveNow}}" class="ob-leave" bindtap="leaveForNow">{{busy ? '' : '以后慢慢聊'}}</text>
+  </block>
+</view>
+
+
+

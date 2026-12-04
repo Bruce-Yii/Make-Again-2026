@@ -1,0 +1,16 @@
+const fs = require('node:fs')
+const path = require('node:path')
+const { buildNativePages } = require('./build-native-pages.cjs')
+
+// 和 build-html-preview.cjs 同一套页面产物，换成满屏 H5 外壳 + fetch 版 wx 通信层。
+const root = path.resolve(__dirname, '..')
+const native = buildNativePages()
+const bootstrap = fs.readFileSync(path.join(__dirname, 'h5-bootstrap.js'), 'utf8')
+const html = fs.readFileSync(path.join(__dirname, 'h5-template.html'), 'utf8')
+  .replace('/* EMBEDDED_STYLES */', () => native.styles)
+  .replace('<!-- NATIVE_TEMPLATES -->', () => native.templates)
+  .replace('/* NATIVE_RUNTIME */', () => native.script)
+  .replace('/* H5_BOOTSTRAP */', () => bootstrap)
+const target = path.resolve(root, process.argv[2] || 'Make-Again-H5.html')
+fs.writeFileSync(target, html)
+console.log('Created:', target, '(' + Buffer.byteLength(html) + ' bytes)')

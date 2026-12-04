@@ -1,0 +1,74 @@
+/* 我的 · 云雾信笺 */
+.profile-screen { padding-top: 24rpx; padding-bottom: 90rpx; }
+.identity { display: flex; align-items: center; gap: 26rpx; padding: 36rpx 8rpx 40rpx; }
+.avatar { width: 112rpx; height: 112rpx; flex-shrink: 0; display: flex; align-items: center; justify-content: center; border-radius: 50%; color: #9588A3; background: linear-gradient(145deg,#EBEFF7,#ECE5F4); border: 4rpx solid rgba(255,255,255,.9); box-shadow: 0 10rpx 30rpx rgba(143,123,162,.14); }
+.identity-main { flex: 1; min-width: 0; }
+.identity-name { display: block; font-size: 38rpx; font-weight: 500; color: #433C4B; }
+.identity-subtitle { display: block; color: #A299AC; font-size: 23rpx; margin-top: 6rpx; }
+.identity-login { margin: 0; padding: 0 26rpx; height: 56rpx; line-height: 56rpx; border: 1rpx solid rgba(129,114,143,.3); border-radius: 28rpx; background: rgba(255,255,255,.6); color: #81728F; font-size: 23rpx; }
+.identity-login::after { border: 0; }
+
+.journey-card { position: relative; overflow: hidden; padding: 34rpx 34rpx 30rpx; border-radius: 40rpx; background: linear-gradient(145deg, rgba(255,255,255,.8), rgba(240,233,250,.66)); border: 1rpx solid rgba(255,255,255,.95); box-shadow: 0 14rpx 44rpx rgba(143,123,162,.13); backdrop-filter: blur(28rpx); -webkit-backdrop-filter: blur(28rpx); }
+.journey-card::after { content: ''; position: absolute; right: -60rpx; top: -70rpx; width: 220rpx; height: 220rpx; border-radius: 50%; background: radial-gradient(circle, rgba(196,212,246,.7), transparent 70%); }
+.journey-top { display: flex; align-items: center; justify-content: space-between; }
+.journey-chip { padding: 4rpx 18rpx; border-radius: 20rpx; background: rgba(129,114,143,.12); color: #7A6A8A; font-size: 21rpx; }
+.journey-since { font-size: 21rpx; color: #ADA4B7; }
+.journey-title { display: block; margin: 18rpx 0 26rpx; font-size: 32rpx; font-weight: 500; color: #4A4255; }
+.journey-stats { display: flex; }
+.stat { flex: 1; }
+.stat + .stat { border-left: 1rpx solid rgba(129,114,143,.14); padding-left: 24rpx; }
+.stat-num { display: block; font-size: 40rpx; font-weight: 600; color: #6D5E7B; line-height: 1.3; }
+.stat-label { display: block; font-size: 21rpx; color: #A49CAE; }
+.journey-card.is-empty .journey-title { margin: 0 0 8rpx; }
+.journey-empty-note { font-size: 24rpx; color: #8F8699; }
+
+.group-label { display: block; margin: 40rpx 0 14rpx 12rpx; font-size: 22rpx; color: #A39BAD; letter-spacing: 2rpx; }
+.settings { border-radius: 36rpx; overflow: hidden; background: rgba(255,255,255,.62); border: 1rpx solid rgba(255,255,255,.9); box-shadow: 0 10rpx 34rpx rgba(143,123,162,.08); backdrop-filter: blur(24rpx); -webkit-backdrop-filter: blur(24rpx); }
+.setting-row { display: flex; align-items: center; gap: 20rpx; padding: 28rpx 30rpx; color: #BDB4C6; }
+.setting-row + .setting-row { border-top: 1rpx solid rgba(129,114,143,.08); }
+.setting-row:active { background: rgba(129,114,143,.05); }
+.setting-icon { width: 60rpx; height: 60rpx; border-radius: 20rpx; display: flex; align-items: center; justify-content: center; color: #8A7B99; background: linear-gradient(145deg, #EEF1FA, #F1EBF8); }
+.setting-title { flex: 1; font-size: 28rpx; color: #4D4557; }
+.setting-note { font-size: 23rpx; color: #A49CAE; }
+.toggle { width: 84rpx; height: 48rpx; border-radius: 24rpx; background: #E3DEE8; position: relative; transition: background .25s; }
+.toggle-knob { position: absolute; top: 4rpx; left: 4rpx; width: 40rpx; height: 40rpx; border-radius: 50%; background: #FFF; box-shadow: 0 2rpx 6rpx rgba(0,0,0,.12); transition: transform .25s; }
+.toggle.is-on { background: #9C88B4; }
+.toggle.is-on .toggle-knob { transform: translateX(36rpx); }
+
+.farewell-zone { margin-top: 64rpx; }
+.farewell-hold { position: relative; overflow: hidden; padding: 34rpx 30rpx; border-radius: 40rpx; text-align: center; background: rgba(255,251,246,.75); border: 2rpx dashed rgba(181,160,140,.45); box-shadow: 0 10rpx 34rpx rgba(160,138,120,.08); user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; transition: transform .3s; }
+.farewell-hold.is-holding { transform: scale(.98); border-style: solid; }
+.farewell-fill { position: absolute; left: 0; top: 0; bottom: 0; background: linear-gradient(90deg, rgba(240,220,200,.55), rgba(236,214,232,.6)); transition: width .1s linear; }
+.farewell-title { position: relative; display: block; font-family: 'Kaiti SC', 'STKaiti', 'KaiTi', serif; font-size: 36rpx; color: #6B5A55; letter-spacing: 4rpx; }
+.farewell-note { position: relative; display: block; margin-top: 6rpx; font-size: 22rpx; color: #B09F96; }
+.farewell-hint { display: block; margin-top: 18rpx; text-align: center; font-size: 22rpx; color: #B2AABB; }
+.delete-account { margin: 56rpx auto 24rpx; padding: 0 32rpx; background: transparent; color: #A8949F; font-size: 24rpx; line-height: 80rpx; }
+.delete-account::after { border: 0; }
+
+/* 琉璃：名字用宋体，卡片是玻璃，开关和按钮是墨色 */
+.avatar { background: radial-gradient(circle at 36% 30%, #FFF 0%, #F4DCEA 28%, #D2C4F0 58%, #A8C4EC 100%); color: #FFF; box-shadow: 0 18rpx 40rpx rgba(170,150,220,.4), inset 0 -8rpx 16rpx rgba(120,100,180,.2), inset 0 4rpx 8rpx #FFF; }
+.identity-name { font-family: var(--ma-serif); font-size: 46rpx; font-weight: 600; color: var(--ma-ink); }
+.identity-subtitle { color: var(--ma-ink-2); font-size: 25rpx; }
+.identity-login { border: 0; height: 64rpx; line-height: 64rpx; border-radius: 32rpx; background: var(--ma-pill); box-shadow: var(--ma-pill-shadow); color: #FFF; font-weight: 600; }
+.journey-card, .settings { border: 0; border-radius: 52rpx; background: var(--ma-glass); box-shadow: var(--ma-glass-shadow); }
+.journey-card::after { background: radial-gradient(circle, rgba(247,198,210,.55), transparent 70%); }
+.journey-chip { background: rgba(155,131,201,.12); color: #5E4D84; }
+.journey-since { color: var(--ma-ink-3); }
+.journey-title { font-family: var(--ma-serif); font-size: 36rpx; font-weight: 600; color: var(--ma-ink); }
+.stat + .stat { border-left-color: rgba(31,28,39,.08); }
+.stat-num { font-family: var(--ma-serif); font-size: 46rpx; color: var(--ma-ink); }
+.stat-label, .journey-empty-note { color: var(--ma-ink-2); }
+.group-label { color: var(--ma-ink-2); font-size: 24rpx; margin-left: 20rpx; }
+.setting-row { color: var(--ma-ink-3); padding: 32rpx 34rpx; }
+.setting-row + .setting-row { border-top-color: rgba(31,28,39,.06); }
+.setting-row:active { background: rgba(31,28,39,.04); }
+.setting-icon { color: var(--ma-ink); background: rgba(255,255,255,.7); box-shadow: inset 0 2rpx 0 #FFF, 0 4rpx 10rpx rgba(110,90,150,.1); }
+.setting-title { color: var(--ma-ink); font-size: 29rpx; }
+.setting-note { color: var(--ma-ink-2); }
+.toggle { background: rgba(31,28,39,.1); box-shadow: inset 0 2rpx 4rpx rgba(110,90,150,.16); }
+.toggle.is-on { background: var(--ma-pill); }
+.farewell-hold { border: 0; border-radius: 52rpx; background: rgba(255,255,255,.5); box-shadow: inset 0 0 0 2rpx rgba(255,255,255,.85), 0 20rpx 50rpx rgba(110,90,150,.1); }
+.farewell-fill { background: linear-gradient(90deg, rgba(247,198,210,.6), rgba(216,198,242,.6), rgba(191,215,242,.6)); }
+.farewell-title { font-family: var(--ma-serif); font-weight: 600; color: var(--ma-ink); letter-spacing: 2rpx; }
+.farewell-note, .farewell-hint { color: var(--ma-ink-2); }
+.delete-account { color: var(--ma-ink-3); }

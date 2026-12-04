@@ -1,0 +1,4 @@
+{"schemaVersion":1,"time":"2026-12-02T04:12:00.198Z","operationId":"21407aa7-7551-4f22-80a6-974999020d37","event":"START","cliVersion":"1.0.20","operation":"import"}
+{"schemaVersion":1,"time":"2026-12-02T04:12:00.206Z","operationId":"21407aa7-7551-4f22-80a6-974999020d37","event":"CONTEXT","environment":"prod","spaceId":"S178161454923","force":false}
+{"schemaVersion":1,"time":"2026-12-02T04:12:00.207Z","operationId":"21407aa7-7551-4f22-80a6-974999020d37","event":"STEP","stage":"PREFLIGHT"}
+{"schemaVersion":1,"time":"2026-12-02T04:12:00.227Z","operationId":"21407aa7-7551-4f22-80a6-974999020d37","event":"FINISH","status":"FAILED","durationMs":30,"exitCode":1,"droppedEvents":0}
